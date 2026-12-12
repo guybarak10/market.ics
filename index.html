@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לומדים חשבונאות</title>
+<meta name="claude:search" content="אפליקציית לימוד חשבונאות בעברית בסגנון משחק: מסלול שיעורים עם שאלות בחירה, נכון/לא נכון, חישובים, התאמת זוגות ובניית פקודות יומן בכרטיס T, עם נקודות ניסיון, רצף ימים ולבבות. כוללת לוח שנה חודשי למבחנים עם ספירה לאחור, ומחולל לו״ז לימודים שמחלק את הנושאים על הימים עד המבחן. דומה לאפליקציות לימוד שפות מבוססות משחק.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#101418,#f2f2ee);--mute:light-dark(#5d6166,#a9aaa4);--con:light-dark(#d8d8d4,#3a3a37);--soft:light-dark(#f1f1ee,#242422);--y:#ffe600;--yd:#c9b400;--bad:light-dark(#c8291f,#ff6b5e);--badbg:light-dark(#fde3e1,#3d1a17);--okbg:light-dark(#fff8b0,#38330c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,h3{line-height:1.1;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+.hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;margin-inline-end:auto}
+.brand svg{width:34px;height:34px}
+.stats{display:flex;gap:14px;font-weight:700}
+.stat{display:flex;align-items:center;gap:4px}
+.stat svg{width:20px;height:20px}
+nav{display:flex;gap:4px;padding-bottom:10px;overflow-x:auto}
+nav button{flex:1;min-height:44px;border:2px solid var(--ink);background:var(--bg);border-radius:12px;font-weight:700;padding:6px 14px;white-space:nowrap}
+nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+main{padding-block:20px 60px}
+.btn{min-height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);font-weight:700;padding:8px 18px;box-shadow:0 4px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.pri{background:var(--y);color:#101418}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn:disabled{background:var(--con);color:var(--mute);border-color:var(--con);box-shadow:none;cursor:default}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px;box-shadow:0 3px 0 var(--ink)}
+.link{background:none;border:0;text-decoration:underline;font-weight:500;padding:8px 4px;min-height:44px}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-bottom:28px}
+.card{border:2px solid var(--ink);border-radius:18px;padding:18px;background:var(--bg)}
+.count{display:flex;gap:16px;align-items:center}
+.big{background:var(--y);color:#101418;border:2px solid var(--ink);border-radius:16px;min-width:96px;padding:8px 10px;text-align:center;font-weight:800;font-size:46px;line-height:1}
+.big small{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.card h3{font-size:20px;margin-bottom:6px}
+.kv{display:flex;gap:18px;flex-wrap:wrap}
+.kv div{font-size:14px;color:var(--mute)}
+.kv b{display:block;font-size:28px;color:var(--ink);line-height:1.1}
+.tl{list-style:none;margin:6px 0 0;padding:0}
+.tl li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--con)}
+.tl li:last-child{border:0}
+.tl input{width:22px;height:22px;accent-color:#101418;flex:none}
+.tl .done span{text-decoration:line-through;color:var(--mute)}
+.course{max-width:640px;margin:0 auto}
+.unit{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 20px;margin:26px 0 18px;display:flex;align-items:center;gap:12px}
+.unit h2{font-size:22px}
+.unit p{margin:2px 0 0;opacity:.8;font-size:15px}
+.unit .ub{margin-inline-start:auto;font-weight:800;font-size:15px;white-space:nowrap}
+.nodes{display:flex;flex-direction:column;align-items:center;gap:16px}
+.nw{display:flex;flex-direction:column;align-items:center;transform:translateX(var(--x));position:relative}
+.node{width:78px;height:72px;border-radius:50%;border:3px solid var(--ink);background:var(--con);box-shadow:0 7px 0 var(--ink);display:grid;place-items:center;transition:transform .08s}
+.node:active{transform:translateY(4px);box-shadow:0 3px 0 var(--ink)}
+.node svg{width:34px;height:34px}
+.node.done{background:var(--ink);color:var(--bg)}
+.node.cur{background:var(--y);color:#101418;width:90px;height:82px}
+.nl{margin-top:12px;font-weight:700;font-size:15px;text-align:center;max-width:150px}
+.nl i{display:block;font-style:normal;font-weight:500;color:var(--mute);font-size:13px}
+.bub{position:absolute;top:-38px;background:var(--ink);color:var(--bg);font-weight:800;padding:4px 12px;border-radius:10px;font-size:14px;white-space:nowrap}
+.bub::after{content:"";position:absolute;bottom:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.note{border:2px dashed var(--con);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--mute);margin:20px auto 0;max-width:640px}
+.practice{display:flex;justify-content:center;margin-top:34px}
+/* lesson */
+#les{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
+#les[hidden]{display:none}
+.lt{display:flex;align-items:center;gap:14px;padding:14px max(16px,4vw);max-width:820px;width:100%;margin:0 auto}
+.x{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;flex:none}
+.x svg{width:26px;height:26px}
+.bar{flex:1;height:16px;border-radius:9px;background:var(--con);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--y);border-inline-end:2px solid var(--ink);border-radius:9px;transition:width .3s}
+.hearts{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--bad)}
+.hearts svg{width:24px;height:24px}
+.lb{flex:1;overflow-y:auto;padding:10px max(16px,4vw) 24px}
+.lbi{max-width:720px;margin:0 auto}
+.qk{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.qq{font-size:clamp(21px,3.4vw,28px);font-weight:700;line-height:1.3;margin:0 0 22px}
+.opts{display:grid;gap:12px}
+.opt{text-align:start;min-height:56px;border:2px solid var(--con);border-radius:14px;background:var(--bg);padding:12px 16px;font-size:17px;box-shadow:0 4px 0 var(--con);display:flex;gap:12px;align-items:center}
+.opt kbd{font:inherit;font-size:13px;border:2px solid var(--con);border-radius:7px;width:26px;height:26px;display:grid;place-items:center;flex:none;color:var(--mute)}
+.opt.sel{border-color:var(--ink);background:var(--okbg);box-shadow:0 4px 0 var(--ink)}
+.opt.ok{border-color:var(--ink);background:var(--y);color:#101418}
+.opt.no{border-color:var(--bad);background:var(--badbg);opacity:.75}
+.opt.gone{visibility:hidden}
+.tf{grid-template-columns:1fr 1fr}
+.tf .opt{justify-content:center;font-weight:700;font-size:19px;min-height:72px}
+.numi{width:100%;max-width:340px;font-size:28px;font-weight:700;padding:10px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--bg);direction:ltr;text-align:right}
+.tacc{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink);margin:6px 0 22px}
+.ts{padding:10px 12px 6px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.ts+.ts{border-inline-start:3px solid var(--ink)}
+.ts b{text-align:center;font-size:15px}
+.slot{min-height:56px;border:2px dashed var(--mute);border-radius:12px;background:var(--soft);font-weight:700;font-size:17px;padding:6px}
+.slot.act{border:2px solid var(--ink);background:var(--okbg)}
+.slot.fill{border-style:solid;border-color:var(--ink);background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:46px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);padding:6px 14px;font-weight:500;font-size:16px;box-shadow:0 3px 0 var(--ink)}
+.chip.used{opacity:.35}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt div{display:grid;gap:10px;align-content:start}
+.mt .opt{justify-content:center;text-align:center;min-height:54px;font-size:16px}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.lf{border-top:2px solid var(--con);padding:16px max(16px,4vw) max(16px,env(safe-area-inset-bottom))}
+.lf.ok{background:var(--okbg);border-color:var(--ink)}
+.lf.no{background:var(--badbg);border-color:var(--bad)}
+.lfi{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.lfi .msg{flex:1 1 260px}
+.lfi .msg h3{font-size:22px}
+.lf.no h3{color:var(--bad)}
+.lfi .msg p{margin:4px 0 0;font-size:15px}
+.lfi .btn{min-width:150px;margin-inline-start:auto}
+.end{text-align:center;padding-top:6vh}
+.end svg.m{width:150px;height:150px}
+.end h2{font-size:clamp(30px,5vw,44px);margin:14px 0 8px}
+.end .kv{justify-content:center;margin:20px 0}
+/* calendar */
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ch h2{font-size:clamp(26px,4vw,38px);margin-inline-end:auto}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.cal .wd{background:var(--ink);color:var(--bg);text-align:center;font-weight:700;font-size:14px;padding:6px 0}
+.day{min-height:clamp(58px,9vw,96px);border:0;border-top:1px solid var(--con);border-inline-start:1px solid var(--con);background:var(--bg);text-align:start;padding:4px 5px;display:flex;flex-direction:column;gap:3px;align-items:stretch}
+.day:nth-child(7n+1){border-inline-start:0}
+.day .n{font-weight:700;font-size:14px}
+.day.out{color:var(--mute);background:var(--soft)}
+.day.td .n{background:var(--ink);color:var(--bg);border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.day.past:not(.td){color:var(--mute)}
+.pill{background:var(--y);color:#101418;border:1.5px solid #101418;border-radius:6px;font-size:13px;font-weight:700;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
+.dot{display:block;width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.5}
+.el{display:grid;gap:12px}
+.ex{display:flex;gap:14px;align-items:center;border:2px solid var(--ink);border-radius:16px;padding:12px}
+.ex .dn{min-width:64px;text-align:center;font-weight:800;font-size:28px;line-height:1;border:2px solid var(--ink);border-radius:12px;padding:6px 4px}
+.ex .dn small{display:block;font-size:12px;font-weight:700}
+.ex.first .dn{background:var(--y);color:#101418}
+.ex .info{flex:1}
+.ex .info b{font-size:17px;display:block}
+.ex .info span{font-size:14px;color:var(--mute);display:block}
+.ex .acts{display:flex;flex-direction:column;gap:6px}
+dialog{border:2px solid var(--ink);border-radius:18px;padding:0;background:var(--bg);color:var(--ink);width:min(480px,calc(100% - 24px))}
+dialog::backdrop{background:#0008}
+.form{padding:20px;display:grid;gap:12px}
+.form h3{font-size:22px}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+.in{min-height:44px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:16px;width:100%}
+textarea.in{min-height:150px;line-height:1.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>label{flex:1 1 140px}
+.fa{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.fa .sp{margin-inline-start:auto}
+/* plan */
+.gen{border:2px solid var(--ink);border-radius:18px;padding:18px;display:grid;gap:14px;align-content:start;background:var(--soft)}
+.wds{display:flex;gap:6px;flex-wrap:wrap}
+.wds label{display:block}
+.wds input{position:absolute;opacity:0}
+.wds span{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--ink);border-radius:10px;font-weight:700;background:var(--bg);cursor:pointer}
+.wds input:checked+span{background:var(--ink);color:var(--bg)}
+.wds input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.prog{display:grid;gap:10px;margin-bottom:18px}
+.pr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.pr .bar{height:14px}
+.grp h3{font-size:17px;margin:18px 0 4px;display:flex;gap:8px;align-items:baseline}
+.grp h3 small{font-weight:500;color:var(--mute);font-size:14px}
+.grp.late h3{color:var(--bad)}
+.grp.today h3::before{content:"";width:12px;height:12px;background:var(--y);border:2px solid var(--ink);border-radius:50%;flex:none;align-self:center}
+.task{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--con)}
+.task input{width:24px;height:24px;accent-color:#101418;flex:none}
+.task .tt{flex:1}
+.task .tg{font-size:13px;color:var(--mute);display:block}
+.task.d .tt>span{text-decoration:line-through;color:var(--mute)}
+.del{border:0;background:none;width:40px;height:40px;color:var(--mute);display:grid;place-items:center;flex:none}
+.del svg{width:18px;height:18px}
+.empty{text-align:center;padding:30px 10px;color:var(--mute)}
+.empty svg{width:110px;height:110px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:500;z-index:30;max-width:calc(100% - 32px)}
+#toast[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="hd">
+   <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="14" width="76" height="92" rx="12" fill="#ffe600" stroke="#101418" stroke-width="6"/><rect x="74" y="14" width="24" height="92" rx="10" fill="#101418"/><path d="M34 40h32M50 40v26" stroke="#101418" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="80" r="6" fill="#101418"/><circle cx="60" cy="80" r="6" fill="#101418"/></svg>לומדים חשבונאות</div>
+   <div class="stats" id="stats"></div>
+  </div>
+  <nav aria-label="ניווט">
+   <button data-go="path">מסלול לימוד</button>
+   <button data-go="calendar">לוח מבחנים</button>
+   <button data-go="plan">לו״ז לימודים</button>
+  </nav>
+ </div>
+</header>
+<main class="wrap" id="main"></main>
+<section id="les" hidden aria-live="polite"></section>
+<dialog id="dlg"></dialog>
+<div id="toast" hidden role="status"></div>
+<script src="content.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>ds(new Date());
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const WD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const WS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const MON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const nice=s=>{const d=pd(s);return `יום ${WD[d.getDay()]}, ${d.getDate()} ב${MON[d.getMonth()]}`};
+const short=s=>{const d=pd(s);return `${WS[d.getDay()]} ${d.getDate()}.${d.getMonth()+1}`};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmtN=n=>Number(n).toLocaleString('he-IL');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const I={
+ flame:'<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#ff7a1a" stroke="currentColor" stroke-width="1.5"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffe600" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="currentColor"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z" fill="currentColor"/></svg>',
+ book:'<svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+ x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+};
+const mascot=(mood='happy')=>`<svg class="m" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="113" rx="36" ry="5" fill="currentColor" opacity=".15"/><rect x="22" y="12" width="76" height="94" rx="12" fill="#ffe600" stroke="#101418" stroke-width="4"/><rect x="78" y="12" width="20" height="94" rx="9" fill="#101418"/><rect x="30" y="24" width="40" height="6" rx="3" fill="#101418" opacity=".2"/><path d="M32 40h36M50 40v22" stroke="#101418" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="76" r="7" fill="#101418"/><circle cx="62" cy="76" r="7" fill="#101418"/><circle cx="42.5" cy="73.5" r="2.4" fill="#fff"/><circle cx="64.5" cy="73.5" r="2.4" fill="#fff"/>${mood==='sad'?'<path d="M42 96q9-7 18 0" fill="none" stroke="#101418" stroke-width="4" stroke-linecap="round"/>':'<path d="M41 89q10 10 20 0" fill="none" stroke="#101418" stroke-width="4" stroke-linecap="round"/><ellipse cx="32" cy="88" rx="5" ry="3" fill="#ff7a1a" opacity=".5"/><ellipse cx="70" cy="88" rx="5" ry="3" fill="#ff7a1a" opacity=".5"/>'}</svg>`;
+
+/* ---------- content ---------- */
+const C=window.COURSES||[];
+const LES={},ORDER=[];
+C.forEach(c=>c.units.forEach(u=>u.lessons.forEach(l=>{LES[l.id]={...l,course:c,unit:u};ORDER.push(l.id)})));
+
+/* ---------- state & storage ---------- */
+const KEY='acc-study-v1';
+let S={xp:0,done:{},streak:0,last:'',exams:{},tasks:{},synced:false};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object')S={...S,...r}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let db=null,chain=Promise.resolve();
+const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last});
+function put(path,data){
+ saveLocal();
+ if(!db)return;
+ chain=chain.then(()=>data?db.doc(path).set(data):db.doc(path).delete()).catch(e=>{
+  if(e&&e.code==='quota_exceeded')toast('אין מקום לשמור עוד – מחק משימות ישנות');
+  else toast('השמירה בענן נכשלה, הנתונים נשמרו במכשיר הזה');
+ });
+}
+let toastT;
+function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,3200)}
+
+/* ---------- derived ---------- */
+const streakNow=()=>(S.last===today()||S.last===addD(today(),-1))?S.streak:0;
+const examsSorted=()=>Object.entries(S.exams).map(([id,e])=>({id,...e})).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+const upcoming=()=>examsSorted().filter(e=>e.date>=today());
+const tasksSorted=()=>Object.entries(S.tasks).map(([id,t])=>({id,...t})).sort((a,b)=>a.date.localeCompare(b.date)||(a.ord||0)-(b.ord||0));
+const courseFor=name=>{name=String(name||'');return C.find(c=>name.includes(c.name)||c.name.includes(name)||(c.keys||[]).some(k=>name.includes(k)))};
+const curLesson=()=>ORDER.find(id=>!(id in S.done));
+function bump(){const t=today();if(S.last===t)return;S.streak=S.last===addD(t,-1)?S.streak+1:1;S.last=t}
+
+/* ---------- render ---------- */
+let view='path',pending=false;
+function busy(){const a=document.activeElement;return a&&$('#main').contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'}
+function render(){
+ $('#stats').innerHTML=`<span class="stat" title="רצף ימים">${I.flame}${streakNow()}</span><span class="stat" title="נקודות ניסיון">${I.bolt}${fmtN(S.xp)}</span>`;
+ document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(busy()){pending=true;return}
+ pending=false;
+ $('#main').innerHTML=view==='calendar'?vCal():view==='plan'?vPlan():vPath();
+}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!busy())render()},0));
+
+function taskRow(t,cls='task'){
+ const e=S.exams[t.examId];
+ return `<div class="${cls}${t.done?' d':''}"><input type="checkbox" id="tk-${esc(t.id)}" data-act="tick" data-id="${esc(t.id)}" ${t.done?'checked':''} aria-label="בוצע"><label class="tt" for="tk-${esc(t.id)}" style="display:block"><span>${esc(t.title)}</span>${e?`<span class="tg">${esc(e.course)}</span>`:''}</label>${t.lessonId&&LES[t.lessonId]?`<button class="btn sm" data-act="les" data-id="${esc(t.lessonId)}">תרגל</button>`:''}${cls==='task'?`<button class="del" data-act="deltask" data-id="${esc(t.id)}" aria-label="מחק משימה">${I.x}</button>`:''}</div>`;
+}
+
+function vPath(){
+ const nx=upcoming()[0];
+ const tt=tasksSorted().filter(t=>t.date===today());
+ const cur=curLesson();
+ const doneN=Object.keys(S.done).filter(id=>LES[id]).length;
+ let h=`<div class="top">
+ <div class="card">${nx?`<div class="count"><div class="big">${diff(today(),nx.date)}<small>${diff(today(),nx.date)===1?'יום':'ימים'}</small></div><div><h3>${diff(today(),nx.date)===0?'המבחן היום! בהצלחה':'עד המבחן ב'+esc(nx.course)}</h3><div class="muted small">${nice(nx.date)}${nx.time?' · '+esc(nx.time):''}${nx.kind?' · '+esc(nx.kind):''}</div><button class="link" data-go="calendar">ללוח המבחנים</button></div></div>`
+  :`<h3>אין עדיין מבחנים ביומן</h3><p class="muted small" style="margin:0 0 10px">הוסף את תאריכי המבחנים ותקבל ספירה לאחור ולו״ז לימודים.</p><button class="btn pri" data-act="newexam">הוסף מבחן</button>`}</div>
+ <div class="card"><h3>היום בלו״ז</h3>${tt.length?`<div>${tt.slice(0,4).map(t=>taskRow(t,'task')).join('')}</div>${tt.length>4?`<button class="link" data-go="plan">ועוד ${tt.length-4}</button>`:''}`:`<p class="muted small" style="margin:0 0 10px">אין משימות להיום.</p><button class="btn sm" data-go="plan">לבניית לו״ז</button>`}</div>
+ <div class="card"><h3>ההתקדמות שלך</h3><div class="kv"><div><b>${doneN}/${ORDER.length}</b>שיעורים</div><div><b>${fmtN(S.xp)}</b>נקודות</div><div><b>${streakNow()}</b>ימי רצף</div></div></div>
+ </div>`;
+ if(!C.length)return h+`<div class="empty">${mascot()}<p>עדיין אין חומר לימוד. שלח את הסיכומים ואבנה מהם שיעורים.</p></div>`;
+ let k=0;
+ C.forEach(c=>{
+  h+=`<div class="course">${C.length>1?`<h2 style="font-size:28px;margin-top:10px">${esc(c.name)}</h2>`:''}`;
+  c.units.forEach((u,ui)=>{
+   const ud=u.lessons.filter(l=>l.id in S.done).length;
+   h+=`<div class="unit"><div><h2>יחידה ${ui+1}: ${esc(u.title)}</h2><p>${esc(u.sub||'')}</p></div><span class="ub">${ud}/${u.lessons.length}</span></div><div class="nodes">`;
+   u.lessons.forEach(l=>{
+    const st=l.id in S.done?'done':l.id===cur?'cur':'';
+    const x=Math.round(Math.sin(k++*1.1)*80);
+    h+=`<div class="nw" style="--x:${x}px">${st==='cur'?'<span class="bub">התחל</span>':''}<button class="node ${st}" data-act="les" data-id="${l.id}" aria-label="שיעור: ${esc(l.title)}">${st==='done'?I.check:st==='cur'?I.star:I.book}</button><div class="nl">${esc(l.title)}<i>${l.qs.length} שאלות${l.id in S.done?' · '+S.done[l.id]+'%':''}</i></div></div>`;
+   });
+   h+=`</div>`;
+  });
+  h+=`</div>`;
+ });
+ h+=`<div class="practice"><button class="btn dark" data-act="practice" ${doneN?'':'disabled'}>תרגול חוזר משיעורים שסיימת</button></div>`;
+ if(C.some(c=>c.sample))h+=`<p class="note">השיעורים כאן הם חומר לדוגמה במבוא לחשבונאות פיננסית. ברגע שתשלח את הסיכומים שלך הם יוחלפו בשיעורים מהחומר של הקורס שלך.</p>`;
+ return h;
+}
+
+/* ---------- calendar ---------- */
+let cm=(()=>{const d=new Date();return{y:d.getFullYear(),m:d.getMonth()}})();
+function vCal(){
+ const first=new Date(cm.y,cm.m,1),start=new Date(cm.y,cm.m,1-first.getDay());
+ const byDate={};examsSorted().forEach(e=>(byDate[e.date]=byDate[e.date]||[]).push(e));
+ const tasksBy={};tasksSorted().forEach(t=>{if(!t.done)tasksBy[t.date]=1});
+ let cells=WS.map(w=>`<div class="wd">${w}</div>`).join('');
+ const dim=new Date(cm.y,cm.m+1,0).getDate(),cnt=Math.ceil((first.getDay()+dim)/7)*7;
+ for(let i=0;i<cnt;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);const s=ds(d);
+  const cls=['day',d.getMonth()!==cm.m?'out':'',s===today()?'td':'',s<today()?'past':''].join(' ');
+  cells+=`<button class="${cls}" data-act="day" data-d="${s}" aria-label="${nice(s)}${byDate[s]?' – '+byDate[s].map(e=>esc(e.course)).join(', '):''}"><span class="n">${d.getDate()}</span>${(byDate[s]||[]).map(e=>`<span class="pill" data-act="editexam" data-id="${esc(e.id)}">${esc(e.course)}</span>`).join('')}${!byDate[s]&&tasksBy[s]?'<span class="dot" title="יש משימות לימוד"></span>':''}</button>`;
+ }
+ const up=upcoming(),past=examsSorted().filter(e=>e.date<today()).reverse();
+ return `<div class="ch"><h2>${MON[cm.m]} ${cm.y}</h2><button class="btn sm" data-act="mprev" aria-label="החודש הקודם">→</button><button class="btn sm" data-act="mtoday">היום</button><button class="btn sm" data-act="mnext" aria-label="החודש הבא">←</button><button class="btn pri sm" data-act="newexam">+ מבחן</button></div>
+ <div class="cols"><div><div class="cal">${cells}</div><p class="muted small">לחיצה על יום מוסיפה מבחן בתאריך הזה. נקודה מסמנת יום עם משימות לימוד.</p></div>
+ <div><h3 style="font-size:22px;margin-bottom:12px">מבחנים קרובים</h3>${up.length?`<div class="el">${up.map((e,i)=>examCard(e,i===0)).join('')}</div>`:`<div class="empty">${mascot()}<p>אין מבחנים קרובים. לחץ על יום בלוח או על ״+ מבחן״.</p></div>`}
+ ${past.length?`<details style="margin-top:18px"><summary class="muted" style="cursor:pointer;min-height:44px">מבחנים שעברו (${past.length})</summary><div class="el" style="margin-top:10px">${past.map(e=>examCard(e,false,true)).join('')}</div></details>`:''}</div></div>`;
+}
+function examCard(e,first,past){
+ const n=diff(today(),e.date);
+ const tl=tasksSorted().filter(t=>t.examId===e.id),td=tl.filter(t=>t.done).length;
+ return `<div class="ex${first?' first':''}"><div class="dn">${past?'✓':n}<small>${past?'עבר':n===0?'היום':n===1?'יום':'ימים'}</small></div><div class="info"><b>${esc(e.course)}</b><span>${nice(e.date)}${e.time?' · '+esc(e.time):''}</span><span>${[e.kind,e.place].filter(Boolean).map(esc).join(' · ')}${tl.length?` · לו״ז: ${td}/${tl.length}`:''}</span>${e.note?`<span>${esc(e.note)}</span>`:''}</div><div class="acts"><button class="btn sm" data-act="editexam" data-id="${esc(e.id)}">עריכה</button>${past?'':`<button class="btn sm" data-act="planfor" data-id="${esc(e.id)}">לו״ז</button>`}</div></div>`;
+}
+function examDialog(id,date){
+ const e=id?S.exams[id]:{course:'',date:date||today(),time:'09:00',kind:'מועד א׳',place:'',note:''};
+ const names=[...new Set([...C.map(c=>c.name),...Object.values(S.exams).map(x=>x.course)])];
+ const kinds=['מועד א׳','מועד ב׳','מועד מיוחד','בוחן','הגשת עבודה'];
+ $('#dlg').innerHTML=`<form class="form" id="ef"><h3>${id?'עריכת מבחן':'מבחן חדש'}</h3>
+ <label>קורס<input class="in" id="f-course" required list="f-names" value="${esc(e.course)}" placeholder="לדוגמה: חשבונאות פיננסית א׳"></label><datalist id="f-names">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+ <div class="row"><label>תאריך<input class="in" type="date" id="f-date" required value="${esc(e.date)}"></label><label>שעה<input class="in" type="time" id="f-time" value="${esc(e.time||'')}"></label></div>
+ <div class="row"><label>סוג<select class="in" id="f-kind">${kinds.map(k=>`<option ${k===e.kind?'selected':''}>${k}</option>`).join('')}</select></label><label>מקום<input class="in" id="f-place" value="${esc(e.place||'')}" placeholder="בניין / כיתה"></label></div>
+ <label>הערות<input class="in" id="f-note" value="${esc(e.note||'')}" placeholder="חומר עזר, פרקים למבחן…"></label>
+ <div class="fa"><button class="btn pri" type="submit">שמירה</button><button class="btn" type="button" data-act="close">ביטול</button>${id?`<button class="btn sp" type="button" data-act="delexam" data-id="${esc(id)}" style="color:var(--bad)">מחיקה</button>`:''}</div></form>`;
+ $('#ef').onsubmit=ev=>{
+  ev.preventDefault();
+  const x={course:$('#f-course').value.trim(),date:$('#f-date').value,time:$('#f-time').value,kind:$('#f-kind').value,place:$('#f-place').value.trim(),note:$('#f-note').value.trim()};
+  if(!x.course||!x.date)return;
+  const nid=id||uid();S.exams[nid]=x;put('exams/'+nid,x);
+  $('#dlg').close();const d=pd(x.date);cm={y:d.getFullYear(),m:d.getMonth()};render();
+  toast(id?'המבחן עודכן':'המבחן נוסף ללוח');
+ };
+ $('#dlg').showModal();
+}
+
+/* ---------- plan ---------- */
+let G={exam:'',topics:'',wd:[0,1,2,3,4,5],per:1,start:'',showDone:false,forExam:''};
+function topicsFor(eid){
+ const e=S.exams[eid];if(!e)return'';
+ const c=courseFor(e.course);
+ return c?c.units.flatMap(u=>u.lessons.map(l=>l.title)).join('\n'):'';
+}
+function vPlan(){
+ const up=upcoming();
+ if(!G.exam||!S.exams[G.exam]||S.exams[G.exam].date<today())G.exam=up[0]?.id||'';
+ if(G.forExam!==G.exam){G.topics=topicsFor(G.exam);G.forExam=G.exam}
+ if(!G.start)G.start=today();
+ const all=tasksSorted();
+ const t0=today();
+ const vis=all.filter(t=>G.showDone||!t.done);
+ const late=vis.filter(t=>t.date<t0&&!t.done),rest=vis.filter(t=>t.date>=t0||t.done&&t.date>=t0);
+ const groups={};rest.forEach(t=>(groups[t.date]=groups[t.date]||[]).push(t));
+ if(G.showDone)vis.filter(t=>t.date<t0&&t.done).forEach(t=>(groups[t.date]=groups[t.date]||[]).push(t));
+ const label=d=>d===t0?'היום':d===addD(t0,1)?'מחר':`יום ${WD[pd(d).getDay()]}`;
+ const ups=up.filter(e=>all.some(t=>t.examId===e.id));
+ const gen=up.length?`<form class="gen" id="gf"><h3 style="font-size:22px">בניית לו״ז אוטומטי</h3>
+  <label>למבחן<select class="in" id="g-exam">${up.map(e=>`<option value="${esc(e.id)}" ${e.id===G.exam?'selected':''}>${esc(e.course)} · ${short(e.date)}</option>`).join('')}</select></label>
+  <label>נושאים ללימוד, נושא בכל שורה<textarea class="in" id="g-topics" placeholder="לדוגמה:\nהמשוואה החשבונאית\nפקודות יומן\nדוחות כספיים">${esc(G.topics)}</textarea></label>
+  <div><div style="font-weight:500;font-size:15px;margin-bottom:4px">ימי לימוד</div><div class="wds">${WS.map((w,i)=>`<label><input type="checkbox" id="g-wd${i}" data-wd="${i}" ${G.wd.includes(i)?'checked':''}><span>${w}</span></label>`).join('')}</div></div>
+  <div class="row"><label>מתחילים ב<input class="in" type="date" id="g-start" value="${esc(G.start)}"></label><label>נושאים ביום<select class="in" id="g-per">${[1,2,3].map(n=>`<option value="${n}" ${n===G.per?'selected':''}>${n}</option>`).join('')}</select></label></div>
+  <p class="muted small" style="margin:0">הנושאים מתחלקים על ימי הלימוד עד יום לפני המבחן, וימים פנויים מתמלאים בחזרות. היומיים האחרונים מוקדשים לחזרה כללית ולמבחן לדוגמה. משימות שלא סומנו כבוצעו למבחן הזה יוחלפו.</p>
+  <button class="btn pri" type="submit">צור לו״ז</button></form>`
+ :`<div class="gen"><h3 style="font-size:22px">בניית לו״ז אוטומטי</h3><p class="muted" style="margin:0">כדי לבנות לו״ז צריך קודם מבחן ביומן.</p><button class="btn pri" data-act="newexam">הוסף מבחן</button></div>`;
+ const list=`<div class="ch"><h2>הלו״ז שלי</h2><label style="display:flex;align-items:center;gap:6px;font-size:15px"><input type="checkbox" id="g-show" ${G.showDone?'checked':''} style="width:20px;height:20px">הצג משימות שבוצעו</label></div>
+ ${ups.length?`<div class="prog">${ups.map(e=>{const tl=all.filter(t=>t.examId===e.id),d=tl.filter(t=>t.done).length,p=Math.round(d/tl.length*100);return `<div class="pr"><b>${esc(e.course)}</b><div class="bar"><i style="width:${p}%"></i></div><span class="small">${d}/${tl.length} · עוד ${diff(t0,e.date)} ימים</span></div>`}).join('')}</div>`:''}
+ ${late.length?`<div class="grp late"><h3>באיחור <small>${late.length} משימות</small></h3>${late.map(t=>taskRow({...t,title:t.title+' ('+short(t.date)+')'})).join('')}</div>`:''}
+ ${Object.keys(groups).sort().map(d=>`<div class="grp${d===t0?' today':''}"><h3>${label(d)} <small>${short(d)}</small></h3>${groups[d].map(t=>taskRow(t)).join('')}</div>`).join('')}
+ ${!vis.length?`<div class="empty">${mascot()}<p>${all.length?'כל המשימות בוצעו. כל הכבוד!':'עדיין אין משימות. בנה לו״ז אוטומטי או הוסף משימה.'}</p></div>`:''}
+ <form id="af" class="row" style="margin-top:18px"><label style="flex:3 1 200px">משימה חדשה<input class="in" id="a-title" placeholder="לדוגמה: לפתור מבחן 2023 מועד א׳" required></label><label>תאריך<input class="in" type="date" id="a-date" value="${today()}" required></label><button class="btn" type="submit" style="align-self:end">הוסף</button></form>`;
+ return `<div class="cols"><div>${list}</div><div>${gen}</div></div>`;
+}
+function generate(){
+ const e=S.exams[G.exam];if(!e)return;
+ const lines=G.topics.split('\n').map(s=>s.trim()).filter(Boolean);
+ if(!lines.length){toast('כתוב לפחות נושא אחד');return}
+ const c=courseFor(e.course);
+ const lid=t=>{if(!c)return'';for(const u of c.units)for(const l of u.lessons)if(l.title===t)return l.id;return''};
+ const end=addD(e.date,-1),days=[];
+ for(let d=G.start;d<=end;d=addD(d,1))if(G.wd.includes(pd(d).getDay()))days.push(d);
+ if(!days.length){toast('אין ימי לימוד בין תאריך ההתחלה למבחן');return}
+ const rev=days.length>=5?2:days.length>=2?1:0;
+ const study=days.slice(0,days.length-rev),revD=days.slice(days.length-rev);
+ const slots=[];(study.length?study:days).forEach(d=>{for(let k=0;k<G.per;k++)slots.push(d)});
+ const out=[],used=new Set();
+ lines.forEach((t,i)=>{const s=Math.floor(i*slots.length/lines.length);used.add(s);out.push({date:slots[s],title:t,lessonId:lid(t)})});
+ let r=0;slots.forEach((d,s)=>{if(!used.has(s)){const t=lines[r++%lines.length];out.push({date:d,title:'חזרה ותרגול: '+t,lessonId:lid(t)})}});
+ if(rev===2){out.push({date:revD[0],title:'חזרה כללית על כל החומר',lessonId:''});out.push({date:revD[1],title:'מבחן לדוגמה בתנאי זמן + מעבר על טעויות',lessonId:''})}
+ else if(rev===1)out.push({date:revD[0],title:'חזרה כללית ומבחן לדוגמה',lessonId:''});
+ for(const [id,t] of Object.entries(S.tasks))if(t.examId===G.exam&&!t.done){delete S.tasks[id];put('tasks/'+id,null)}
+ out.forEach((t,i)=>{const id=uid()+i;const x={...t,examId:G.exam,done:false,ord:i};S.tasks[id]=x;put('tasks/'+id,x)});
+ render();toast(`נוצרו ${out.length} משימות עד ${short(e.date)}`);
+}
+
+/* ---------- lesson engine ---------- */
+let L=null;
+const Q=it=>LES[it[0]].qs[it[1]];
+function startLesson(lid){
+ const l=LES[lid];if(!l)return;
+ L={title:l.title,lid,queue:l.qs.map((_,i)=>[lid,i]),pos:0,hearts:5,miss:0,first:0,re:{},state:'q',ans:null,ord:null};
+ prep();drawL();
+}
+function startPractice(){
+ const pool=Object.keys(S.done).filter(id=>LES[id]).flatMap(id=>LES[id].qs.map((_,i)=>[id,i]));
+ if(!pool.length)return;
+ L={title:'תרגול חוזר',lid:null,queue:shuffle(pool).slice(0,8),pos:0,hearts:5,miss:0,first:0,re:{},state:'q',ans:null,ord:null};
+ prep();drawL();
+}
+function prep(){
+ const q=Q(L.queue[L.pos]);L.state='q';L.ok=null;
+ L.ans=q.t==='entry'?{dr:'',cr:'',act:'dr'}:q.t==='match'?{sel:-1,done:[],bad:null}:q.t==='num'?'':null;
+ L.ord=q.t==='mc'?shuffle(q.o.map((_,i)=>i)):q.t==='entry'?shuffle(q.accts):q.t==='match'?{l:shuffle(q.pairs.map((_,i)=>i)),r:shuffle(q.pairs.map((_,i)=>i))}:null;
+}
+const KIND={mc:'בחר את התשובה הנכונה',tf:'נכון או לא נכון?',num:'חשב והקלד את התשובה',entry:'בנה את פקודת היומן',match:'התאם בין הזוגות'};
+function answerText(q){
+ return q.t==='mc'?q.o[q.a]:q.t==='tf'?(q.a?'נכון':'לא נכון'):q.t==='num'?fmtN(q.a):q.t==='entry'?`חובה: ${q.dr} · זכות: ${q.cr}`:'';
+}
+function ready(){
+ const q=Q(L.queue[L.pos]);
+ return q.t==='mc'||q.t==='tf'?L.ans!==null:q.t==='num'?String(L.ans).trim()!=='':q.t==='entry'?!!(L.ans.dr&&L.ans.cr):false;
+}
+function drawL(){
+ const el=$('#les');el.hidden=false;document.body.style.overflow='hidden';
+ const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה מהשיעור">${I.x}</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(L.pos/L.queue.length*100)}"><i style="width:${Math.max(3,L.pos/L.queue.length*100)}%"></i></div><span class="hearts" aria-label="${L.hearts} לבבות">${I.heart}${L.hearts}</span></div>`;
+ if(L.state==='end'||L.state==='fail'){
+  const win=L.state==='end';
+  el.innerHTML=top+`<div class="lb"><div class="lbi end">${mascot(win?'happy':'sad')}<h2>${win?(L.miss===0?'מושלם! בלי אף טעות':'סיימת את השיעור!'):'נגמרו הלבבות'}</h2><p class="muted">${win?esc(L.title):'לא נורא – ההסברים כבר אצלך. נסה שוב.'}</p>${win?`<div class="kv"><div><b>+${L.gain}</b>נקודות</div><div><b>${L.acc}%</b>דיוק</div><div><b>${streakNow()}</b>ימי רצף</div></div>`:''}</div></div><div class="lf"><div class="lfi">${win?'':`<button class="btn" data-act="retry">נסה שוב</button>`}<button class="btn pri" data-act="quit">${win?'המשך':'חזרה למסלול'}</button></div></div>`;
+  el.querySelector('.lf .btn.pri').focus();
+  return;
+ }
+ const q=Q(L.queue[L.pos]),fb=L.state==='fb',a=L.ans;
+ let body='';
+ if(q.t==='mc'){
+  body=`<div class="opts">${L.ord.map((i,n)=>{let c='opt';if(fb){if(i===q.a)c+=' ok';else if(i===a)c+=' no'}else if(i===a)c+=' sel';return `<button class="${c}" data-act="pick" data-v="${i}" ${fb?'disabled':''}><kbd>${n+1}</kbd>${esc(q.o[i])}</button>`}).join('')}</div>`;
+ }else if(q.t==='tf'){
+  body=`<div class="opts tf">${[true,false].map(v=>{let c='opt';if(fb){if(v===q.a)c+=' ok';else if(v===a)c+=' no'}else if(v===a)c+=' sel';return `<button class="${c}" data-act="pick" data-v="${v}" ${fb?'disabled':''}>${v?'נכון':'לא נכון'}</button>`}).join('')}</div>`;
+ }else if(q.t==='num'){
+  body=`<input class="numi" id="numi" inputmode="decimal" autocomplete="off" value="${esc(a)}" ${fb?'disabled':''} aria-label="התשובה שלך" placeholder="0">`;
+ }else if(q.t==='entry'){
+  const slot=s=>`<button class="slot${a[s]?' fill':''}${!fb&&a.act===s?' act':''}" data-act="slot" data-v="${s}" ${fb?'disabled':''}>${a[s]?esc(a[s]):'בחר חשבון'}</button>`;
+  body=`<div class="tacc"><div class="ts"><b>חובה</b>${slot('dr')}</div><div class="ts"><b>זכות</b>${slot('cr')}</div></div><div class="chips">${L.ord.map(n=>`<button class="chip${n===a.dr||n===a.cr?' used':''}" data-act="chip" data-v="${esc(n)}" ${fb?'disabled':''}>${esc(n)}</button>`).join('')}</div>`;
+ }else if(q.t==='match'){
+  const b=a.bad||[];
+  body=`<div class="mt"><div>${L.ord.l.map(i=>`<button class="opt${a.done.includes(i)?' ok':''}${a.sel===i?' sel':''}${b[0]===i?' no shake':''}" data-act="ml" data-v="${i}" ${a.done.includes(i)||fb?'disabled':''}>${esc(q.pairs[i][0])}</button>`).join('')}</div><div>${L.ord.r.map(i=>`<button class="opt${a.done.includes(i)?' ok':''}${b[1]===i?' no shake':''}" data-act="mr" data-v="${i}" ${a.done.includes(i)||fb?'disabled':''}>${esc(q.pairs[i][1])}</button>`).join('')}</div></div>`;
+ }
+ const foot=fb?`<div class="lf ${L.ok?'ok':'no'}"><div class="lfi"><div class="msg"><h3>${L.ok?['מצוין!','נכון מאוד!','יפה!','בדיוק!'][L.pos%4]:'לא בדיוק'}</h3>${!L.ok&&q.t!=='match'?`<p><b>התשובה הנכונה:</b> ${esc(answerText(q))}</p>`:''}${q.ex?`<p>${esc(q.ex)}</p>`:''}</div><button class="btn ${L.ok?'pri':'dark'}" data-act="next" id="nextb">המשך</button></div></div>`
+  :`<div class="lf"><div class="lfi"><div class="msg muted small">${q.t==='match'?'בחר פריט מימין ואז את ההתאמה שלו משמאל':q.t==='entry'?'בחר משבצת ואז חשבון':''}</div>${q.t==='match'?'':`<button class="btn pri" data-act="check" id="checkb" ${ready()?'':'disabled'}>בדיקה</button>`}</div></div>`;
+ el.innerHTML=top+`<div class="lb"><div class="lbi"><div class="qk">${KIND[q.t]}${L.re[L.queue[L.pos].join(':')]&&L.pos>=LES[L.queue[L.pos][0]].qs.length?' · שאלה חוזרת':''}</div><p class="qq">${esc(q.q||'')}</p>${body}</div></div>`+foot;
+ if(fb)$('#nextb').focus();else if(q.t==='num')$('#numi').focus();
+}
+function check(){
+ if(!ready())return;
+ const q=Q(L.queue[L.pos]);let ok=false;
+ if(q.t==='mc'||q.t==='tf')ok=L.ans===q.a;
+ else if(q.t==='num'){const v=parseFloat(String(L.ans).replace(/[,\s₪]/g,''));ok=Math.abs(v-q.a)<0.005}
+ else if(q.t==='entry')ok=L.ans.dr===q.dr&&L.ans.cr===q.cr;
+ grade(ok);
+}
+function grade(ok){
+ const key=L.queue[L.pos].join(':');
+ L.state='fb';L.ok=ok;
+ if(ok){if(!L.re[key])L.first++}
+ else{L.hearts--;L.miss++;if(!L.re[key]){L.re[key]=1;L.queue.push(L.queue[L.pos])}}
+ drawL();
+}
+function next(){
+ if(L.hearts<=0){L.state='fail';drawL();return}
+ L.pos++;
+ if(L.pos>=L.queue.length){finish();return}
+ prep();drawL();
+}
+function finish(){
+ const uniq=new Set(L.queue.map(x=>x.join(':'))).size;
+ L.acc=Math.round(L.first/uniq*100);
+ L.gain=(L.lid?10:6)+L.hearts*2;
+ S.xp+=L.gain;bump();
+ if(L.lid){
+  S.done[L.lid]=Math.max(S.done[L.lid]||0,L.acc);
+  const t=tasksSorted().find(t=>t.lessonId===L.lid&&!t.done&&t.date<=today());
+  if(t){S.tasks[t.id]={...S.tasks[t.id],done:true};put('tasks/'+t.id,S.tasks[t.id])}
+ }
+ put('progress/main',prog());
+ L.state='end';drawL();render();
+}
+function quit(){L=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render()}
+
+/* ---------- events ---------- */
+document.addEventListener('click',ev=>{
+ const g=ev.target.closest('[data-go]');
+ if(g){location.hash='#'+g.dataset.go;return}
+ const b=ev.target.closest('[data-act]');if(!b)return;
+ const act=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
+ if(act==='tick'){const t=S.tasks[id];if(t){S.tasks[id]={...t,done:b.checked};put('tasks/'+id,S.tasks[id]);render()}return}
+ ev.preventDefault();
+ switch(act){
+  case'les':startLesson(id);break;
+  case'practice':startPractice();break;
+  case'quit':quit();break;
+  case'retry':if(L.lid)startLesson(L.lid);else startPractice();break;
+  case'pick':{const q=Q(L.queue[L.pos]);L.ans=q.t==='tf'?v==='true':Number(v);drawL();break}
+  case'slot':L.ans[v]='';L.ans.act=v;drawL();break;
+  case'chip':{const a=L.ans;if(a.dr===v)a.dr='';if(a.cr===v)a.cr='';a[a.act]=v;a.act=a.act==='dr'?(a.cr?'dr':'cr'):(a.dr?'cr':'dr');drawL();break}
+  case'ml':L.ans.sel=Number(v);L.ans.bad=null;drawL();break;
+  case'mr':{const a=L.ans,r=Number(v);if(a.sel<0){toast('בחר קודם פריט מהעמודה הימנית');break}
+   if(a.sel===r){a.done.push(r);a.sel=-1;a.bad=null;const q=Q(L.queue[L.pos]);if(a.done.length===q.pairs.length){grade(!a.miss);break}}
+   else{a.bad=[a.sel,r];a.miss=1;a.sel=-1}
+   drawL();break}
+  case'check':check();break;
+  case'next':next();break;
+  case'newexam':examDialog(null);break;
+  case'editexam':ev.stopPropagation();examDialog(id);break;
+  case'day':examDialog(null,b.dataset.d);break;
+  case'close':$('#dlg').close();break;
+  case'delexam':{delete S.exams[id];put('exams/'+id,null);for(const [tid,t] of Object.entries(S.tasks))if(t.examId===id&&!t.done){delete S.tasks[tid];put('tasks/'+tid,null)}$('#dlg').close();render();toast('המבחן נמחק');break}
+  case'planfor':G.exam=id;location.hash='#plan';if(view==='plan')render();break;
+  case'deltask':delete S.tasks[id];put('tasks/'+id,null);render();break;
+  case'mprev':cm.m--;if(cm.m<0){cm.m=11;cm.y--}render();break;
+  case'mnext':cm.m++;if(cm.m>11){cm.m=0;cm.y++}render();break;
+  case'mtoday':{const d=new Date();cm={y:d.getFullYear(),m:d.getMonth()};render();break}
+ }
+});
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.id==='numi'&&L){L.ans=t.value;const c=$('#checkb');if(c)c.disabled=!ready()}
+ else if(t.id==='g-topics')G.topics=t.value;
+ else if(t.id==='g-start')G.start=t.value;
+});
+document.addEventListener('change',ev=>{
+ const t=ev.target;
+ if(t.id==='g-exam'){G.exam=t.value;render()}
+ else if(t.id==='g-per')G.per=Number(t.value);
+ else if(t.dataset.wd!=null){const i=Number(t.dataset.wd);G.wd=t.checked?[...new Set([...G.wd,i])]:G.wd.filter(x=>x!==i)}
+ else if(t.id==='g-show'){G.showDone=t.checked;render()}
+});
+document.addEventListener('submit',ev=>{
+ if(ev.target.id==='gf'){ev.preventDefault();G.topics=$('#g-topics').value;G.start=$('#g-start').value||today();document.activeElement?.blur();generate()}
+ else if(ev.target.id==='af'){ev.preventDefault();const title=$('#a-title').value.trim(),date=$('#a-date').value;if(!title||!date)return;const id=uid();S.tasks[id]={date,title,examId:'',lessonId:'',done:false,ord:0};put('tasks/'+id,S.tasks[id]);document.activeElement?.blur();render();toast('המשימה נוספה')}
+});
+document.addEventListener('keydown',ev=>{
+ if(!L||$('#les').hidden)return;
+ if(ev.key==='Escape'){quit();return}
+ const q=L.state==='q'?Q(L.queue[L.pos]):null;
+ if(ev.key==='Enter'){ev.preventDefault();if(L.state==='q')check();else if(L.state==='fb')next();else quit();return}
+ if(q&&q.t==='mc'&&/^[1-9]$/.test(ev.key)){const n=Number(ev.key)-1;if(L.ord[n]!=null){L.ans=L.ord[n];drawL()}}
+});
+function route(){const h=location.hash.slice(1);view=['path','calendar','plan'].includes(h)?h:'path';render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+/* ---------- cloud sync ---------- */
+async function connect(){
+ try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db)return;
+ const err=()=>{};
+ db.doc('progress/main').onSnapshot(s=>{
+  if(s.exists){const d=s.data();S.xp=d.xp||0;S.done={...(d.done||{})};S.streak=d.streak||0;S.last=d.last||''}
+  else if(!s.metadata.fromCache&&!S.synced&&(S.xp||Object.keys(S.done).length))put('progress/main',prog());
+  saveLocal();render();
+ },err);
+ const sync=(col,key)=>db.collection(col).onSnapshot(s=>{
+  if(s.metadata.fromCache&&s.empty)return;
+  const o={};s.docs.forEach(d=>{o[d.id]={...d.data()}});
+  if(!s.metadata.fromCache&&!S.synced)for(const id in S[key])if(!o[id]){o[id]=S[key][id];put(col+'/'+id,o[id])}
+  S[key]=o;if(!s.metadata.fromCache&&key==='tasks')S.synced=true;
+  saveLocal();render();
+ },err);
+ sync('exams','exams');sync('tasks','tasks');
+}
+
+function start(data){
+ if(data&&data.L&&data.L.queue&&data.L.queue.every(x=>LES[x[0]]&&LES[x[0]].qs[x[1]]))L=data.L;
+ route();
+ if(L)drawL();
+ connect();
+}
+window.claude?.hot?.snapshot?.(()=>({L}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
