@@ -107,6 +107,8 @@ main{padding-block:20px 60px}
 .mt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mt div{display:grid;gap:10px;align-content:start}
 .mt .opt{justify-content:center;text-align:center;min-height:54px;font-size:16px}
+.mt .opt.ok{background:var(--pc);border-color:var(--ink);box-shadow:0 4px 0 var(--ink);color:#101418}
+.mt .opt.ok:disabled{opacity:1}
 .shake{animation:sh .3s}
 @keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
 .lf{border-top:2px solid var(--con);padding:16px max(16px,4vw) max(16px,env(safe-area-inset-bottom))}
@@ -499,6 +501,7 @@ function prep(){
  L.ans=q.t==='entry'?{dr:'',cr:'',act:'dr'}:q.t==='match'?{sel:-1,done:[],dR:[],bad:null}:q.t==='num'?'':null;
  L.ord=q.t==='mc'?shuffle(q.o.map((_,i)=>i)):q.t==='entry'?shuffle(q.accts):q.t==='match'?{l:shuffle(q.pairs.map((_,i)=>i)),r:shuffle(q.pairs.map((_,i)=>i))}:null;
 }
+const PC=['#ffe600','#9fd3ff','#ffb3d1','#a8e6a0','#ffc78a','#cdb8ff'];
 const KIND={mc:'בחר את התשובה הנכונה',tf:'נכון או לא נכון?',num:'חשב והקלד את התשובה',entry:'בנה את פקודת היומן',match:'התאם בין הזוגות'};
 function answerText(q){
  return q.t==='mc'?q.o[q.a]:q.t==='tf'?(q.a?'נכון':'לא נכון'):q.t==='num'?fmtN(q.a):q.t==='entry'?`חובה: ${q.dr} · זכות: ${q.cr}`:'';
@@ -529,7 +532,7 @@ function drawL(){
   body=`<div class="tacc"><div class="ts"><b>חובה</b>${slot('dr')}</div><div class="ts"><b>זכות</b>${slot('cr')}</div></div><div class="chips">${L.ord.map(n=>`<button class="chip${n===a.dr||n===a.cr?' used':''}" data-act="chip" data-v="${esc(n)}" ${fb?'disabled':''}>${esc(n)}</button>`).join('')}</div>`;
  }else if(q.t==='match'){
   const b=a.bad||[];
-  body=`<div class="mt"><div>${L.ord.l.map(i=>`<button class="opt${a.done.includes(i)?' ok':''}${a.sel===i?' sel':''}${b[0]===i?' no shake':''}" data-act="ml" data-v="${i}" ${a.done.includes(i)||fb?'disabled':''}>${esc(q.pairs[i][0])}</button>`).join('')}</div><div>${L.ord.r.map(i=>`<button class="opt${(a.dR||a.done).includes(i)?' ok':''}${b[1]===i?' no shake':''}" data-act="mr" data-v="${i}" ${(a.dR||a.done).includes(i)||fb?'disabled':''}>${esc(q.pairs[i][1])}</button>`).join('')}</div></div>`;
+  body=`<div class="mt"><div>${L.ord.l.map(i=>`<button ${a.done.includes(i)?`style="--pc:${PC[a.done.indexOf(i)%PC.length]}"`:''} class="opt${a.done.includes(i)?' ok':''}${a.sel===i?' sel':''}${b[0]===i?' no shake':''}" data-act="ml" data-v="${i}" ${a.done.includes(i)||fb?'disabled':''}>${esc(q.pairs[i][0])}</button>`).join('')}</div><div>${L.ord.r.map(i=>`<button ${a.dR.includes(i)?`style="--pc:${PC[a.dR.indexOf(i)%PC.length]}"`:''} class="opt${a.dR.includes(i)?' ok':''}${b[1]===i?' no shake':''}" data-act="mr" data-v="${i}" ${a.dR.includes(i)||fb?'disabled':''}>${esc(q.pairs[i][1])}</button>`).join('')}</div></div>`;
  }
  const foot=fb?`<div class="lf ${L.ok?'ok':'no'}"><div class="lfi"><div class="msg"><h3>${L.ok?['מצוין!','נכון מאוד!','יפה!','בדיוק!'][L.pos%4]:'לא בדיוק'}</h3>${!L.ok&&q.t!=='match'?`<p><b>התשובה הנכונה:</b> ${esc(answerText(q))}</p>`:''}${q.ex?`<p>${esc(q.ex)}</p>`:''}</div><button class="btn ${L.ok?'pri':'dark'}" data-act="next" id="nextb">המשך</button></div></div>`
   :`<div class="lf"><div class="lfi"><div class="msg muted small">${q.t==='match'?'בחר פריט מימין ואז את ההתאמה שלו משמאל':q.t==='entry'?'בחר משבצת ואז חשבון':''}</div>${q.t==='match'?'':`<button class="btn pri" data-act="check" id="checkb" ${ready()?'':'disabled'}>בדיקה</button>`}</div></div>`;
