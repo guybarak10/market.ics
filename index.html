@@ -265,6 +265,10 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .lf.no h3{color:var(--bad)}.lf.no h3 i{background:var(--bad)}
 .lfi .msg p{margin:6px 0 0;font-size:15px}
 .lfi .btn{min-width:150px;margin-inline-start:auto}
+.lfi .qhelp{flex-basis:100%}
+.lfi .btn.hintb{min-width:0;margin-inline-start:0;padding-inline:16px}
+.opt.elim{opacity:.35;text-decoration:line-through}
+.hintt{background:light-dark(#fff6b0,#4a4210);border-radius:14px;padding:10px 12px;margin:0 0 14px;font-size:15px}
 .end{text-align:center;padding-top:5vh}
 .end svg.m{width:140px;height:140px}
 .end.win svg.m{animation:hop 1s ease-in-out 2}
@@ -799,7 +803,7 @@ function startWeak(sub){
  prep();drawL();
 }
 function prep(){
- const q=Q(L.queue[L.pos]);L.state='q';L.ok=null;
+ const q=Q(L.queue[L.pos]);L.state='q';L.ok=null;L.hint=0;L.elim=[];L.hintTxt='';
  L.ans=q.t==='entry'?{dr:'',cr:'',act:'dr'}:q.t==='match'?{sel:-1,m:{},ord:[]}:q.t==='num'?'':null;
  L.ord=q.t==='mc'?shuffle(q.o.map((_,i)=>i)):q.t==='entry'?shuffle(q.accts):q.t==='match'?{l:shuffle(q.pairs.map((_,i)=>i)),r:shuffle(q.pairs.map((_,i)=>i))}:null;
 }
@@ -858,7 +862,7 @@ function drawL(){
  const ic=k=>`<span class="ic">${k?I.check:I.x}</span>`;
  let body='';
  if(q.t==='mc'){
-  body=`<div class="opts">${L.ord.map((i,n)=>{let c='opt',x='';if(fb){if(i===q.a){c+=' ok';x=ic(1)}else if(i===a){c+=' no'+(L.ok===false?' shake':'');x=ic(0)}}else if(i===a)c+=' sel';return `<button class="${c}" data-act="pick" data-v="${i}" ${fb?'disabled':''}><kbd>${n+1}</kbd><span>${esc(q.o[i])}</span>${x}</button>`}).join('')}</div>`;
+  body=`<div class="opts">${L.ord.map((i,n)=>{let c='opt',x='';if(fb){if(i===q.a){c+=' ok';x=ic(1)}else if(i===a){c+=' no'+(L.ok===false?' shake':'');x=ic(0)}}else if(i===a)c+=' sel';const el=!fb&&(L.elim||[]).includes(i);if(el)c+=' elim';return `<button class="${c}" data-act="pick" data-v="${i}" ${fb||el?'disabled':''}><kbd>${n+1}</kbd><span>${esc(q.o[i])}</span>${x}</button>`}).join('')}</div>`;
  }else if(q.t==='tf'){
   body=`<div class="opts tf">${[true,false].map(v=>{let c='opt',x='';if(fb){if(v===q.a){c+=' ok';x=ic(1)}else if(v===a){c+=' no shake';x=ic(0)}}else if(v===a)c+=' sel';return `<button class="${c}" data-act="pick" data-v="${v}" ${fb?'disabled':''}>${x}${v?'נכון':'לא נכון'}</button>`}).join('')}</div>`;
  }else if(q.t==='num'){
@@ -876,10 +880,25 @@ function drawL(){
   body=`<div class="mt"><div>${L.ord.l.map(lb).join('')}</div><div>${L.ord.r.map(rb).join('')}</div></div>`;
  }
  const foot=fb?`<div class="lf fb ${L.ok?'ok':'no'}"><div class="lfi"><div class="msg"><h3><i>${L.ok?I.check:I.x}</i>${L.ok?['מצוין!','נכון מאוד!','יפה!','בדיוק!'][L.pos%4]:'לא בדיוק'}</h3>${!L.ok?`<p><b>התשובה הנכונה:</b> ${esc(answerText(q))}</p>`:''}${q.ex?`<p>${esc(q.ex)}</p>`:''}</div><button class="btn ${L.ok?'okb':'badb'}" data-act="next" id="nextb">המשך</button></div></div>`
-  :`<div class="lf"><div class="lfi"><div class="msg muted small">${q.t==='match'?'בחר פריט מימין ואז את ההתאמה שלו משמאל. לחיצה על זוג מבטלת אותו':q.t==='entry'?'בחר משבצת ואז חשבון':''}</div><button class="btn pri" data-act="check" id="checkb" ${ready()?'':'disabled'}>בדיקה</button></div></div>`;
+  :`<div class="lf"><div class="lfi">${q.t==='match'||q.t==='entry'?`<div class="msg muted small qhelp">${q.t==='match'?'בחר פריט מימין ואז את ההתאמה שלו משמאל. לחיצה על זוג מבטלת אותו':'בחר משבצת ואז חשבון'}</div>`:''}<button class="btn hintb" data-act="hint" ${L.hint?'disabled':''}>💡 רמז</button><button class="btn pri" data-act="check" id="checkb" ${ready()?'':'disabled'}>בדיקה</button></div></div>`;
  const sub=subjOfIt(L.queue[L.pos]);
- el.innerHTML=top+`<div class="lb"><div class="lbi"><div class="qk"><span>${KIND[q.t]}${L.pos>=(L.base||L.queue.length)?' · שאלה חוזרת':''}</span>${L.mode!=='lesson'?`<span class="tagc">${SUBJ[sub]}</span>`:''}</div><p class="qq">${esc(q.q||'')}</p>${body}</div></div>`+foot;
+ el.innerHTML=top+`<div class="lb"><div class="lbi"><div class="qk"><span>${KIND[q.t]}${L.pos>=(L.base||L.queue.length)?' · שאלה חוזרת':''}</span>${L.mode!=='lesson'?`<span class="tagc">${SUBJ[sub]}</span>`:''}</div><p class="qq">${esc(q.q||'')}</p>${!fb&&L.hintTxt?`<p class="hintt">💡 ${esc(L.hintTxt)}</p>`:''}${body}</div></div>`+foot;
  if(fb)$('#nextb').focus();else if(q.t==='num')$('#numi').focus();
+}
+function useHint(){
+ if(!L||L.state!=='q'||L.hint)return;
+ const it=L.queue[L.pos],q=Q(it),a=L.ans;L.hint=1;
+ if(q.t==='mc'){const wrong=shuffle(q.o.map((_,i)=>i).filter(i=>i!==q.a));L.elim=wrong.slice(0,Math.max(1,Math.ceil(wrong.length/2)));if(L.elim.includes(a))L.ans=null;L.hintTxt=L.elim.length>1?'הורדנו '+L.elim.length+' תשובות שגויות':'הורדנו תשובה שגויה אחת'}
+ else if(q.t==='tf'){const l=LES[it[0]];L.hintTxt='הנושא: '+l.unit.title+(l.title&&l.title!==l.unit.title?' · '+l.title:'')+'. קרא שוב כל מילה במשפט: מילה אחת יכולה להפוך אותו.'}
+ else if(q.t==='entry'){if(a.cr===q.dr)a.cr='';a.dr=q.dr;a.act='cr';a.pop='dr';L.hintTxt='מילאנו את צד החובה. נשאר לך לבחור את צד הזכות.'}
+ else if(q.t==='match'){const good=l=>a.m[l]!=null&&q.pairs[l][1]===q.pairs[a.m[l]][1];
+  const l=L.ord.l.find(i=>!good(i));
+  if(l!=null){const r=q.pairs.map((_,j)=>j).find(j=>q.pairs[j][1]===q.pairs[l][1]&&!a.ord.some(x=>a.m[x]===j&&good(x)));
+   const own=a.ord.find(x=>a.m[x]===r);if(own!=null){delete a.m[own];a.ord=a.ord.filter(x=>x!==own)}
+   if(a.m[l]!=null){delete a.m[l];a.ord=a.ord.filter(x=>x!==l)}
+   a.m[l]=r;a.ord.push(l);a.just=[l,r];a.sel=-1}
+  L.hintTxt='התאמנו בשבילך זוג אחד נכון.'}
+ drawL();
 }
 function check(){
  if(!ready())return;
@@ -954,6 +973,7 @@ document.addEventListener('click',ev=>{
    if(own!=null){delete a.m[own];a.ord=a.ord.filter(x=>x!==own)}
    a.m[a.sel]=r;a.ord.push(a.sel);a.just=[a.sel,r];a.sel=-1;drawL();break}
   case'check':check();break;
+  case'hint':useHint();break;
   case'next':next();break;
   case'day':dayDialog(b.dataset.d);break;
   case'cmode':CM=v;render();break;
