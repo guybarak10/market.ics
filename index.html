@@ -66,6 +66,7 @@ main.wrap{padding-top:22px;padding-bottom:64px}
 .btn.sm{min-height:36px;padding:4px 14px;font-size:14px;border-radius:12px;box-shadow:0 3px 0 var(--line2)}
 .btn.sm.sc{box-shadow:0 3px 0 color-mix(in srgb,var(--sc) 65%,#000)}
 .btn.wide{width:100%}
+.btn svg{width:22px;height:22px}
 .link{background:none;border:0;color:var(--acc);font-weight:700;padding:8px 2px;min-height:40px}
 .muted{color:var(--mute)}.small{font-size:14px}
 .card{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--sh)}
@@ -543,14 +544,29 @@ function vHome(){
  const progC=`<section class="card"><div class="kv"><div><b>${S.rounds||0}</b>משחקים</div><div><b>${fmtN(S.xp)}</b>נקודות</div><div><b>${streakNow()}</b>ימי רצף</div></div>
   ${['acc','tax'].map(k=>{const t=POOL[k].length,mm=mastered(POOL[k]);const us=Object.entries(UNITS).filter(([uk,x])=>subOf(x.c)===k);
    return `<details class="sp s-${k}"><summary><div class="pr"><b>${SUBJ[k]}</b><div class="bar"><i style="width:${t?Math.max(2,mm/t*100):0}%"></i></div><span class="muted">${t?`${mm}/${t}`:'אין חומר'}</span></div></summary>${us.map(([uk,x])=>{const pl=POOLU[uk]||[],um=mastered(pl),r=pl.length?um/pl.length:0;return `<div class="wu"><div class="wt">${esc(x.u.title)}<div class="bar"><i style="width:${Math.max(3,r*100)}%"></i></div></div><span class="pc">${Math.round(r*100)}%</span><button class="btn sm" data-act="unit" data-v="${esc(uk)}">תרגל</button></div>`}).join('')}</details>`}).join('')}</section>`;
- return h+`<div class="hstack">${cd}${todayC}<h2 class="sect">ההתקדמות שלי</h2><div class="hgrid">${hero}${progC}</div></div>`;
+ return h+`<div class="hstack">${cd}${todayC}</div>`;
 }
 const OFFS=[0,62,88,62,0,-62,-88,-62];
+let GV='path';
+function courseCard(c){
+ const pool=POOLC[c.id]||[],m=mastered(pool),pc=pool.length?Math.round(m/pool.length*100):0,cls='s-'+subOf(c);
+ const ex=upcoming().find(e=>courseFor(e.course)===c),days=ex?diff(today(),ex.date):null;
+ const us=weakUnits(Object.entries(UNITS).filter(([k,x])=>x.c.id===c.id),99);
+ return `<section class="card hero ${cls}"><div class="hh"><div class="ring">${ring(pc)}<div class="rv"><b>${pc}%</b><small>שליטה</small></div></div><div class="hi"><span class="tagc">${SUBJ[subOf(c)]}</span><h2>מוכנות ל${esc(ex?ex.course:shortName(c))}</h2><div class="meta">${ex?'המבחן '+daysTxt(days):'אין מבחן קרוב'}</div><div class="muted small" style="margin-top:10px">שולט ב-${m} מתוך ${pool.length} שאלות</div></div></div>
+  <div class="weak"><h4>היחידות, מהחלשה לחזקה</h4>${us.map(u=>`<div class="wu"><div class="wt">${esc(u.x.u.title)}<div class="bar"><i style="width:${Math.max(3,u.r*100)}%"></i></div></div><span class="pc">${Math.round(u.r*100)}%</span><button class="btn sm" data-act="unit" data-v="${esc(u.k)}">תרגל</button></div>`).join('')}</div>
+  <button class="btn pri wide" data-act="course" data-v="${esc(c.id)}">תרגל את כל ${esc(shortName(c))}</button></section>`;
+}
+function vProgress(){
+ const st=`<section class="card"><div class="kv"><div><b>${S.rounds||0}</b>משחקים</div><div><b>${fmtN(S.xp)}</b>נקודות</div><div><b>${streakNow()}</b>ימי רצף</div></div></section>`;
+ const cs=C.filter(c=>POOLC[c.id]).sort((a,b)=>(subOf(a)==='acc'?0:1)-(subOf(b)==='acc'?0:1));
+ return `<div class="hstack"><div class="ch" style="margin:0"><h2>ההתקדמות שלי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>${st}${cs.map(courseCard).join('')}</div>`;
+}
 function vGames(){
+ if(GV==='progress')return vProgress();
  const R=S.rounds||0;
  if(!POOL.acc.length&&!POOL.tax.length)return `<div class="empty">${mascot()}<p>עדיין אין חומר לימוד. שלח את הסיכומים ואבנה מהם שאלות.</p></div>`;
  const fs=focusStatus(),np=roundPlan(R+1);
- let h=`<div class="course"><section class="card gtop"><h2>משחק ${R+1} · ${esc(np.label)}</h2>
+ let h=`<div class="course"><button class="btn wide" style="margin-bottom:14px" data-act="gview" data-v="progress">${I.target} התקדמות בחשבונאות ובמיסים</button><section class="card gtop"><h2>משחק ${R+1} · ${esc(np.label)}</h2>
   <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>${C.filter(c=>POOLC[c.id]).map(c=>`<optgroup label="יחידה · ${esc(shortName(c))}">${c.units.filter(u=>POOLU[c.id+'/'+u.id]).map(u=>`<option value="u:${esc(c.id+'/'+u.id)}" ${FOC==='u:'+c.id+'/'+u.id?'selected':''}>${esc(u.title)}</option>`).join('')}</optgroup>`).join('')}</select></div>
   <div class="fstat ${fs.cls}">${I.target}<div>${fs.html}</div></div></section>`;
  const from=Math.max(1,R-2),to=R+7,ROWH=132,W=280,cx=n=>W/2+OFFS[n%8];
@@ -702,6 +718,12 @@ function startRound(){
  L=newL({mode:'round',title:'משחק '+n+' · '+p.label},q);
  prep();drawL();
 }
+function startCourse(id){
+ const c=C.find(x=>x.id===id);if(!c)return;
+ const q=pick(POOLC[id]||[],ROUND,new Set());if(!q.length)return;
+ L=newL({mode:'course',key:id,title:'תרגול · '+shortName(c)},q);
+ prep();drawL();
+}
 function startUnit(k){
  const x=UNITS[k];if(!x)return;
  const q=pick(POOLU[k],ROUND,new Set());if(!q.length)return;
@@ -847,9 +869,11 @@ document.addEventListener('click',ev=>{
   case'les':startLesson(id);break;
   case'round':startRound();break;
   case'unit':startUnit(v);break;
+  case'course':startCourse(v);break;
+  case'gview':GV=v;render();window.scrollTo(0,0);break;
   case'weak':startWeak(v);break;
   case'quit':quit();break;
-  case'retry':if(L.mode==='lesson')startLesson(L.lid);else if(L.mode==='weak')startWeak(L.sub);else if(L.mode==='unit')startUnit(L.key);else startRound();break;
+  case'retry':if(L.mode==='lesson')startLesson(L.lid);else if(L.mode==='weak')startWeak(L.sub);else if(L.mode==='unit')startUnit(L.key);else if(L.mode==='course')startCourse(L.key);else startRound();break;
   case'pick':{const q=Q(L.queue[L.pos]);L.ans=q.t==='tf'?v==='true':Number(v);drawL();break}
   case'slot':L.ans[v]='';L.ans.act=v;drawL();break;
   case'chip':{const a=L.ans;if(a.dr===v)a.dr='';if(a.cr===v)a.cr='';a[a.act]=v;a.pop=a.act;a.act=a.act==='dr'?(a.cr?'dr':'cr'):(a.dr?'cr':'dr');drawL();break}
@@ -900,7 +924,7 @@ document.addEventListener('keydown',ev=>{
  if(ev.key==='Enter'){ev.preventDefault();if(L.state==='q')check();else if(L.state==='fb')next();else quit();return}
  if(q&&q.t==='mc'&&/^[1-9]$/.test(ev.key)){const n=Number(ev.key)-1;if(L.ord[n]!=null){L.ans=L.ord[n];drawL()}}
 });
-function route(){let h=location.hash.slice(1);if(h==='plan'){CM='plan';h='calendar';history.replaceState(null,'','#calendar')}view=['home','games','calendar'].includes(h)?h:'home';render();window.scrollTo(0,0)}
+function route(){let h=location.hash.slice(1);if(h==='plan'){CM='plan';h='calendar';history.replaceState(null,'','#calendar')}view=['home','games','calendar'].includes(h)?h:'home';GV='path';render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 /* ---------- cloud sync ---------- */
