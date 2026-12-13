@@ -492,7 +492,7 @@ function startWeak(){
 }
 function prep(){
  const q=Q(L.queue[L.pos]);L.state='q';L.ok=null;
- L.ans=q.t==='entry'?{dr:'',cr:'',act:'dr'}:q.t==='match'?{sel:-1,done:[],bad:null}:q.t==='num'?'':null;
+ L.ans=q.t==='entry'?{dr:'',cr:'',act:'dr'}:q.t==='match'?{sel:-1,done:[],dR:[],bad:null}:q.t==='num'?'':null;
  L.ord=q.t==='mc'?shuffle(q.o.map((_,i)=>i)):q.t==='entry'?shuffle(q.accts):q.t==='match'?{l:shuffle(q.pairs.map((_,i)=>i)),r:shuffle(q.pairs.map((_,i)=>i))}:null;
 }
 const KIND={mc:'בחר את התשובה הנכונה',tf:'נכון או לא נכון?',num:'חשב והקלד את התשובה',entry:'בנה את פקודת היומן',match:'התאם בין הזוגות'};
@@ -525,7 +525,7 @@ function drawL(){
   body=`<div class="tacc"><div class="ts"><b>חובה</b>${slot('dr')}</div><div class="ts"><b>זכות</b>${slot('cr')}</div></div><div class="chips">${L.ord.map(n=>`<button class="chip${n===a.dr||n===a.cr?' used':''}" data-act="chip" data-v="${esc(n)}" ${fb?'disabled':''}>${esc(n)}</button>`).join('')}</div>`;
  }else if(q.t==='match'){
   const b=a.bad||[];
-  body=`<div class="mt"><div>${L.ord.l.map(i=>`<button class="opt${a.done.includes(i)?' ok':''}${a.sel===i?' sel':''}${b[0]===i?' no shake':''}" data-act="ml" data-v="${i}" ${a.done.includes(i)||fb?'disabled':''}>${esc(q.pairs[i][0])}</button>`).join('')}</div><div>${L.ord.r.map(i=>`<button class="opt${a.done.includes(i)?' ok':''}${b[1]===i?' no shake':''}" data-act="mr" data-v="${i}" ${a.done.includes(i)||fb?'disabled':''}>${esc(q.pairs[i][1])}</button>`).join('')}</div></div>`;
+  body=`<div class="mt"><div>${L.ord.l.map(i=>`<button class="opt${a.done.includes(i)?' ok':''}${a.sel===i?' sel':''}${b[0]===i?' no shake':''}" data-act="ml" data-v="${i}" ${a.done.includes(i)||fb?'disabled':''}>${esc(q.pairs[i][0])}</button>`).join('')}</div><div>${L.ord.r.map(i=>`<button class="opt${(a.dR||a.done).includes(i)?' ok':''}${b[1]===i?' no shake':''}" data-act="mr" data-v="${i}" ${(a.dR||a.done).includes(i)||fb?'disabled':''}>${esc(q.pairs[i][1])}</button>`).join('')}</div></div>`;
  }
  const foot=fb?`<div class="lf ${L.ok?'ok':'no'}"><div class="lfi"><div class="msg"><h3>${L.ok?['מצוין!','נכון מאוד!','יפה!','בדיוק!'][L.pos%4]:'לא בדיוק'}</h3>${!L.ok&&q.t!=='match'?`<p><b>התשובה הנכונה:</b> ${esc(answerText(q))}</p>`:''}${q.ex?`<p>${esc(q.ex)}</p>`:''}</div><button class="btn ${L.ok?'pri':'dark'}" data-act="next" id="nextb">המשך</button></div></div>`
   :`<div class="lf"><div class="lfi"><div class="msg muted small">${q.t==='match'?'בחר פריט מימין ואז את ההתאמה שלו משמאל':q.t==='entry'?'בחר משבצת ואז חשבון':''}</div>${q.t==='match'?'':`<button class="btn pri" data-act="check" id="checkb" ${ready()?'':'disabled'}>בדיקה</button>`}</div></div>`;
@@ -536,7 +536,7 @@ function check(){
  if(!ready())return;
  const q=Q(L.queue[L.pos]);let ok=false;
  if(q.t==='mc'||q.t==='tf')ok=L.ans===q.a;
- else if(q.t==='num'){const v=parseFloat(String(L.ans).replace(/[,\s₪]/g,''));ok=Math.abs(v-q.a)<0.005}
+ else if(q.t==='num'){const v=parseFloat(String(L.ans).replace(/[,\s₪]/g,''));ok=Math.abs(v-q.a)<=Math.max(0.005,Math.abs(q.a)*0.0002)}
  else if(q.t==='entry')ok=L.ans.dr===q.dr&&L.ans.cr===q.cr;
  grade(ok);
 }
@@ -589,7 +589,7 @@ document.addEventListener('click',ev=>{
   case'chip':{const a=L.ans;if(a.dr===v)a.dr='';if(a.cr===v)a.cr='';a[a.act]=v;a.act=a.act==='dr'?(a.cr?'dr':'cr'):(a.dr?'cr':'dr');drawL();break}
   case'ml':L.ans.sel=Number(v);L.ans.bad=null;drawL();break;
   case'mr':{const a=L.ans,r=Number(v);if(a.sel<0){toast('בחר קודם פריט מהעמודה הימנית');break}
-   if(a.sel===r){a.done.push(r);a.sel=-1;a.bad=null;const q=Q(L.queue[L.pos]);if(a.done.length===q.pairs.length){grade(!a.miss);break}}
+   const q0=Q(L.queue[L.pos]);if(q0.pairs[a.sel][1]===q0.pairs[r][1]){a.done.push(a.sel);(a.dR=a.dR||[]).push(r);a.sel=-1;a.bad=null;const q=Q(L.queue[L.pos]);if(a.done.length===q.pairs.length){grade(!a.miss);break}}
    else{a.bad=[a.sel,r];a.miss=1;a.sel=-1}
    drawL();break}
   case'check':check();break;
