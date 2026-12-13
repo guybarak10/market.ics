@@ -401,6 +401,7 @@ textarea.in{min-height:150px;line-height:1.5}
 <script src="content.js"></script>
 <script src="schedule.js"></script>
 <script src="jokes.js"></script>
+<script src="hints.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -887,17 +888,8 @@ function drawL(){
 }
 function useHint(){
  if(!L||L.state!=='q'||L.hint)return;
- const it=L.queue[L.pos],q=Q(it),a=L.ans;L.hint=1;
- if(q.t==='mc'){const wrong=shuffle(q.o.map((_,i)=>i).filter(i=>i!==q.a));L.elim=wrong.slice(0,Math.max(1,Math.ceil(wrong.length/2)));if(L.elim.includes(a))L.ans=null;L.hintTxt=L.elim.length>1?'הורדנו '+L.elim.length+' תשובות שגויות':'הורדנו תשובה שגויה אחת'}
- else if(q.t==='tf'){const l=LES[it[0]];L.hintTxt='הנושא: '+l.unit.title+(l.title&&l.title!==l.unit.title?' · '+l.title:'')+'. קרא שוב כל מילה במשפט: מילה אחת יכולה להפוך אותו.'}
- else if(q.t==='entry'){if(a.cr===q.dr)a.cr='';a.dr=q.dr;a.act='cr';a.pop='dr';L.hintTxt='מילאנו את צד החובה. נשאר לך לבחור את צד הזכות.'}
- else if(q.t==='match'){const good=l=>a.m[l]!=null&&q.pairs[l][1]===q.pairs[a.m[l]][1];
-  const l=L.ord.l.find(i=>!good(i));
-  if(l!=null){const r=q.pairs.map((_,j)=>j).find(j=>q.pairs[j][1]===q.pairs[l][1]&&!a.ord.some(x=>a.m[x]===j&&good(x)));
-   const own=a.ord.find(x=>a.m[x]===r);if(own!=null){delete a.m[own];a.ord=a.ord.filter(x=>x!==own)}
-   if(a.m[l]!=null){delete a.m[l];a.ord=a.ord.filter(x=>x!==l)}
-   a.m[l]=r;a.ord.push(l);a.just=[l,r];a.sel=-1}
-  L.hintTxt='התאמנו בשבילך זוג אחד נכון.'}
+ const it=L.queue[L.pos],l=LES[it[0]],h=(window.HINTS||{})[it[0]+':'+it[1]];
+ L.hint=1;L.hintTxt=h||('הנושא: '+l.unit.title+(l.title&&l.title!==l.unit.title?' · '+l.title:''));
  drawL();
 }
 function check(){
