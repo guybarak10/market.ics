@@ -41,6 +41,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .stats{display:flex;gap:8px;margin-inline-start:auto}
 .chipst{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 10px;font-weight:800;font-size:15px;box-shadow:var(--sh)}
 .chipst svg{width:20px;height:20px}
+button.chipst{font:inherit;font-weight:800;color:inherit;cursor:pointer}.rkchip{font-size:15px}
 .tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:16px;margin-inline-start:auto}
 .tabs button{display:flex;align-items:center;gap:7px;border:0;background:none;border-radius:12px;min-height:40px;padding:6px 16px;font-weight:700;color:var(--mute)}
 .tabs button svg{width:22px;height:22px}
@@ -542,7 +543,7 @@ let view='home',pending=false;
 function busy(){const a=document.activeElement;return a&&$('#main').contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'}
 function render(){
  {const mt=$('#mytitle');if(mt)mt.textContent='🏅 '+RANKS[rankIdx(S.xp||0)].n}
- $('#stats').innerHTML=`<span class="chipst" title="רצף ימים">${I.flame}${streakNow()}</span><span class="chipst" title="נקודות">${I.bolt}${fmtN(S.xp)}</span>`;
+ $('#stats').innerHTML=`<span class="chipst" title="רצף ימים">${I.flame}${streakNow()}</span><button class="chipst rkchip" data-act="ranks" title="הדרגה שלך">🏅<span>דרגה ${rankIdx(S.xp||0)+1}</span></button>`;
  document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(busy()){pending=true;return}
  pending=false;
@@ -627,7 +628,7 @@ function vGames(){
  if(GV==='focus')return `<div class="hstack"><div class="ch" style="margin:0"><h2>תרגל לפי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div><section class="card gtop"><h2>המשחק הבא: משחק ${R+1} · ${esc(np.label)}</h2>
   <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>${C.filter(c=>POOLC[c.id]).map(c=>`<optgroup label="יחידה · ${esc(shortName(c))}">${c.units.filter(u=>POOLU[c.id+'/'+u.id]).map(u=>`<option value="u:${esc(c.id+'/'+u.id)}" ${FOC==='u:'+c.id+'/'+u.id?'selected':''}>${esc(u.title)}</option>`).join('')}</optgroup>`).join('')}</select></div>
   <div class="fstat ${fs.cls}">${I.target}<div>${fs.html}</div></div></section>`+'</div>';
- let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress">${I.target} התקדמות</button><button class="btn" data-act="gview" data-v="ranks">🏅 דרגות</button><button class="btn" data-act="gview" data-v="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> תרגל לפי: ${esc(focLbl)}</button></div>`;
+ let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress">${I.target} התקדמות</button><button class="btn" data-act="gview" data-v="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> תרגל לפי: ${esc(focLbl)}</button></div>`;
  const from=1,to=Math.max(100,R+8),GAP=R>=from?46:0,ROWH=118,W=280,cx=n=>W/2+OFFS[n%8];
  const pts=[];let st='';
  for(let n=from;n<=to;n++){
@@ -925,7 +926,7 @@ function quit(){if(L&&L.state!=='end'&&L.pos>0)put(P.prog,prog());L=null;$('#les
 /* ---------- events ---------- */
 document.addEventListener('click',ev=>{
  const g=ev.target.closest('[data-go]');
- if(g){location.hash='#'+g.dataset.go;return}
+ if(g){if(location.hash==='#'+g.dataset.go)route();else location.hash='#'+g.dataset.go;return}
  const b=ev.target.closest('[data-act]');if(!b)return;
  const act=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
  if(act==='tick'){const t=S.tasks[id];if(t){S.tasks[id]={...t,done:b.checked};put(P.tasks+'/'+id,S.tasks[id]);render()}return}
@@ -936,6 +937,7 @@ document.addEventListener('click',ev=>{
   case'unit':startUnit(v);break;
   case'course':startCourse(v);break;
   case'gview':GV=v;render();window.scrollTo(0,0);break;
+  case'ranks':if(view==='games'){GV='ranks';render();window.scrollTo(0,0)}else location.hash='ranks';break;
   case'weak':startWeak(v);break;
   case'quit':quit();break;
   case'retry':if(L.mode==='lesson')startLesson(L.lid);else if(L.mode==='weak')startWeak(L.sub);else if(L.mode==='unit')startUnit(L.key);else if(L.mode==='course')startCourse(L.key);else startRound();break;
@@ -992,7 +994,7 @@ document.addEventListener('keydown',ev=>{
  if(ev.key==='Enter'){ev.preventDefault();if(L.state==='q')check();else if(L.state==='fb')next();else quit();return}
  if(q&&q.t==='mc'&&/^[1-9]$/.test(ev.key)){const n=Number(ev.key)-1;if(L.ord[n]!=null){L.ans=L.ord[n];drawL()}}
 });
-function route(){let h=location.hash.slice(1);if(h==='plan'){CM='plan';h='calendar';history.replaceState(null,'','#calendar')}view=['home','games','calendar'].includes(h)?h:'home';GV='path';render();window.scrollTo(0,0);if(view==='games'){const n=document.querySelector('.node.cur');if(n&&n.getBoundingClientRect().bottom>innerHeight-110)n.scrollIntoView({block:'center'})}}
+function route(){let h=location.hash.slice(1);const toRanks=h==='ranks';if(toRanks){h='games';history.replaceState(null,'','#games')}if(h==='plan'){CM='plan';h='calendar';history.replaceState(null,'','#calendar')}view=['home','games','calendar'].includes(h)?h:'home';GV=toRanks?'ranks':'path';render();window.scrollTo(0,0);if(view==='games'){const n=document.querySelector('.node.cur');if(n&&n.getBoundingClientRect().bottom>innerHeight-110)n.scrollIntoView({block:'center'})}}
 window.addEventListener('hashchange',route);
 
 /* ---------- cloud sync ---------- */
