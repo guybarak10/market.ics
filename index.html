@@ -449,13 +449,16 @@ const focOk=f=>f==='auto'||(f.startsWith('c:')&&POOLC[f.slice(2)])||(f.startsWit
 if(!focOk(FOC))FOC='auto';
 const setFoc=f=>{FOC=focOk(f)?f:'auto';try{localStorage.setItem(FKEY,FOC)}catch(e){}};
 let db=null,chain=Promise.resolve();
+// הבעלים שומר בנתיבים המקוריים (רק הוא יכול לקרוא אותם); כל משתמש אחר שומר בתיקייה פרטית משלו
+const P={prog:'progress/main',tasks:'tasks'};
+let warned=false;
 const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{}});
 function put(path,data){
  saveLocal();
  if(!db)return;
  chain=chain.then(()=>data?db.doc(path).set(data):db.doc(path).delete()).catch(e=>{
   if(e&&e.code==='quota_exceeded')toast('אין מקום לשמור עוד – מחק משימות ישנות');
-  else toast('השמירה בענן נכשלה, הנתונים נשמרו במכשיר הזה');
+  else if(!warned){warned=true;toast('השמירה בענן נכשלה, הנתונים נשמרו במכשיר הזה')}
  });
 }
 let toastT;
@@ -698,8 +701,8 @@ function generate(){
  let r=0;slots.forEach((d,s)=>{if(!used.has(s)){const t=lines[r++%lines.length];out.push({date:d,title:'חזרה ותרגול: '+t,lessonId:lid(t)})}});
  if(rev===2){out.push({date:revD[0],title:'חזרה כללית על כל החומר',lessonId:''});out.push({date:revD[1],title:'מבחן לדוגמה בתנאי זמן + מעבר על טעויות',lessonId:''})}
  else if(rev===1)out.push({date:revD[0],title:'חזרה כללית ומבחן לדוגמה',lessonId:''});
- for(const [id,t] of Object.entries(S.tasks))if(t.examId===G.exam&&!t.done){delete S.tasks[id];put('tasks/'+id,null)}
- out.forEach((t,i)=>{const id=uid()+i;const x={...t,examId:G.exam,done:false,ord:i};S.tasks[id]=x;put('tasks/'+id,x)});
+ for(const [id,t] of Object.entries(S.tasks))if(t.examId===G.exam&&!t.done){delete S.tasks[id];put(P.tasks+'/'+id,null)}
+ out.forEach((t,i)=>{const id=uid()+i;const x={...t,examId:G.exam,done:false,ord:i};S.tasks[id]=x;put(P.tasks+'/'+id,x)});
  render();toast(`נוצרו ${out.length} משימות עד ${short(e.date)}`);
 }
 
@@ -843,7 +846,7 @@ function grade(ok){
  drawL();
 }
 function next(){
- if(L.hearts<=0){L.state='fail';put('progress/main',prog());drawL();return}
+ if(L.hearts<=0){L.state='fail';put(P.prog,prog());drawL();return}
  L.pos++;L.sheen=true;
  if(L.pos>=L.queue.length){finish();return}
  prep();drawL();
@@ -857,12 +860,12 @@ function finish(){
  if(L.lid){
   S.done[L.lid]=Math.max(S.done[L.lid]||0,L.acc);
   const t=tasksSorted().find(t=>t.lessonId===L.lid&&!t.done&&t.date<=today());
-  if(t){S.tasks[t.id]={...S.tasks[t.id],done:true};put('tasks/'+t.id,S.tasks[t.id])}
+  if(t){S.tasks[t.id]={...S.tasks[t.id],done:true};put(P.tasks+'/'+t.id,S.tasks[t.id])}
  }
- put('progress/main',prog());
+ put(P.prog,prog());
  L.state='end';drawL();render();
 }
-function quit(){if(L&&L.state!=='end'&&L.pos>0)put('progress/main',prog());L=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render()}
+function quit(){if(L&&L.state!=='end'&&L.pos>0)put(P.prog,prog());L=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render()}
 
 /* ---------- events ---------- */
 document.addEventListener('click',ev=>{
@@ -870,7 +873,7 @@ document.addEventListener('click',ev=>{
  if(g){location.hash='#'+g.dataset.go;return}
  const b=ev.target.closest('[data-act]');if(!b)return;
  const act=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
- if(act==='tick'){const t=S.tasks[id];if(t){S.tasks[id]={...t,done:b.checked};put('tasks/'+id,S.tasks[id]);render()}return}
+ if(act==='tick'){const t=S.tasks[id];if(t){S.tasks[id]={...t,done:b.checked};put(P.tasks+'/'+id,S.tasks[id]);render()}return}
  ev.preventDefault();
  switch(act){
   case'les':startLesson(id);break;
@@ -898,7 +901,7 @@ document.addEventListener('click',ev=>{
   case'wtoday':wk=weekStart(today());render();break;
   case'close':$('#dlg').close();break;
   case'planfor':G.exam=id;CM='plan';if(view==='calendar')render();else location.hash='#calendar';break;
-  case'deltask':delete S.tasks[id];put('tasks/'+id,null);render();break;
+  case'deltask':delete S.tasks[id];put(P.tasks+'/'+id,null);render();break;
   case'mprev':cm.m--;if(cm.m<0){cm.m=11;cm.y--}render();break;
   case'mnext':cm.m++;if(cm.m>11){cm.m=0;cm.y++}render();break;
   case'mtoday':{const d=new Date();cm={y:d.getFullYear(),m:d.getMonth()};render();break}
@@ -921,7 +924,7 @@ document.addEventListener('change',ev=>{
 });
 document.addEventListener('submit',ev=>{
  if(ev.target.id==='gf'){ev.preventDefault();G.topics=$('#g-topics').value;G.start=$('#g-start').value||today();document.activeElement?.blur();generate()}
- else if(ev.target.id==='af'){ev.preventDefault();const title=$('#a-title').value.trim(),date=$('#a-date').value;if(!title||!date)return;const id=uid();S.tasks[id]={date,title,examId:'',lessonId:'',done:false,ord:0};put('tasks/'+id,S.tasks[id]);document.activeElement?.blur();render();toast('המשימה נוספה')}
+ else if(ev.target.id==='af'){ev.preventDefault();const title=$('#a-title').value.trim(),date=$('#a-date').value;if(!title||!date)return;const id=uid();S.tasks[id]={date,title,examId:'',lessonId:'',done:false,ord:0};put(P.tasks+'/'+id,S.tasks[id]);document.activeElement?.blur();render();toast('המשימה נוספה')}
 });
 document.addEventListener('keydown',ev=>{
  if(!L||$('#les').hidden)return;
@@ -936,12 +939,17 @@ window.addEventListener('hashchange',route);
 
 /* ---------- cloud sync ---------- */
 async function connect(){
- try{db=await window.claude?.use?.('db')}catch(e){db=null}
- if(!db)return;
+ let d=null,u=null;
+ try{[d,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')])}catch(e){}
+ if(!d||!u)return;
+ let own=false,id='';
+ try{own=!!(await u.isOwner());if(!own)id=await u.id()}catch(e){return}
+ if(!own){if(!id)return;P.prog='data/users/'+id+'/progress';P.tasks='data/users/'+id+'/lists/tasks'}
+ db=d;
  const err=()=>{};
- db.doc('progress/main').onSnapshot(s=>{
+ db.doc(P.prog).onSnapshot(s=>{
   if(s.exists){const d=s.data();S.xp=d.xp||0;S.done={...(d.done||{})};S.streak=d.streak||0;S.last=d.last||'';S.rounds=d.rounds||0;S.qs=JSON.parse(JSON.stringify(d.qs||{}))}
-  else if(!s.metadata.fromCache&&!S.synced&&(S.xp||S.rounds))put('progress/main',prog());
+  else if(!s.metadata.fromCache&&!S.synced&&(S.xp||S.rounds))put(P.prog,prog());
   saveLocal();render();
  },err);
  const sync=(col,key)=>db.collection(col).onSnapshot(s=>{
@@ -951,7 +959,7 @@ async function connect(){
   S[key]=o;if(!s.metadata.fromCache&&key==='tasks')S.synced=true;
   saveLocal();render();
  },err);
- sync('tasks','tasks');
+ sync(P.tasks,'tasks');
 }
 
 function start(data){
