@@ -69,7 +69,7 @@ main{padding-block:20px 60px}
 .bub{position:absolute;top:-38px;background:var(--ink);color:var(--bg);font-weight:800;padding:4px 12px;border-radius:10px;font-size:14px;white-space:nowrap}
 .bub::after{content:"";position:absolute;bottom:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
 .note{border:2px dashed var(--con);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--mute);margin:20px auto 0;max-width:640px}
-.practice{display:flex;justify-content:center;margin-top:34px}
+.practice{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:34px}
 /* lesson */
 #les{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
 #les[hidden]{display:none}
@@ -332,24 +332,23 @@ function vHome(){
  <div class="card"><h3>ההתקדמות שלך</h3><div class="kv"><div><b>${R}</b>משחקים</div><div><b>${fmtN(S.xp)}</b>נקודות</div><div><b>${streakNow()}</b>ימי רצף</div></div>
  ${['acc','tax'].map(k=>{const[m,t]=mastery(k);return `<div class="pr" style="margin-top:10px"><b>${SUBJ[k]}</b><div class="bar"><i style="width:${t?Math.max(2,m/t*100):0}%"></i></div><span class="small">${t?`${m}/${t} שולטים`:'אין עדיין חומר'}</span></div>`}).join('')}</div>
  </div>`;
- h+=`<div class="card" style="margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1 1 200px"><h3 style="margin:0">משחק ${R+1}</h3><p class="muted small" style="margin:4px 0 0">${ROUND} שאלות מכל הנושאים</p></div><button class="btn pri" data-go="games">למשחקים</button></div>`;
+ h+=`<div class="card" style="margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1 1 200px"><h3 style="margin:0">משחק ${R+1} · ${SUBJ[roundSub(R+1)]}</h3><p class="muted small" style="margin:4px 0 0">${ROUND} שאלות</p></div><button class="btn pri" data-go="games">למשחקים</button></div>`;
  return h;
 }
 function vGames(){
  const R=S.rounds||0;
- const weak=weakItems().length;
  let h=``;
  if(!POOL.acc.length&&!POOL.tax.length)return h+`<div class="empty">${mascot()}<p>עדיין אין חומר לימוד. שלח את הסיכומים ואבנה מהם שאלות.</p></div>`;
- h+=`<div class="course"><div class="unit"><div><h2>משחק ${R+1}</h2><p>${ROUND} שאלות מכל הנושאים${POOL.tax.length&&POOL.acc.length?' · 2 חשבונאות על כל שאלת מיסים':''}</p></div></div><div class="nodes">`;
+ h+=`<div class="course"><div class="unit"><div><h2>משחק ${R+1} · ${SUBJ[roundSub(R+1)]}</h2><p>${ROUND} שאלות מכל הנושאים של ${SUBJ[roundSub(R+1)]}${POOL.tax.length&&POOL.acc.length?' · כל משחק בתחום אחד: 2 משחקי חשבונאות ואז משחק מיסים':''}</p></div></div><div class="nodes">`;
  const from=Math.max(1,R-2),to=R+6;
  for(let n=from;n<=to;n++){
   const st=n<=R?'done':n===R+1?'cur':'';
   const x=Math.round(Math.sin(n*1.1)*80);
-  h+=`<div class="nw" style="--x:${x}px">${st==='cur'?'<span class="bub">התחל</span>':''}<button class="node ${st}" ${st==='cur'?'data-act="round"':'disabled'} aria-label="משחק ${n}">${st==='done'?I.check:st==='cur'?I.star:n%5===0?I.star:I.book}</button><div class="nl">משחק ${n}${n%5===0&&st!=='done'?'<i>אבן דרך</i>':''}</div></div>`;
+  h+=`<div class="nw" style="--x:${x}px">${st==='cur'?'<span class="bub">התחל</span>':''}<button class="node ${st}" ${st==='cur'?'data-act="round"':'disabled'} aria-label="משחק ${n}">${st==='done'?I.check:st==='cur'?I.star:n%5===0?I.star:I.book}</button><div class="nl">משחק ${n}<i>${SUBJ[roundSub(n)]}</i>${n%5===0&&st!=='done'?'<i>אבן דרך</i>':''}</div></div>`;
  }
  h+=`</div></div>`;
- h+=`<div class="practice"><button class="btn dark" data-act="weak" ${weak?'':'disabled'}>תרגול טעויות${weak?` (${weak})`:''}</button></div>`;
- if(!POOL.tax.length)h+=`<p class="note">עדיין אין חומר במיסים, אז כרגע כל השאלות בחשבונאות. ברגע שיגיע סיכום במיסים, כל משחק ישלב שאלת מיסים אחת על כל שתי שאלות חשבונאות.</p>`;
+ h+=`<div class="practice">${['acc','tax'].filter(k=>POOL[k].length).map(k=>{const w=weakItems(k).length;return `<button class="btn dark" data-act="weak" data-v="${k}" ${w?'':'disabled'}>תרגול טעויות · ${SUBJ[k]}${w?` (${w})`:''}</button>`}).join('')}</div>`;
+ if(!POOL.tax.length)h+=`<p class="note">עדיין אין חומר במיסים, אז כרגע כל המשחקים בחשבונאות.</p>`;
  if(C.some(c=>c.sample))h+=`<p class="note">השאלות כאן הן חומר לדוגמה במבוא לחשבונאות פיננסית, עד שיגיעו הסיכומים שלך.</p>`;
  return h;
 }
@@ -481,21 +480,18 @@ function pick(pool,n,skip){
  while(out.length<n&&a.length){let t=a.reduce((s,it)=>s+weight(it),0)*Math.random(),i=0;for(;i<a.length-1;i++){t-=weight(a[i]);if(t<=0)break}out.push(a.splice(i,1)[0])}
  return out;
 }
-function mixQueue(n){
- const nt=POOL.tax.length?(POOL.acc.length?Math.round(n/3):n):0;
- const skip=new Set(),tax=pick(POOL.tax,nt,skip),acc=pick(POOL.acc,n-tax.length,skip);
- const out=[];for(let i=0;out.length<n&&(acc.length||tax.length);i++){out.push(i%3===2&&tax.length||!acc.length?tax.shift():acc.shift())}
- return out;
-}
+// כל משחק בתחום אחד: שני משחקי חשבונאות ואז משחק מיסים אחד (2:1)
+const roundSub=n=>!POOL.tax.length?'acc':!POOL.acc.length?'tax':n%3===0?'tax':'acc';
 function startRound(){
- const q=mixQueue(ROUND);if(!q.length)return;
- L={mode:'round',title:'משחק '+((S.rounds||0)+1),lid:null,queue:q,base:q.length,pos:0,hearts:5,miss:0,first:0,re:{},state:'q',ans:null,ord:null};
+ const n=(S.rounds||0)+1,sub=roundSub(n);
+ const q=pick(POOL[sub],ROUND,new Set());if(!q.length)return;
+ L={mode:'round',title:'משחק '+n+' · '+SUBJ[sub],lid:null,queue:q,base:q.length,pos:0,hearts:5,miss:0,first:0,re:{},state:'q',ans:null,ord:null};
  prep();drawL();
 }
-const weakItems=()=>POOL.acc.concat(POOL.tax).filter(it=>{const st=S.qs[Q(it)._k];return st&&st.w>0&&st.c<2});
-function startWeak(){
- const q=shuffle(weakItems()).slice(0,ROUND);if(!q.length)return;
- L={mode:'weak',title:'תרגול טעויות',lid:null,queue:q,base:q.length,pos:0,hearts:5,miss:0,first:0,re:{},state:'q',ans:null,ord:null};
+const weakItems=(sub)=>(sub?POOL[sub]:POOL.acc.concat(POOL.tax)).filter(it=>{const st=S.qs[Q(it)._k];return st&&st.w>0&&st.c<2});
+function startWeak(sub){
+ const q=shuffle(weakItems(sub)).slice(0,ROUND);if(!q.length)return;
+ L={mode:'weak',sub,title:'תרגול טעויות · '+SUBJ[sub],lid:null,queue:q,base:q.length,pos:0,hearts:5,miss:0,first:0,re:{},state:'q',ans:null,ord:null};
  prep();drawL();
 }
 function prep(){
@@ -589,9 +585,9 @@ document.addEventListener('click',ev=>{
  switch(act){
   case'les':startLesson(id);break;
   case'round':startRound();break;
-  case'weak':startWeak();break;
+  case'weak':startWeak(v);break;
   case'quit':quit();break;
-  case'retry':if(L.mode==='lesson')startLesson(L.lid);else if(L.mode==='weak')startWeak();else startRound();break;
+  case'retry':if(L.mode==='lesson')startLesson(L.lid);else if(L.mode==='weak')startWeak(L.sub);else startRound();break;
   case'pick':{const q=Q(L.queue[L.pos]);L.ans=q.t==='tf'?v==='true':Number(v);drawL();break}
   case'slot':L.ans[v]='';L.ans.act=v;drawL();break;
   case'chip':{const a=L.ans;if(a.dr===v)a.dr='';if(a.cr===v)a.cr='';a[a.act]=v;a.act=a.act==='dr'?(a.cr?'dr':'cr'):(a.dr?'cr':'dr');drawL();break}
