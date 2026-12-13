@@ -140,6 +140,9 @@ main.wrap{padding-top:22px;padding-bottom:64px}
 .pr{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:12px}
 /* games */
 .course{max-width:620px;margin:0 auto}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtns .btn{padding:8px 10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtop .foc{flex-direction:column;align-items:stretch}.gtop .sel{flex:none;width:100%}
 .gtop{display:grid;gap:12px;margin-bottom:10px}
 .gtop h2{font-size:24px}
 .foc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -568,9 +571,11 @@ function vGames(){
  const R=S.rounds||0;
  if(!POOL.acc.length&&!POOL.tax.length)return `<div class="empty">${mascot()}<p>עדיין אין חומר לימוד. שלח את הסיכומים ואבנה מהם שאלות.</p></div>`;
  const fs=focusStatus(),np=roundPlan(R+1);
- let h=`<div class="course"><button class="btn wide" style="margin-bottom:14px" data-act="gview" data-v="progress">${I.target} התקדמות בחשבונאות ובמיסים</button><section class="card gtop"><h2>משחק ${R+1} · ${esc(np.label)}</h2>
+ const focLbl=FOC==='auto'?'אוטומטי':roundPlan(1).label;
+ if(GV==='focus')return `<div class="hstack"><div class="ch" style="margin:0"><h2>תרגל לפי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div><section class="card gtop"><h2>המשחק הבא: משחק ${R+1} · ${esc(np.label)}</h2>
   <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>${C.filter(c=>POOLC[c.id]).map(c=>`<optgroup label="יחידה · ${esc(shortName(c))}">${c.units.filter(u=>POOLU[c.id+'/'+u.id]).map(u=>`<option value="u:${esc(c.id+'/'+u.id)}" ${FOC==='u:'+c.id+'/'+u.id?'selected':''}>${esc(u.title)}</option>`).join('')}</optgroup>`).join('')}</select></div>
-  <div class="fstat ${fs.cls}">${I.target}<div>${fs.html}</div></div></section>`;
+  <div class="fstat ${fs.cls}">${I.target}<div>${fs.html}</div></div></section>`+'</div>';
+ let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress">${I.target} התקדמות</button><button class="btn" data-act="gview" data-v="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> תרגל לפי: ${esc(focLbl)}</button></div>`;
  const from=Math.max(1,R-2),to=R+7,ROWH=132,W=280,cx=n=>W/2+OFFS[n%8];
  const pts=[];let st='';
  for(let n=from;n<=to;n++){
