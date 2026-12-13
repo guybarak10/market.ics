@@ -34,7 +34,7 @@ h1,h2,h3,h4{line-height:1.15;margin:0;font-weight:800}
 svg{flex:none}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 /* header + nav */
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:14px;min-height:60px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;white-space:nowrap}
 .brand svg{width:32px;height:32px}
@@ -544,7 +544,9 @@ function vHome(){
  const progC=`<section class="card"><div class="kv"><div><b>${S.rounds||0}</b>משחקים</div><div><b>${fmtN(S.xp)}</b>נקודות</div><div><b>${streakNow()}</b>ימי רצף</div></div>
   ${['acc','tax'].map(k=>{const t=POOL[k].length,mm=mastered(POOL[k]);const us=Object.entries(UNITS).filter(([uk,x])=>subOf(x.c)===k);
    return `<details class="sp s-${k}"><summary><div class="pr"><b>${SUBJ[k]}</b><div class="bar"><i style="width:${t?Math.max(2,mm/t*100):0}%"></i></div><span class="muted">${t?`${mm}/${t}`:'אין חומר'}</span></div></summary>${us.map(([uk,x])=>{const pl=POOLU[uk]||[],um=mastered(pl),r=pl.length?um/pl.length:0;return `<div class="wu"><div class="wt">${esc(x.u.title)}<div class="bar"><i style="width:${Math.max(3,r*100)}%"></i></div></div><span class="pc">${Math.round(r*100)}%</span><button class="btn sm" data-act="unit" data-v="${esc(uk)}">תרגל</button></div>`}).join('')}</details>`}).join('')}</section>`;
- return h+`<div class="hstack">${cd}${todayC}</div>`;
+ const all=tasksSorted(),dn=all.filter(t=>t.done).length,allQ=POOL.acc.concat(POOL.tax),mq=mastered(allQ),mp=allQ.length?Math.round(mq/allQ.length*100):0;
+ const genC=`<section class="card s-acc"><h3>ההתקדמות הכללית</h3><div class="kv"><div><b>${dn}/${all.length}</b>משימות בוצעו</div><div><b>${I.flame.replace('<svg','<svg style="width:22px;height:22px;vertical-align:-3px"')} ${streakNow()}</b>ימים ברצף</div><div><b>${mp}%</b>שליטה בחומר</div></div>${all.length?`<div class="pr s-tax"><b>משימות</b><div class="bar"><i style="width:${Math.max(2,dn/all.length*100)}%"></i></div><span class="muted">${Math.round(dn/all.length*100)}%</span></div>`:`<p class="muted small" style="margin:10px 0 0">עוד אין משימות. אפשר לבנות לו״ז בלוח השנה.</p>`}</section>`;
+ return h+`<div class="hstack">${cd}${todayC}${genC}</div>`;
 }
 const OFFS=[0,62,88,62,0,-62,-88,-62];
 let GV='path';
