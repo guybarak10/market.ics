@@ -386,6 +386,7 @@ textarea.in{min-height:150px;line-height:1.5}
 <div id="toast" hidden role="status"></div>
 <script src="content.js"></script>
 <script src="schedule.js"></script>
+<script src="jokes.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -532,8 +533,12 @@ function greet(){const h=new Date().getHours();return h<5?'לילה טוב':h<12
 function weakUnits(units,n){
  return units.map(([k,x])=>{const p=POOLU[k]||[];const m=mastered(p);const w=p.filter(it=>{const st=S.qs[Q(it)._k];return st&&st.w>0&&st.c<2}).length;return{k,x,m,t:p.length,r:p.length?m/p.length:1,w}}).filter(u=>u.t).sort((a,b)=>a.r-b.r||b.w-a.w).slice(0,n);
 }
-const JOKES=["רואה חשבון לא מאבד את העשתונות. הוא רק מפחית אותן בקו ישר.", "למה רואה החשבון לא הולך למסיבות? כי אין לו הכנסה מאירועים חברתיים.", "חובה מימין, זכות משמאל, והקפה באמצע.", "המאזן שלי מאוזן: גם הנכסים וגם הכוח שלי מתאפסים בסוף התקופה.", "אומרים שכסף לא קונה אושר, אבל הוא בהחלט נרשם בצד החובה.", "החיים קצרים. תפחית אותם לפי אורך החיים השימושיים.", "רואה חשבון אמיתי לא נפרד. הוא עושה גריעה של נכס.", "מבחן בחשבונאות זה כמו חכירה: אתה משלם עכשיו, ומרגיש את זה עוד הרבה תקופות.", "למה רואה החשבון התעורר מוקדם? כי הוא הקדים הכרה בהוצאה.", "התחייבות לשיעורי בית? מהוונת לערך נוכחי של אפס.", "שיעור ההיוון שלי לסוף השבוע: 100%. הכול נצרך עכשיו.", "קפה זה לא הוצאה. זה נכס זכות שימוש בערנות.", "המרצה אמר שהמבחן יהיה קל. רשמתי את זה כהתחייבות תלויה.", "מס רווח הון על הצחוקים שלי? רק אם מישהו מוכר אותם.", "אני לא דוחה את הלימודים. אני רק דוחה הכרה בהם לתקופה הבאה.", "כשרואה חשבון אומר 'זה מסובך', הוא מתכוון לערך שייר לא מובטח.", "שינה זו הוצאה תפעולית. חוסר שינה זו הוצאת מימון.", "למה רואי חשבון טובים בזוגיות? כי הם תמיד מתאימים בין הצדדים.", "הסטטוס שלי היום: חכירה תפעולית. אני פה, אבל לא באמת בבעלות על עצמי.", "אין לי בעיות אמון. יש לי רק ביקורת פנימית.", "שום דבר לא בטוח בחיים חוץ ממוות, מסים ופקודת יומן שלא מתאזנת בפעם הראשונה.", "הייתי מספר בדיחה על פחת, אבל היא מאבדת מערכה עם הזמן.", "הבדיחה על קיזוז הפסדים? היא מצחיקה רק כנגד רווחים.", "למה המחשבון עצוב? כי ביקשו ממנו שאלות ידע בלבד.", "פקודת יומן נכנסת לבר. הברמן: 'למה הפנים הארוכות?' היא: 'אין לי איזון בחיים.'"];
-const JOKE=JOKES[Math.floor(Math.random()*JOKES.length)];
+// משפט מצחיק בכל פתיחה, בלי חזרות עד שכל המשפטים הוצגו (נשמר במכשיר, בנפרד מההתקדמות)
+const JOKE=(()=>{const J=window.JOKES||[];if(!J.length)return'';let seen=[];
+ try{seen=JSON.parse(localStorage.getItem('acc-study-jokes')||'[]').filter(n=>n<J.length)}catch(e){}
+ let left=J.map((_,i)=>i).filter(i=>!seen.includes(i));if(!left.length){seen=seen.slice(-1);left=J.map((_,i)=>i).filter(i=>!seen.includes(i))}
+ const k=left[Math.floor(Math.random()*left.length)];seen.push(k);try{localStorage.setItem('acc-study-jokes',JSON.stringify(seen))}catch(e){}
+ return J[k]})();
 function vHome(){
  const fe=focusExam(),c=fe?fe.c:null;
  const pool=c?POOLC[c.id]:POOL.acc.concat(POOL.tax),m=mastered(pool),pc=pool.length?Math.round(m/pool.length*100):0;
