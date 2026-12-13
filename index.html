@@ -185,6 +185,7 @@ textarea.in{min-height:150px;line-height:1.5}
 #toast[hidden]{display:none}
 .seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
 .seg button{min-height:36px;border:0;background:var(--bg);font-weight:700;padding:4px 12px;font-size:14px}
+.segw{margin:2px 0 14px}.segw button{flex:1;min-height:44px;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
 .wday{border:2px solid var(--con);border-radius:14px;padding:10px;display:grid;gap:8px;align-content:start}
@@ -215,9 +216,9 @@ textarea.in{min-height:150px;line-height:1.5}
    <div class="stats" id="stats"></div>
   </div>
   <nav aria-label="ניווט">
-   <button data-go="path">מסלול לימוד</button>
-   <button data-go="calendar">לוח מבחנים</button>
-   <button data-go="plan">לו״ז לימודים</button>
+   <button data-go="home">ראשי</button>
+   <button data-go="games">משחקים</button>
+   <button data-go="calendar">לוח שנה</button>
   </nav>
  </div>
 </header>
@@ -303,14 +304,14 @@ const curLesson=()=>ORDER.find(id=>!(id in S.done));
 function bump(){const t=today();if(S.last===t)return;S.streak=S.last===addD(t,-1)?S.streak+1:1;S.last=t}
 
 /* ---------- render ---------- */
-let view='path',pending=false;
+let view='home',pending=false;
 function busy(){const a=document.activeElement;return a&&$('#main').contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'}
 function render(){
  $('#stats').innerHTML=`<span class="stat" title="רצף ימים">${I.flame}${streakNow()}</span><span class="stat" title="נקודות ניסיון">${I.bolt}${fmtN(S.xp)}</span>`;
  document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(busy()){pending=true;return}
  pending=false;
- $('#main').innerHTML=view==='calendar'?vCal():view==='plan'?vPlan():vPath();
+ $('#main').innerHTML=view==='calendar'?vCal():view==='games'?vGames():vHome();
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!busy())render()},0));
 
@@ -320,18 +321,24 @@ function taskRow(t,cls='task'){
 }
 
 function mastery(sub){const p=POOL[sub];const m=p.filter(it=>{const st=S.qs[Q(it)._k];return st&&st.c>=2}).length;return [m,p.length]}
-function vPath(){
+function vHome(){
  const nx=upcoming()[0];
  const tt=tasksSorted().filter(t=>t.date===today());
  const R=S.rounds||0;
- const weak=weakItems().length;
  let h=`<div class="top">
- <div class="card">${nx?`<div class="count"><div class="big">${diff(today(),nx.date)}<small>${diff(today(),nx.date)===1?'יום':'ימים'}</small></div><div><h3>${diff(today(),nx.date)===0?'המבחן היום! בהצלחה':'עד המבחן ב'+esc(nx.course)}</h3><div class="muted small">${nice(nx.date)}${nx.time?' · '+esc(nx.time):''}${nx.kind?' · '+esc(nx.kind):''}</div><button class="link" data-go="calendar">ללוח המבחנים</button></div></div>`
+ <div class="card">${nx?`<div class="count"><div class="big">${diff(today(),nx.date)}<small>${diff(today(),nx.date)===1?'יום':'ימים'}</small></div><div><h3>${diff(today(),nx.date)===0?'המבחן היום! בהצלחה':'עד המבחן ב'+esc(nx.course)}</h3><div class="muted small">${nice(nx.date)}${nx.time?' · '+esc(nx.time):''}${nx.kind?' · '+esc(nx.kind):''}</div><button class="link" data-go="calendar">ללוח השנה</button></div></div>`
   :`<h3>אין מבחנים קרובים</h3><p class="muted small" style="margin:0">המבחנים מתעדכנים אוטומטית מתחנת המידע.</p>`}</div>
  <div class="card"><h3>היום</h3>${(()=>{const ss=SES[today()]||[],hs=(HOL[today()]||[]);if(!ss.length&&!hs.length)return'';return `${hs.map(h=>`<div class="hol${h.off?' off':''}">${esc(h.title)}</div>`).join('')}${ss.map(sesRow).join('')}<div style="height:8px"></div>`})()}<b class="small">משימות לימוד</b>${tt.length?`<div>${tt.slice(0,4).map(t=>taskRow(t,'task')).join('')}</div>${tt.length>4?`<button class="link" data-go="plan">ועוד ${tt.length-4}</button>`:''}`:`<p class="muted small" style="margin:0 0 10px">אין משימות להיום.</p><button class="btn sm" data-go="plan">לבניית לו״ז</button>`}</div>
  <div class="card"><h3>ההתקדמות שלך</h3><div class="kv"><div><b>${R}</b>משחקים</div><div><b>${fmtN(S.xp)}</b>נקודות</div><div><b>${streakNow()}</b>ימי רצף</div></div>
  ${['acc','tax'].map(k=>{const[m,t]=mastery(k);return `<div class="pr" style="margin-top:10px"><b>${SUBJ[k]}</b><div class="bar"><i style="width:${t?Math.max(2,m/t*100):0}%"></i></div><span class="small">${t?`${m}/${t} שולטים`:'אין עדיין חומר'}</span></div>`}).join('')}</div>
  </div>`;
+ h+=`<div class="card" style="margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1 1 200px"><h3 style="margin:0">משחק ${R+1}</h3><p class="muted small" style="margin:4px 0 0">${ROUND} שאלות מכל הנושאים</p></div><button class="btn pri" data-go="games">למשחקים</button></div>`;
+ return h;
+}
+function vGames(){
+ const R=S.rounds||0;
+ const weak=weakItems().length;
+ let h=``;
  if(!POOL.acc.length&&!POOL.tax.length)return h+`<div class="empty">${mascot()}<p>עדיין אין חומר לימוד. שלח את הסיכומים ואבנה מהם שאלות.</p></div>`;
  h+=`<div class="course"><div class="unit"><div><h2>משחק ${R+1}</h2><p>${ROUND} שאלות מכל הנושאים${POOL.tax.length&&POOL.acc.length?' · 2 חשבונאות על כל שאלת מיסים':''}</p></div></div><div class="nodes">`;
  const from=Math.max(1,R-2),to=R+6;
@@ -356,11 +363,12 @@ const sesRow=x=>`<div class="ses${x.ty==='תרגיל'?' tr':''}"><b>${esc(x.st)}
 function vCal(){
  const byDate={};examsSorted().forEach(e=>(byDate[e.date]=byDate[e.date]||[]).push(e));
  const tasksBy={};tasksSorted().forEach(t=>{if(!t.done)tasksBy[t.date]=1});
- const tog=`<div class="seg" role="group" aria-label="תצוגה"><button data-act="cmode" data-v="month" ${CM==='month'?'aria-pressed="true"':''}>חודש</button><button data-act="cmode" data-v="week" ${CM==='week'?'aria-pressed="true"':''}>מערכת שעות</button></div>`;
+ const tog=`<div class="seg segw" role="group" aria-label="תצוגה"><button data-act="cmode" data-v="month" ${CM==='month'?'aria-pressed="true"':''}>חודש</button><button data-act="cmode" data-v="week" ${CM==='week'?'aria-pressed="true"':''}>מערכת שעות</button><button data-act="cmode" data-v="plan" ${CM==='plan'?'aria-pressed="true"':''}>לו״ז לימודים</button></div>`;
+ if(CM==='plan')return tog+vPlan();
  let main;
  if(CM==='week'){
   const days=[0,1,2,3,4,5].map(i=>addD(wk,i));
-  main=`<div class="ch"><h2>שבוע ${short(days[0])}–${short(days[5])}</h2>${tog}<button class="btn sm" data-act="wprev" aria-label="השבוע הקודם">→</button><button class="btn sm" data-act="wtoday">השבוע</button><button class="btn sm" data-act="wnext" aria-label="השבוע הבא">←</button></div>
+  main=`<div class="ch"><h2>שבוע ${short(days[0])}–${short(days[5])}</h2><button class="btn sm" data-act="wprev" aria-label="השבוע הקודם">→</button><button class="btn sm" data-act="wtoday">השבוע</button><button class="btn sm" data-act="wnext" aria-label="השבוע הבא">←</button></div>
   <div class="week">${days.map(d=>{const ss=(SES[d]||[]),hs=HOL[d]||[],ex=byDate[d]||[],dl=DL[d]||[];
    return `<div class="wday${d===today()?' td':''}"><h4>${WD[pd(d).getDay()]} <small>${short(d).split(' ')[1]}</small></h4>${hs.map(h=>`<div class="hol${h.off?' off':''}">${esc(h.title)}</div>`).join('')}${ex.map(e=>`<button class="pill" data-act="pday" data-id="${d}">מבחן: ${esc(e.course)} ${esc(e.time||'')}</button>`).join('')}${dl.map(x=>`<div class="hol">${esc(x.title)} · ${esc(x.course)}</div>`).join('')}${ss.map(sesRow).join('')}${!ss.length&&!hs.length&&!ex.length&&!dl.length?'<p class="muted small">אין שיעורים</p>':''}</div>`}).join('')}</div>
   <p class="muted small">מתעדכן אוטומטית מתחנת המידע (עודכן ${esc(SCH.updated||'')}).</p>`;
@@ -375,11 +383,11 @@ function vCal(){
    const nC=(SES[s]||[]).filter(x=>x.ty!=='תרגיל').length;
    cells+=`<button class="${cls}" data-act="day" data-d="${s}" aria-label="${nice(s)}${byDate[s]?' – '+byDate[s].map(e=>esc(e.course)).join(', '):''}"><span class="n">${d.getDate()}</span>${(byDate[s]||[]).map(e=>`<span class="pill">${esc(e.course)}</span>`).join('')}${off?'<span class="tag">אין לימודים</span>':''}${(DL[s]||[]).length?'<span class="tag">הגשה</span>':''}<span class="dots">${nC?'<i class="dc" title="שיעורים"></i>'.repeat(Math.min(nC,3)):''}${tasksBy[s]?'<i class="dt" title="משימות לימוד"></i>':''}</span></button>`;
   }
-  main=`<div class="ch"><h2>${MON[cm.m]} ${cm.y}</h2>${tog}<button class="btn sm" data-act="mprev" aria-label="החודש הקודם">→</button><button class="btn sm" data-act="mtoday">היום</button><button class="btn sm" data-act="mnext" aria-label="החודש הבא">←</button></div>
+  main=`<div class="ch"><h2>${MON[cm.m]} ${cm.y}</h2><button class="btn sm" data-act="mprev" aria-label="החודש הקודם">→</button><button class="btn sm" data-act="mtoday">היום</button><button class="btn sm" data-act="mnext" aria-label="החודש הבא">←</button></div>
   <div class="cal">${cells}</div><p class="muted small">המבחנים והשיעורים מתעדכנים אוטומטית מתחנת המידע (עודכן ${esc(SCH.updated||'')}). לחיצה על יום מציגה את כל מה שיש בו. נקודה שחורה: שיעור. נקודה צהובה: משימת לימוד.</p>`;
  }
  const up=upcoming(),past=examsSorted().filter(e=>e.date<today()).reverse();
- return `<div class="cols"><div>${main}</div>
+ return tog+`<div class="cols"><div>${main}</div>
  <div><h3 style="font-size:22px;margin-bottom:12px">מבחנים קרובים</h3>${up.length?`<div class="el">${up.map((e,i)=>examCard(e,i===0)).join('')}</div>`:`<div class="empty">${mascot()}<p>אין מבחנים קרובים בתחנת המידע.</p></div>`}
  ${past.length?`<details style="margin-top:18px"><summary class="muted" style="cursor:pointer;min-height:44px">מבחנים שעברו (${past.length})</summary><div class="el" style="margin-top:10px">${past.map(e=>examCard(e,false,true)).join('')}</div></details>`:''}</div></div>`;
 }
@@ -600,7 +608,7 @@ document.addEventListener('click',ev=>{
   case'wnext':wk=addD(wk,7);render();break;
   case'wtoday':wk=weekStart(today());render();break;
   case'close':$('#dlg').close();break;
-  case'planfor':G.exam=id;location.hash='#plan';if(view==='plan')render();break;
+  case'planfor':G.exam=id;CM='plan';if(view==='calendar')render();else location.hash='#calendar';break;
   case'deltask':delete S.tasks[id];put('tasks/'+id,null);render();break;
   case'mprev':cm.m--;if(cm.m<0){cm.m=11;cm.y--}render();break;
   case'mnext':cm.m++;if(cm.m>11){cm.m=0;cm.y++}render();break;
@@ -632,7 +640,7 @@ document.addEventListener('keydown',ev=>{
  if(ev.key==='Enter'){ev.preventDefault();if(L.state==='q')check();else if(L.state==='fb')next();else quit();return}
  if(q&&q.t==='mc'&&/^[1-9]$/.test(ev.key)){const n=Number(ev.key)-1;if(L.ord[n]!=null){L.ans=L.ord[n];drawL()}}
 });
-function route(){const h=location.hash.slice(1);view=['path','calendar','plan'].includes(h)?h:'path';render();window.scrollTo(0,0)}
+function route(){let h=location.hash.slice(1);if(h==='plan'){CM='plan';h='calendar';history.replaceState(null,'','#calendar')}view=['home','games','calendar'].includes(h)?h:'home';render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 /* ---------- cloud sync ---------- */
