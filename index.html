@@ -45,14 +45,14 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
 .tabs button{display:flex;align-items:center;gap:7px;border:0;background:none;border-radius:12px;min-height:40px;padding:6px 16px;font-weight:700;color:var(--mute)}
 .tabs button svg{width:22px;height:22px}
 .tabs button[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
-main{padding-block:22px 64px}
+main.wrap{padding-top:22px;padding-bottom:64px}
 @media(max-width:760px){
  .hd{min-height:54px}.brand{font-size:17px}.brand svg{width:28px;height:28px}
  .tabs{position:fixed;inset:auto 0 0 0;z-index:15;margin:0;border-radius:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -6px 20px #0000000d}
  .tabs button{flex:1;flex-direction:column;gap:2px;font-size:12px;padding:4px 0;min-height:56px;background:none!important;box-shadow:none!important}
  .tabs button svg{width:28px;height:28px;padding:3px 10px;box-sizing:content-box;border-radius:12px}
  .tabs button[aria-current=page] svg{background:var(--y);color:var(--yink)}
- main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+ main.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 }
 /* basics */
 .btn{min-height:46px;border:2px solid var(--line2);border-radius:14px;background:var(--card);font-weight:800;padding:8px 20px;box-shadow:0 4px 0 var(--line2);transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -98,7 +98,7 @@ main{padding-block:22px 64px}
 .cdnext{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:var(--mute)}
 .cdnext span{display:inline-flex;align-items:center;gap:6px}
 .cdnext i{width:9px;height:9px;border-radius:50%;background:var(--sc)}
-.cdown>.btn{align-self:flex-start}
+.cdown>.btn{align-self:center}
 @media(max-width:600px){.cdown{flex-direction:column;align-items:stretch;text-align:center}.cdn{min-width:0}.cdnext{justify-content:center}.cdown>.btn{align-self:center}}
 .hcol{display:grid;gap:18px}
 @media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
@@ -531,8 +531,8 @@ function vHome(){
   ${wk.length?`<div class="weak"><h4>היחידות החלשות ביותר</h4>${wk.map(u=>`<div class="wu"><div class="wt">${esc(u.x.u.title)}<div class="bar"><i style="width:${Math.max(3,u.r*100)}%"></i></div></div><span class="pc">${Math.round(u.r*100)}%</span><button class="btn sm" data-act="unit" data-v="${esc(u.k)}">תרגל</button></div>`).join('')}</div>`:''}
   <button class="btn pri wide" data-act="round" ${pool.length?'':'disabled'}>המשך ללמוד</button></section>`;
  const up=upcoming(),nx=up[0];
- const cd=nx?(()=>{const n=diff(today(),nx.date),af=up.slice(1,3);return `<section class="card cdown ${subjCls(nx.course)}" aria-label="ספירה לאחור למבחן הקרוב"><div class="cdn"><b>${n}</b><span>${n===0?'המבחן היום!':n===1?'יום למבחן':'ימים למבחן'}</span></div><div class="cdi"><span class="tagc">המבחן הקרוב</span><h2>${esc(nx.course)}</h2><div class="meta">${nice(nx.date)}${nx.time?' · '+esc(nx.time):''}${nx.kind?' · '+esc(nx.kind):''}</div><div class="meta">${esc(nx.place||'')}</div>${af.length?`<div class="cdnext">${af.map(e=>`<span class="${subjCls(e.course)}"><i></i>${esc(e.course)} · ${daysTxt(diff(today(),e.date))}</span>`).join('')}</div>`:''}</div><button class="btn sm" data-go="calendar">לכל המבחנים</button></section>`})()
-  :`<section class="card cdown s-oth"><div class="cdi"><h2>אין מבחנים קרובים</h2><div class="meta">המבחנים מתעדכנים אוטומטית מתחנת המידע.</div></div></section>`;
+ const cd=nx?(()=>{const n=diff(today(),nx.date);return `<section class="card cdown ${subjCls(nx.course)}" aria-label="המבחן הקרוב"><div class="cdn"><b>${n}</b><span>${n===0?'המבחן היום!':n===1?'יום למבחן':'ימים למבחן'}</span></div><div class="cdi"><span class="tagc">המבחן הקרוב</span><h2>${esc(nx.course)}</h2></div><button class="btn" data-go="calendar">לכל המבחנים</button></section>`})()
+  :`<section class="card cdown s-oth"><div class="cdi"><h2>אין מבחנים קרובים</h2></div><button class="btn" data-go="calendar">ללוח השנה</button></section>`;
  const tt=tasksSorted().filter(t=>t.date===today());
  const ss=SES[today()]||[],hs=HOL[today()]||[];
  const todayC=`<section class="card"><h3>היום</h3>${hs.map(x=>`<div class="hol${x.off?' off':''}" style="margin-bottom:8px">${esc(x.title)}</div>`).join('')}
