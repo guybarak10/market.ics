@@ -603,7 +603,8 @@ const sesRow=x=>`<div class="ses${x.ty==='תרגיל'?' tr':''}" style="--cc:${c
 function vCal(){
  const byDate={};examsSorted().forEach(e=>(byDate[e.date]=byDate[e.date]||[]).push(e));
  const tasksBy={};tasksSorted().forEach(t=>{if(!t.done)tasksBy[t.date]=1});
- const tog=`<div class="seg segw" role="group" aria-label="תצוגה"><button data-act="cmode" data-v="month" ${CM==='month'?'aria-pressed="true"':''}>חודש</button><button data-act="cmode" data-v="week" ${CM==='week'?'aria-pressed="true"':''}>מערכת שעות</button><button data-act="cmode" data-v="plan" ${CM==='plan'?'aria-pressed="true"':''}>לו״ז לימודים</button></div>`;
+ const tog=`<div class="seg segw" role="group" aria-label="תצוגה"><button data-act="cmode" data-v="month" ${CM==='month'?'aria-pressed="true"':''}>חודש</button><button data-act="cmode" data-v="plan" ${CM==='plan'?'aria-pressed="true"':''}>לו״ז לימודים</button></div>`;
+ if(CM==='week')CM='month';
  if(CM==='plan')return tog+vPlan();
  let main;
  if(CM==='week'){
@@ -620,11 +621,11 @@ function vCal(){
    const d=new Date(start);d.setDate(start.getDate()+i);const s=ds(d);
    const off=(HOL[s]||[]).some(h=>h.off);
    const cls=['day',d.getMonth()!==cm.m?'out':'',s===today()?'td':'',s<today()?'past':'',off?'offd':''].join(' ');
-   const nC=(SES[s]||[]).filter(x=>x.ty!=='תרגיל').length;
+   const nC=0;
    cells+=`<button class="${cls}" data-act="day" data-d="${s}" aria-label="${nice(s)}${byDate[s]?' – מבחן: '+byDate[s].map(e=>esc(e.course)).join(', '):''}"><span class="n">${d.getDate()}</span>${(byDate[s]||[]).map(e=>`<span class="etag ${subjCls(e.course)}">${esc(e.course)}</span>`).join('')}${off?'<span class="tag">אין לימודים</span>':''}${(DL[s]||[]).length?'<span class="tag">הגשה</span>':''}<span class="dots">${nC?'<i title="שיעורים"></i>'.repeat(Math.min(nC,3)):''}${tasksBy[s]?'<i class="dt" title="משימות לימוד"></i>':''}</span></button>`;
   }
   main=`<div class="ch"><h2>${MON[cm.m]} ${cm.y}</h2><button class="btn sm" data-act="mprev" aria-label="החודש הקודם">→</button><button class="btn sm" data-act="mtoday">היום</button><button class="btn sm" data-act="mnext" aria-label="החודש הבא">←</button></div>
-  <div class="cal">${cells}</div><div class="legend"><span><i style="background:var(--acc)"></i>מבחן בחשבונאות</span><span><i style="background:var(--tax)"></i>מבחן במיסים</span><span><i style="background:var(--oth)"></i>מבחן בקורס אחר</span><span><i style="background:var(--ink);opacity:.35"></i>שיעור</span><span><i style="background:var(--y)"></i>משימת לימוד</span></div><p class="muted small">מתעדכן אוטומטית מתחנת המידע (עודכן ${esc(SCH.updated||'')}). לחיצה על יום מציגה את כל מה שיש בו.</p>`;
+  <div class="cal">${cells}</div><div class="legend"><span><i style="background:var(--acc)"></i>מבחן בחשבונאות</span><span><i style="background:var(--tax)"></i>מבחן במיסים</span><span><i style="background:var(--oth)"></i>מבחן בקורס אחר</span><span><i style="background:var(--y)"></i>משימת לימוד</span></div><p class="muted small">מתעדכן אוטומטית מתחנת המידע (עודכן ${esc(SCH.updated||'')}). לחיצה על יום מציגה את כל מה שיש בו.</p>`;
  }
  const up=upcoming(),past=examsSorted().filter(e=>e.date<today()).reverse();
  return tog+`<div class="cols"><div>${main}</div>
@@ -632,12 +633,12 @@ function vCal(){
  ${past.length?`<details style="margin-top:18px"><summary class="muted" style="cursor:pointer;min-height:44px">מבחנים שעברו (${past.length})</summary><div class="el" style="margin-top:10px">${past.map(e=>examCard(e,false,true)).join('')}</div></details>`:''}</div></div>`;
 }
 function dayDialog(d){
- const ex=examsSorted().filter(e=>e.date===d),ss=SES[d]||[],hs=HOL[d]||[],dl=DL[d]||[],tk=tasksSorted().filter(t=>t.date===d);
+ const ex=examsSorted().filter(e=>e.date===d),ss=[],hs=HOL[d]||[],dl=DL[d]||[],tk=tasksSorted().filter(t=>t.date===d);
  $('#dlg').innerHTML=`<div class="form"><h3>${nice(d)}</h3>
  ${hs.map(h=>`<div class="hol${h.off?' off':''}">${esc(h.title)}</div>`).join('')}
  ${ex.length?`<div><b>מבחנים</b>${ex.map(e=>`<div class="etag ${subjCls(e.course)}" style="margin-top:6px;padding:8px 10px;font-size:15px;white-space:normal">${esc(e.course)} · ${esc(e.time||'')} · ${esc(e.kind||'')} · ${esc(e.place||'')}</div>`).join('')}</div>`:''}
  ${dl.length?`<div><b>הגשות</b>${dl.map(x=>`<div>${esc(x.title)} · ${esc(x.course)} · עד ${esc(x.time)}</div>`).join('')}</div>`:''}
- ${ss.length?`<div><b>שיעורים</b>${ss.map(sesRow).join('')}</div>`:''}
+ 
  ${tk.length?`<div><b>משימות לימוד</b>${tk.map(t=>`<div>${t.done?'✓ ':''}${esc(t.title)}</div>`).join('')}</div>`:''}
  ${!ex.length&&!ss.length&&!hs.length&&!dl.length&&!tk.length?'<p class="muted" style="margin:0">אין שום דבר ביום הזה.</p>':''}
  <div class="fa"><button class="btn" data-act="close">סגירה</button></div></div>`;
