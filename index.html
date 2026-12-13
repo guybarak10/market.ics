@@ -23,9 +23,6 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sh:0 1px 2px #0006,0 8px 24px #0005;--sh2:0 1px 2px #0008,0 14px 34px #0007}}
 :root[data-theme=dark]{--sh:0 1px 2px #0006,0 8px 24px #0005;--sh2:0 1px 2px #0008,0 14px 34px #0007}
-:root{--xlbg:light-dark(#fff,#1b1d22);--xlgrid:light-dark(#dadcdf,#30343c)}
-body.xl,#les{background-color:var(--xlbg);background-image:linear-gradient(to right,var(--xlgrid) 1px,transparent 1px),linear-gradient(to bottom,var(--xlgrid) 1px,transparent 1px);background-size:72px 22px;background-position:right top}
-body.xl header{background:var(--xlbg)}
 .s-acc{--sc:var(--acc);--scl:var(--accl)}.s-tax{--sc:var(--tax);--scl:var(--taxl)}.s-oth{--sc:var(--oth);--scl:var(--othl)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -179,7 +176,7 @@ main.wrap{padding-top:22px;padding-bottom:64px}
 .practice{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
 .note{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--mute);margin:20px auto 0;max-width:620px}
 /* lesson */
-#les{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column}
+#les{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
 #les[hidden]{display:none}
 .lt{display:flex;align-items:center;gap:14px;padding:14px 16px;max-width:560px;width:100%;margin:0 auto}
 .x{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;flex:none;color:var(--mute);border-radius:12px}
@@ -241,7 +238,7 @@ main.wrap{padding-top:22px;padding-bottom:64px}
 @keyframes mpop{0%{transform:scale(1.05)}100%{transform:scale(.96)}}
 .shake{animation:sh .35s}
 @keyframes sh{20%{transform:translateX(7px)}40%{transform:translateX(-6px)}60%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
-.lf{border-top:2px solid var(--line);padding:16px 16px max(16px,env(safe-area-inset-bottom));background:var(--xlbg)}
+.lf{border-top:2px solid var(--line);padding:16px 16px max(16px,env(safe-area-inset-bottom));background:var(--bg)}
 .lf.fb{animation:slideup .3s cubic-bezier(.2,1,.4,1);border-top-color:transparent}
 @keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
 .lf.ok{background:var(--okbg)}
@@ -513,7 +510,6 @@ function render(){
  document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(busy()){pending=true;return}
  pending=false;
- document.body.classList.toggle('xl',view==='games');
  $('#main').innerHTML=view==='calendar'?vCal():view==='games'?vGames():vHome();
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!busy())render()},0));
