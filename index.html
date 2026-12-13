@@ -84,7 +84,22 @@ main{padding-block:22px 64px}
 .streakb{margin-inline-start:auto;display:flex;align-items:center;gap:6px;background:var(--card);border-radius:16px;padding:8px 14px;box-shadow:var(--sh);font-weight:800;font-size:22px}
 .streakb svg{width:30px;height:30px}
 .streakb small{font-size:13px;font-weight:500;color:var(--mute);display:block;line-height:1}
+.hstack{display:grid;gap:18px}
+.sect{font-size:22px;margin:8px 0 -6px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.cdown{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:24px;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.cdown::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--sc)}
+.cdn{background:var(--scl);border-radius:22px;padding:14px 22px;text-align:center;min-width:150px}
+.cdn b{display:block;font-size:clamp(72px,14vw,104px);font-weight:800;line-height:.95;color:var(--sc);letter-spacing:-2px}
+.cdn span{font-weight:800;color:var(--sc);font-size:17px}
+.cdi{flex:1 1 220px}
+.cdi h2{font-size:clamp(24px,4vw,32px);margin:8px 0 4px}
+.cdi .meta{color:var(--mute);font-size:15px}
+.cdnext{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:var(--mute)}
+.cdnext span{display:inline-flex;align-items:center;gap:6px}
+.cdnext i{width:9px;height:9px;border-radius:50%;background:var(--sc)}
+.cdown>.btn{align-self:flex-start}
+@media(max-width:600px){.cdown{flex-direction:column;align-items:stretch;text-align:center}.cdn{min-width:0}.cdnext{justify-content:center}.cdown>.btn{align-self:center}}
 .hcol{display:grid;gap:18px}
 @media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
 .hero{padding:24px;box-shadow:var(--sh2);position:relative;overflow:hidden}
@@ -510,19 +525,22 @@ function vHome(){
  const cls=c?'s-'+subOf(c):'s-acc';
  let h=`<div class="hello"><div><h1>${greet()}, גיא</h1><p>${nice(today())}</p></div><div class="streakb">${I.flame}<div>${streakNow()}<small>ימי רצף</small></div></div></div>`;
  const hero=`<section class="card hero ${cls}" aria-label="מוכנות למבחן"><div class="hh"><div class="ring">${ring(pc)}<div class="rv"><b>${pc}%</b><small>שליטה</small></div></div><div class="hi">
-  ${fe?`<span class="tagc">${I.target.replace('<svg','<svg width="14" height="14"')} המבחן הקרוב</span><h2>${esc(fe.e.course)}</h2><div class="meta">${nice(fe.e.date)}${fe.e.time?' · '+esc(fe.e.time):''}${fe.e.kind?' · '+esc(fe.e.kind):''}</div><div class="daysb"><b>${fe.days}</b><span>${fe.days===0?'המבחן היום!':fe.days===1?'יום נשאר':'ימים נשארו'}</span></div>`
-  :`<span class="tagc">כל החומר</span><h2>אין מבחן קרוב עם חומר במשחק</h2><div class="meta">ממשיכים לתרגל את כל הקורסים.</div>`}
+  ${fe?`<h2>מוכנות ל${esc(fe.e.course)}</h2><div class="meta">המבחן ${daysTxt(fe.days)}</div>`
+  :`<h2>כל החומר</h2><div class="meta">אין מבחן קרוב עם חומר במשחק.</div>`}
   <div class="muted small" style="margin-top:10px">שולט ב-${m} מתוך ${pool.length} שאלות</div></div></div>
   ${wk.length?`<div class="weak"><h4>היחידות החלשות ביותר</h4>${wk.map(u=>`<div class="wu"><div class="wt">${esc(u.x.u.title)}<div class="bar"><i style="width:${Math.max(3,u.r*100)}%"></i></div></div><span class="pc">${Math.round(u.r*100)}%</span><button class="btn sm" data-act="unit" data-v="${esc(u.k)}">תרגל</button></div>`).join('')}</div>`:''}
   <button class="btn pri wide" data-act="round" ${pool.length?'':'disabled'}>המשך ללמוד</button></section>`;
+ const up=upcoming(),nx=up[0];
+ const cd=nx?(()=>{const n=diff(today(),nx.date),af=up.slice(1,3);return `<section class="card cdown ${subjCls(nx.course)}" aria-label="ספירה לאחור למבחן הקרוב"><div class="cdn"><b>${n}</b><span>${n===0?'המבחן היום!':n===1?'יום למבחן':'ימים למבחן'}</span></div><div class="cdi"><span class="tagc">המבחן הקרוב</span><h2>${esc(nx.course)}</h2><div class="meta">${nice(nx.date)}${nx.time?' · '+esc(nx.time):''}${nx.kind?' · '+esc(nx.kind):''}</div><div class="meta">${esc(nx.place||'')}</div>${af.length?`<div class="cdnext">${af.map(e=>`<span class="${subjCls(e.course)}"><i></i>${esc(e.course)} · ${daysTxt(diff(today(),e.date))}</span>`).join('')}</div>`:''}</div><button class="btn sm" data-go="calendar">לכל המבחנים</button></section>`})()
+  :`<section class="card cdown s-oth"><div class="cdi"><h2>אין מבחנים קרובים</h2><div class="meta">המבחנים מתעדכנים אוטומטית מתחנת המידע.</div></div></section>`;
  const tt=tasksSorted().filter(t=>t.date===today());
  const ss=SES[today()]||[],hs=HOL[today()]||[];
  const todayC=`<section class="card"><h3>היום</h3>${hs.map(x=>`<div class="hol${x.off?' off':''}" style="margin-bottom:8px">${esc(x.title)}</div>`).join('')}
   ${ss.length?`<div class="sub">שיעורים</div><div class="list">${ss.map(x=>`<div class="li"><span class="tm">${esc(x.st)}<small>${esc(x.en)}</small></span><div class="tt"><span>${esc(x.c)}${x.ty==='תרגיל'?' · תרגיל':''}</span><small>${esc(x.rm)}</small></div></div>`).join('')}</div>`:''}
   <div class="sub">משימות לימוד</div>${tt.length?`<div class="list">${tt.slice(0,5).map(t=>taskRow(t,'li')).join('')}</div>${tt.length>5?`<button class="link" data-go="plan">ועוד ${tt.length-5}</button>`:''}`:`<p class="muted small" style="margin:4px 0 10px">אין משימות להיום.</p><button class="btn sm" data-go="plan">לבניית לו״ז</button>`}</section>`;
- const progC=`<section class="card"><h3>ההתקדמות שלך</h3><div class="kv"><div><b>${S.rounds||0}</b>משחקים</div><div><b>${fmtN(S.xp)}</b>נקודות</div><div><b>${streakNow()}</b>ימי רצף</div></div>
+ const progC=`<section class="card"><div class="kv"><div><b>${S.rounds||0}</b>משחקים</div><div><b>${fmtN(S.xp)}</b>נקודות</div><div><b>${streakNow()}</b>ימי רצף</div></div>
   ${['acc','tax'].map(k=>{const t=POOL[k].length,mm=mastered(POOL[k]);return `<div class="pr s-${k}"><b>${SUBJ[k]}</b><div class="bar"><i style="width:${t?Math.max(2,mm/t*100):0}%"></i></div><span class="muted">${t?`${mm}/${t}`:'אין חומר'}</span></div>`}).join('')}</section>`;
- return h+`<div class="hgrid">${hero}<div class="hcol">${todayC}${progC}</div></div>`;
+ return h+`<div class="hstack">${cd}${todayC}<h2 class="sect">ההתקדמות שלי</h2><div class="hgrid">${hero}${progC}</div></div>`;
 }
 const OFFS=[0,62,88,62,0,-62,-88,-62];
 function vGames(){
