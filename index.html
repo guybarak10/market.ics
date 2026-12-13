@@ -434,6 +434,9 @@ const shortName=c=>c.name.split(' – ')[0];
 const SCH=Object.assign({sessions:[],exams:[],deadlines:[],holidays:[],semesters:[]},window.SCHEDULE||{});
 const OFF={};SCH.exams.forEach(x=>{OFF[x.id]={course:x.course,date:x.date,time:x.time,kind:x.moed===1?'מועד א׳':'מועד ב׳',place:[x.mode,x.room&&x.room!=='טרם נקבע'?x.room:'חדר טרם נקבע'].filter(Boolean).join(' · '),note:x.lecturer||'',official:true}});
 const SES={};SCH.sessions.forEach(([d,st,en,c,lec,ty,rm])=>(SES[d]=SES[d]||[]).push({st,en,c,lec,ty,rm}));
+// הרצאה ותרגיל באותו קורס ובאותו יום מוצגים כשיעור אחד
+Object.keys(SES).forEach(d=>{const out=[];SES[d].sort((x,y)=>x.st.localeCompare(y.st)).forEach(x=>{const last=out[out.length-1];
+ if(last&&last.c===x.c){if(x.en>last.en)last.en=x.en;if(!last.lec&&x.lec)last.lec=x.lec}else out.push({...x,ty:'שיעור'})});SES[d]=out});
 const HOL={};SCH.holidays.concat(SCH.semesters.map(x=>({...x,off:false}))).forEach(h=>(HOL[h.date]=HOL[h.date]||[]).push(h));
 const DL={};SCH.deadlines.forEach(x=>(DL[x.date]=DL[x.date]||[]).push(x));
 const COURSE_NAMES=[...new Set(SCH.sessions.map(x=>x[3]))];
