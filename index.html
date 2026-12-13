@@ -88,6 +88,8 @@ main.wrap{padding-top:22px;padding-bottom:64px}
 .hstack{display:grid;gap:18px}
 .sect{font-size:22px;margin:8px 0 -6px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.joke{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:0 2px 10px rgb(0 0 0/.06);font-size:15px;line-height:1.45}
+.joke i{font-style:normal;font-size:22px;flex:none}
 .cdown{display:flex;align-items:center;gap:16px;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:16px}
 .cdn{flex:none;min-width:96px;background:var(--y);color:var(--yink);border:2px solid var(--ink);border-radius:16px;padding:10px 8px 8px;text-align:center}
 .cdn b{display:block;font-size:48px;font-weight:800;line-height:1}
@@ -530,6 +532,8 @@ function greet(){const h=new Date().getHours();return h<5?'לילה טוב':h<12
 function weakUnits(units,n){
  return units.map(([k,x])=>{const p=POOLU[k]||[];const m=mastered(p);const w=p.filter(it=>{const st=S.qs[Q(it)._k];return st&&st.w>0&&st.c<2}).length;return{k,x,m,t:p.length,r:p.length?m/p.length:1,w}}).filter(u=>u.t).sort((a,b)=>a.r-b.r||b.w-a.w).slice(0,n);
 }
+const JOKES=["רואה חשבון לא מאבד את העשתונות. הוא רק מפחית אותן בקו ישר.", "למה רואה החשבון לא הולך למסיבות? כי אין לו הכנסה מאירועים חברתיים.", "חובה מימין, זכות משמאל, והקפה באמצע.", "המאזן שלי מאוזן: גם הנכסים וגם הכוח שלי מתאפסים בסוף התקופה.", "אומרים שכסף לא קונה אושר, אבל הוא בהחלט נרשם בצד החובה.", "החיים קצרים. תפחית אותם לפי אורך החיים השימושיים.", "רואה חשבון אמיתי לא נפרד. הוא עושה גריעה של נכס.", "מבחן בחשבונאות זה כמו חכירה: אתה משלם עכשיו, ומרגיש את זה עוד הרבה תקופות.", "למה רואה החשבון התעורר מוקדם? כי הוא הקדים הכרה בהוצאה.", "התחייבות לשיעורי בית? מהוונת לערך נוכחי של אפס.", "שיעור ההיוון שלי לסוף השבוע: 100%. הכול נצרך עכשיו.", "קפה זה לא הוצאה. זה נכס זכות שימוש בערנות.", "המרצה אמר שהמבחן יהיה קל. רשמתי את זה כהתחייבות תלויה.", "מס רווח הון על הצחוקים שלי? רק אם מישהו מוכר אותם.", "אני לא דוחה את הלימודים. אני רק דוחה הכרה בהם לתקופה הבאה.", "כשרואה חשבון אומר 'זה מסובך', הוא מתכוון לערך שייר לא מובטח.", "שינה זו הוצאה תפעולית. חוסר שינה זו הוצאת מימון.", "למה רואי חשבון טובים בזוגיות? כי הם תמיד מתאימים בין הצדדים.", "הסטטוס שלי היום: חכירה תפעולית. אני פה, אבל לא באמת בבעלות על עצמי.", "אין לי בעיות אמון. יש לי רק ביקורת פנימית.", "שום דבר לא בטוח בחיים חוץ ממוות, מסים ופקודת יומן שלא מתאזנת בפעם הראשונה.", "הייתי מספר בדיחה על פחת, אבל היא מאבדת מערכה עם הזמן.", "הבדיחה על קיזוז הפסדים? היא מצחיקה רק כנגד רווחים.", "למה המחשבון עצוב? כי ביקשו ממנו שאלות ידע בלבד.", "פקודת יומן נכנסת לבר. הברמן: 'למה הפנים הארוכות?' היא: 'אין לי איזון בחיים.'"];
+const JOKE=JOKES[Math.floor(Math.random()*JOKES.length)];
 function vHome(){
  const fe=focusExam(),c=fe?fe.c:null;
  const pool=c?POOLC[c.id]:POOL.acc.concat(POOL.tax),m=mastered(pool),pc=pool.length?Math.round(m/pool.length*100):0;
@@ -556,7 +560,7 @@ function vHome(){
    return `<details class="sp s-${k}"><summary><div class="pr"><b>${SUBJ[k]}</b><div class="bar"><i style="width:${t?Math.max(2,mm/t*100):0}%"></i></div><span class="muted">${t?`${mm}/${t}`:'אין חומר'}</span></div></summary>${us.map(([uk,x])=>{const pl=POOLU[uk]||[],um=mastered(pl),r=pl.length?um/pl.length:0;return `<div class="wu"><div class="wt">${esc(x.u.title)}<div class="bar"><i style="width:${Math.max(3,r*100)}%"></i></div></div><span class="pc">${Math.round(r*100)}%</span><button class="btn sm" data-act="unit" data-v="${esc(uk)}">תרגל</button></div>`}).join('')}</details>`}).join('')}</section>`;
  const all=tasksSorted(),dn=all.filter(t=>t.done).length,allQ=POOL.acc.concat(POOL.tax),mq=mastered(allQ),mp=allQ.length?Math.round(mq/allQ.length*100):0;
  const genC=`<section class="card s-acc"><h3>ההתקדמות הכללית</h3><div class="kv"><div><b>${I.flame.replace('<svg','<svg style="width:22px;height:22px;vertical-align:-3px"')} ${streakNow()}</b>ימים ברצף</div><div><b>${mp}%</b>שליטה בחומר</div></div></section>`;
- return h+`<div class="hstack">${cd}${todayC}${genC}</div>`;
+ return h+`<div class="hstack"><p class="joke"><i aria-hidden="true">😄</i><span>${esc(JOKE)}</span></p>${cd}${todayC}${genC}</div>`;
 }
 const OFFS=[0,62,88,62,0,-62,-88,-62];
 let GV='path';
