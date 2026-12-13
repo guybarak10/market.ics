@@ -154,16 +154,16 @@ main.wrap{padding-top:22px;padding-bottom:64px}
 .path{position:relative;width:280px;margin:26px auto 0}
 .path>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .st{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:130px}
-.node{width:72px;height:68px;border-radius:50%;border:0;background:var(--line);color:var(--mute);box-shadow:0 6px 0 var(--line2);display:grid;place-items:center;transition:transform .08s,box-shadow .08s}
-.node svg{width:32px;height:32px}
+.node{width:60px;height:56px;border-radius:50%;border:0;background:var(--line);color:var(--mute);box-shadow:0 6px 0 var(--line2);display:grid;place-items:center;transition:transform .08s,box-shadow .08s}
+.node svg{width:26px;height:26px}
 .node.done{background:var(--sc);color:var(--onsc);box-shadow:0 6px 0 color-mix(in srgb,var(--sc) 65%,#000)}
-.node.cur{width:86px;height:80px;background:var(--y);color:var(--yink);box-shadow:0 7px 0 var(--yd);animation:breathe 2.2s ease-in-out infinite}
-.node.cur svg{width:38px;height:38px}
+.node.cur{width:72px;height:66px;background:var(--y);color:var(--yink);box-shadow:0 7px 0 var(--yd);animation:breathe 2.2s ease-in-out infinite}
+.node.cur svg{width:32px;height:32px}
 .node.cur:active{transform:translateY(5px);box-shadow:0 2px 0 var(--yd);animation:none}
-.node.ms{background:none;box-shadow:none;width:84px;height:80px;color:var(--line2)}
-.node.ms svg{width:76px;height:76px;filter:drop-shadow(0 4px 0 var(--line2))}
+.node.ms{background:none;box-shadow:none;width:70px;height:66px;color:var(--line2)}
+.node.ms svg{width:62px;height:62px;filter:drop-shadow(0 4px 0 var(--line2))}
 .node.ms.done{color:#f5b400}.node.ms.done svg{filter:drop-shadow(0 4px 0 #b88700)}
-.node.ms.cur{background:none;box-shadow:none;color:#f5b400}.node.ms.cur svg{width:80px;height:80px;filter:drop-shadow(0 4px 0 #b88700)}
+.node.ms.cur{background:none;box-shadow:none;color:#f5b400}.node.ms.cur svg{width:66px;height:66px;filter:drop-shadow(0 4px 0 #b88700)}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .nl{margin-top:10px;font-weight:700;font-size:14px;text-align:center;line-height:1.3}
 .nl .tagc{margin-top:3px;font-size:12px;padding:1px 8px}
@@ -171,8 +171,8 @@ main.wrap{padding-top:22px;padding-bottom:64px}
 .bub{position:absolute;top:-44px;background:var(--card);color:var(--ink);font-weight:800;padding:5px 14px;border-radius:12px;font-size:15px;white-space:nowrap;box-shadow:var(--sh2);border:2px solid var(--line);animation:bob 1.6s ease-in-out infinite}
 .bub::after{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--card)}
 @keyframes bob{50%{transform:translateY(-4px)}}
-.mas{position:absolute;width:78px;transform:translateX(-50%)}
-.mas svg{width:78px;height:78px;animation:bob 2.4s ease-in-out infinite}
+.mas{position:absolute;width:66px;transform:translateX(-50%)}
+.mas svg{width:66px;height:66px;animation:bob 2.4s ease-in-out infinite}
 .practice{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
 .note{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--mute);margin:20px auto 0;max-width:620px}
 /* lesson */
@@ -576,14 +576,14 @@ function vGames(){
   <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>${C.filter(c=>POOLC[c.id]).map(c=>`<optgroup label="יחידה · ${esc(shortName(c))}">${c.units.filter(u=>POOLU[c.id+'/'+u.id]).map(u=>`<option value="u:${esc(c.id+'/'+u.id)}" ${FOC==='u:'+c.id+'/'+u.id?'selected':''}>${esc(u.title)}</option>`).join('')}</optgroup>`).join('')}</select></div>
   <div class="fstat ${fs.cls}">${I.target}<div>${fs.html}</div></div></section>`+'</div>';
  let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress">${I.target} התקדמות</button><button class="btn" data-act="gview" data-v="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> תרגל לפי: ${esc(focLbl)}</button></div>`;
- const from=Math.max(1,R-2),to=R+7,GAP=R>=from?46:0,ROWH=132,W=280,cx=n=>W/2+OFFS[n%8];
+ const from=Math.max(1,R-2),to=R+7,GAP=R>=from?46:0,ROWH=118,W=280,cx=n=>W/2+OFFS[n%8];
  const pts=[];let st='';
  for(let n=from;n<=to;n++){
   const y=(n-from)*ROWH+54+(n>R?GAP:0),s=n<=R?'done':n===R+1?'cur':'fut',p=roundPlan(n),ms=n%5===0;
-  pts.push([cx(n),y+34]);
+  pts.push([cx(n),y+28]);
   const icon=ms?I.trophy:s==='done'?I.check:s==='cur'?I.star:I.lock;
   st+=`<div class="st ${s} ${p.cls}" style="left:${cx(n)}px;top:${y}px">${s==='cur'?'<span class="bub">התחל</span>':''}<button class="node ${s}${ms?' ms':''}" ${s==='cur'?'data-act="round"':'disabled'} aria-label="משחק ${n}${ms?' – אבן דרך':''}${s==='done'?' – הושלם':''}">${icon}</button><div class="nl">משחק ${n}${ms?' · אבן דרך':''}<br><span class="tagc">${esc(p.label)}</span></div></div>`;
-  if(s==='cur'){const o=OFFS[n%8],mx=cx(n)+(o>=0?-1:1)*100;st+=`<div class="mas" style="left:${mx}px;top:${y+4}px">${mascot()}</div>`}
+  if(s==='cur'){const o=OFFS[n%8],mx=cx(n)+(o>=0?-1:1)*88;st+=`<div class="mas" style="left:${mx}px;top:${y+4}px">${mascot()}</div>`}
  }
  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c2,e]=pts[i],my=(b+e)/2;d+=` C${a} ${my} ${c2} ${my} ${c2} ${e}`}
  h+=`<div class="path" style="height:${(to-from+1)*ROWH+30+GAP}px"><svg viewBox="0 0 ${W} ${(to-from+1)*ROWH+30+GAP}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--line2)" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/></svg>${st}</div></div>`;
