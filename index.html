@@ -233,7 +233,8 @@ main.wrap{padding-top:22px;padding-bottom:64px}
 .mt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mt>div{display:grid;gap:10px;align-content:start}
 .mt .opt{justify-content:center;text-align:center;min-height:58px;font-size:16px}
-.mt .opt.ok{background:var(--pc);border-color:transparent;box-shadow:0 3px 0 color-mix(in srgb,var(--pc) 60%,#000);color:#1c2230;transform:scale(.96)}
+.mt .opt.pr{background:var(--pc);border-color:transparent;box-shadow:0 3px 0 color-mix(in srgb,var(--pc) 60%,#000);color:#1c2230;transform:scale(.96)}
+.mt .opt.pr.no{background:var(--badbg);border-color:var(--bad);box-shadow:0 3px 0 var(--bad);color:var(--ink)}
 .mt .opt.just{animation:mpop .35s ease-out}
 @keyframes mpop{0%{transform:scale(1.05)}100%{transform:scale(.96)}}
 .shake{animation:sh .35s}
@@ -749,7 +750,7 @@ function startWeak(sub){
 }
 function prep(){
  const q=Q(L.queue[L.pos]);L.state='q';L.ok=null;
- L.ans=q.t==='entry'?{dr:'',cr:'',act:'dr'}:q.t==='match'?{sel:-1,done:[],dR:[],bad:null}:q.t==='num'?'':null;
+ L.ans=q.t==='entry'?{dr:'',cr:'',act:'dr'}:q.t==='match'?{sel:-1,m:{},ord:[]}:q.t==='num'?'':null;
  L.ord=q.t==='mc'?shuffle(q.o.map((_,i)=>i)):q.t==='entry'?shuffle(q.accts):q.t==='match'?{l:shuffle(q.pairs.map((_,i)=>i)),r:shuffle(q.pairs.map((_,i)=>i))}:null;
 }
 const PC=['#ffe600','#9fd3ff','#ffb3d1','#a8e6a0','#ffc78a','#cdb8ff'];
@@ -768,7 +769,7 @@ function givenText(q,a){
 const subjOfIt=it=>subOf(LES[it[0]].course);
 function ready(){
  const q=Q(L.queue[L.pos]);
- return q.t==='mc'||q.t==='tf'?L.ans!==null:q.t==='num'?String(L.ans).trim()!=='':q.t==='entry'?!!(L.ans.dr&&L.ans.cr):false;
+ return q.t==='mc'||q.t==='tf'?L.ans!==null:q.t==='num'?String(L.ans).trim()!=='':q.t==='entry'?!!(L.ans.dr&&L.ans.cr):q.t==='match'?L.ans.ord.length===q.pairs.length:false;
 }
 function mistakes(){
  const w=L.wrong||[];if(!w.length)return'';
@@ -817,11 +818,15 @@ function drawL(){
   const slot=s=>{let c='slot';if(a[s])c+=' fill';if(!fb&&a.act===s)c+=' act';if(pop===s)c+=' pop';if(fb)c+=a[s]===q[s]?' okf':' nof';return `<button class="${c}" data-act="slot" data-v="${s}" ${fb?'disabled':''}>${a[s]?esc(a[s]):'בחר חשבון'}</button>`};
   body=`<div class="ledger${fb&&!L.ok?' shake':''}"><div class="lh"><span>פקודת יומן</span><span>ש״ח</span></div><div class="tacc"><div class="ts"><b>חובה</b>${slot('dr')}</div><div class="ts"><b>זכות</b>${slot('cr')}</div></div></div><div class="chips">${L.ord.map(n=>`<button class="chip${n===a.dr||n===a.cr?' used':''}" data-act="chip" data-v="${esc(n)}" ${fb?'disabled':''}>${esc(n)}</button>`).join('')}</div>`;
  }else if(q.t==='match'){
-  const b=a.bad||[],jl=a.just;a.just=null;
-  body=`<div class="mt"><div>${L.ord.l.map(i=>`<button ${a.done.includes(i)?`style="--pc:${PC[a.done.indexOf(i)%PC.length]}"`:''} class="opt${a.done.includes(i)?' ok':''}${jl&&jl[0]===i?' just':''}${a.sel===i?' sel':''}${b[0]===i?' no shake':''}" data-act="ml" data-v="${i}" ${a.done.includes(i)||fb?'disabled':''}>${esc(q.pairs[i][0])}</button>`).join('')}</div><div>${L.ord.r.map(i=>`<button ${a.dR.includes(i)?`style="--pc:${PC[a.dR.indexOf(i)%PC.length]}"`:''} class="opt${a.dR.includes(i)?' ok':''}${jl&&jl[1]===i?' just':''}${b[1]===i?' no shake':''}" data-act="mr" data-v="${i}" ${a.dR.includes(i)||fb?'disabled':''}>${esc(q.pairs[i][1])}</button>`).join('')}</div></div>`;
+  const jl=a.just;a.just=null;const rOf={};a.ord.forEach(l=>rOf[a.m[l]]=l);
+  const pc=l=>`style="--pc:${PC[a.ord.indexOf(l)%PC.length]}"`;
+  const bad=l=>fb&&q.pairs[l][1]!==q.pairs[a.m[l]][1];
+  const lb=i=>{const pr=a.m[i]!=null;return `<button ${pr?pc(i):''} class="opt${pr?' pr':''}${jl&&jl[0]===i?' just':''}${a.sel===i?' sel':''}${pr&&bad(i)?' no shake':''}" data-act="ml" data-v="${i}" ${fb?'disabled':''}>${esc(q.pairs[i][0])}</button>`};
+  const rb=r=>{const l=rOf[r],pr=l!=null;return `<button ${pr?pc(l):''} class="opt${pr?' pr':''}${jl&&jl[1]===r?' just':''}${pr&&bad(l)?' no shake':''}" data-act="mr" data-v="${r}" ${fb?'disabled':''}>${esc(q.pairs[r][1])}</button>`};
+  body=`<div class="mt"><div>${L.ord.l.map(lb).join('')}</div><div>${L.ord.r.map(rb).join('')}</div></div>`;
  }
- const foot=fb?`<div class="lf fb ${L.ok?'ok':'no'}"><div class="lfi"><div class="msg"><h3><i>${L.ok?I.check:I.x}</i>${L.ok?['מצוין!','נכון מאוד!','יפה!','בדיוק!'][L.pos%4]:'לא בדיוק'}</h3>${!L.ok&&q.t!=='match'?`<p><b>התשובה הנכונה:</b> ${esc(answerText(q))}</p>`:''}${q.ex?`<p>${esc(q.ex)}</p>`:''}</div><button class="btn ${L.ok?'okb':'badb'}" data-act="next" id="nextb">המשך</button></div></div>`
-  :`<div class="lf"><div class="lfi"><div class="msg muted small">${q.t==='match'?'בחר פריט מימין ואז את ההתאמה שלו משמאל':q.t==='entry'?'בחר משבצת ואז חשבון':''}</div>${q.t==='match'?'':`<button class="btn pri" data-act="check" id="checkb" ${ready()?'':'disabled'}>בדיקה</button>`}</div></div>`;
+ const foot=fb?`<div class="lf fb ${L.ok?'ok':'no'}"><div class="lfi"><div class="msg"><h3><i>${L.ok?I.check:I.x}</i>${L.ok?['מצוין!','נכון מאוד!','יפה!','בדיוק!'][L.pos%4]:'לא בדיוק'}</h3>${!L.ok?`<p><b>התשובה הנכונה:</b> ${esc(answerText(q))}</p>`:''}${q.ex?`<p>${esc(q.ex)}</p>`:''}</div><button class="btn ${L.ok?'okb':'badb'}" data-act="next" id="nextb">המשך</button></div></div>`
+  :`<div class="lf"><div class="lfi"><div class="msg muted small">${q.t==='match'?'בחר פריט מימין ואז את ההתאמה שלו משמאל. לחיצה על זוג מבטלת אותו':q.t==='entry'?'בחר משבצת ואז חשבון':''}</div><button class="btn pri" data-act="check" id="checkb" ${ready()?'':'disabled'}>בדיקה</button></div></div>`;
  const sub=subjOfIt(L.queue[L.pos]);
  el.innerHTML=top+`<div class="lb"><div class="lbi"><div class="qk"><span>${KIND[q.t]}${L.pos>=(L.base||L.queue.length)?' · שאלה חוזרת':''}</span>${L.mode!=='lesson'?`<span class="tagc">${SUBJ[sub]}</span>`:''}</div><p class="qq">${esc(q.q||'')}</p>${body}</div></div>`+foot;
  if(fb)$('#nextb').focus();else if(q.t==='num')$('#numi').focus();
@@ -832,6 +837,7 @@ function check(){
  if(q.t==='mc'||q.t==='tf')ok=L.ans===q.a;
  else if(q.t==='num'){const v=parseFloat(String(L.ans).replace(/[,\s₪]/g,''));ok=Math.abs(v-q.a)<=Math.max(0.005,Math.abs(q.a)*0.0002)}
  else if(q.t==='entry')ok=L.ans.dr===q.dr&&L.ans.cr===q.cr;
+ else if(q.t==='match'){const a=L.ans,b=a.ord.find(l=>q.pairs[l][1]!==q.pairs[a.m[l]][1]);ok=b==null;if(!ok)a.firstBad=[b,a.m[b]]}
  grade(ok);
 }
 function grade(ok){
@@ -888,11 +894,14 @@ document.addEventListener('click',ev=>{
   case'pick':{const q=Q(L.queue[L.pos]);L.ans=q.t==='tf'?v==='true':Number(v);drawL();break}
   case'slot':L.ans[v]='';L.ans.act=v;drawL();break;
   case'chip':{const a=L.ans;if(a.dr===v)a.dr='';if(a.cr===v)a.cr='';a[a.act]=v;a.pop=a.act;a.act=a.act==='dr'?(a.cr?'dr':'cr'):(a.dr?'cr':'dr');drawL();break}
-  case'ml':L.ans.sel=Number(v);L.ans.bad=null;drawL();break;
-  case'mr':{const a=L.ans,r=Number(v);if(a.sel<0){toast('בחר קודם פריט מהעמודה הימנית');break}
-   const q0=Q(L.queue[L.pos]);if(q0.pairs[a.sel][1]===q0.pairs[r][1]){a.done.push(a.sel);(a.dR=a.dR||[]).push(r);a.just=[a.sel,r];a.sel=-1;a.bad=null;if(a.done.length===q0.pairs.length){grade(!a.miss);break}}
-   else{a.bad=[a.sel,r];a.firstBad=a.firstBad||[a.sel,r];a.miss=1;a.sel=-1}
+  case'ml':{const a=L.ans,l=Number(v);
+   if(a.m[l]!=null){delete a.m[l];a.ord=a.ord.filter(x=>x!==l);a.sel=-1}
+   else a.sel=a.sel===l?-1:l;
    drawL();break}
+  case'mr':{const a=L.ans,r=Number(v),own=a.ord.find(l=>a.m[l]===r);
+   if(a.sel<0){if(own!=null){delete a.m[own];a.ord=a.ord.filter(x=>x!==own);drawL()}else toast('בחר קודם פריט מהעמודה הימנית');break}
+   if(own!=null){delete a.m[own];a.ord=a.ord.filter(x=>x!==own)}
+   a.m[a.sel]=r;a.ord.push(a.sel);a.just=[a.sel,r];a.sel=-1;drawL();break}
   case'check':check();break;
   case'next':next();break;
   case'day':dayDialog(b.dataset.d);break;
