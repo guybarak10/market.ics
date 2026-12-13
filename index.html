@@ -89,10 +89,14 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .sect{font-size:22px;margin:8px 0 -6px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
 .bn{display:flex;flex-direction:column;line-height:1.1}.bn small{font-size:12px;font-weight:700;color:#b58900}.bn small:empty{display:none}
-.shopb .bal{display:flex;align-items:center;gap:8px;font-size:15px}.shopb .bal svg{width:28px;height:28px;color:#e0a800}.shopb .bal b{font-size:32px;font-weight:800}
-.shl{display:grid;gap:0;padding:6px 16px}.shi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.shi:last-child{border-bottom:0}
-.shi div{display:flex;flex-direction:column}.shi small{color:var(--mute);font-size:13px}.shi .btn{flex:none;min-width:96px;justify-content:center}.shi .btn svg{width:16px;height:16px}
-.shi.on b{color:#b58900}.shi.leg{background:linear-gradient(90deg,light-dark(#fff3a8,#4a4210),transparent);margin:4px -16px;padding:14px 16px;border-radius:14px;border:0}
+.rkb h2{margin:4px 0 12px;font-size:26px;font-weight:800}.rkb .pbar{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;margin-bottom:8px}.rkb .pbar i{display:block;height:100%;background:#ffe600;border-radius:99px}
+.rkb .muted svg{width:14px;height:14px;vertical-align:-2px}
+.rkl{display:grid;padding:6px 16px}.rki{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.rki:last-child{border-bottom:0}
+.rki div{flex:1;display:flex;flex-direction:column}.rki small{color:var(--mute);font-size:13px}.rki i{font-style:normal;width:22px;height:22px;display:grid;place-items:center;color:var(--ok)}.rki i svg{width:20px;height:20px}
+.rkn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--soft);flex:none}
+.rki.got .rkn{background:var(--okbg);color:var(--ok)}.rki.lock{opacity:.55}
+.rki.cur{background:light-dark(#fff6b0,#4a4210);margin:4px -16px;padding:12px 16px;border-radius:14px;border:0}.rki.cur .rkn{background:#ffe600;color:#1c2230}
+.rkup{background:light-dark(#fff6b0,#4a4210);border-radius:16px;padding:12px 14px;margin:6px 0 4px;font-size:16px}
 .joke{margin:0;display:flex;gap:10px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:0 2px 10px rgb(0 0 0/.06);font-size:15px;line-height:1.45}
 .joke i{font-style:normal;font-size:22px;flex:none}
 .cdown{display:flex;align-items:center;gap:16px;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:16px}
@@ -462,25 +466,22 @@ if(!focOk(FOC))FOC='auto';
 const setFoc=f=>{FOC=focOk(f)?f:'auto';try{localStorage.setItem(FKEY,FOC)}catch(e){}};
 let db=null,chain=Promise.resolve();
 // הבעלים שומר בנתיבים המקוריים (רק הוא יכול לקרוא אותם); כל משתמש אחר שומר בתיקייה פרטית משלו
-const P={prog:'progress/main',tasks:'tasks',shop:'shop/main'};
-/* ---------- חנות: תארים שקונים בנקודות (נשמר בנפרד מ-S) ---------- */
-const SHOPKEY='acc-study-shop';
-let SHOP={spent:0,owned:[],title:''};try{SHOP={...SHOP,...JSON.parse(localStorage.getItem(SHOPKEY)||'{}')}}catch(e){}
-const TITLES=[
- {id:'t1',n:'מתמחה צעיר',p:50},
- {id:'t2',n:'שומר הספרים',p:100},
- {id:'t3',n:'מאזן מאוזן',p:150},
- {id:'t4',n:'אדון החובה והזכות',p:250},
- {id:'t5',n:'מלך הפחת',p:350},
- {id:'t6',n:'צייד החכירות',p:500},
- {id:'t7',n:'נינג׳ת רווחי הון',p:650},
- {id:'t8',n:'שליט סעיף 94א',p:800},
- {id:'t9',n:'רואה חשבון מוסמך',p:1000},
- {id:'rk',n:'רונן קליימן',p:1500,legend:1},
+const P={prog:'progress/main',tasks:'tasks'};
+/* ---------- דרגות לפי סך הנקודות שנצברו ---------- */
+const RANKS=[
+ {n:'אנה סנדלר',x:0},
+ {n:'מתמחה צעיר',x:50},
+ {n:'שומר הספרים',x:150},
+ {n:'מאזן מאוזן',x:300},
+ {n:'מיכל אזרק הרשקוביץ',x:500},
+ {n:'צייד החכירות',x:750},
+ {n:'מלך הפחת',x:1000},
+ {n:'לירז טובול',x:1300},
+ {n:'רונן קליינמן',x:1700},
+ {n:'רואה חשבון מוסמך',x:2200},
+ {n:'אגדת המאזן',x:3000},
 ];
-const balance=()=>Math.max(0,(S.xp||0)-(SHOP.spent||0));
-const myTitle=()=>{const t=TITLES.find(x=>x.id===SHOP.title&&SHOP.owned.includes(x.id));return t?t.n:''};
-function saveShop(){try{localStorage.setItem(SHOPKEY,JSON.stringify(SHOP))}catch(e){}if(db)put(P.shop,{...SHOP})}
+const rankIdx=xp=>{let k=0;RANKS.forEach((r,i)=>{if(xp>=r.x)k=i});return k};
 let warned=false;
 const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{}});
 function put(path,data){
@@ -539,8 +540,8 @@ function focusStatus(){
 let view='home',pending=false;
 function busy(){const a=document.activeElement;return a&&$('#main').contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'}
 function render(){
- {const mt=$('#mytitle');if(mt)mt.textContent=myTitle()?'👑 '+myTitle():''}
- $('#stats').innerHTML=`<span class="chipst" title="רצף ימים">${I.flame}${streakNow()}</span><span class="chipst" title="נקודות לשימוש בחנות">${I.bolt}${fmtN(balance())}</span>`;
+ {const mt=$('#mytitle');if(mt)mt.textContent='🏅 '+RANKS[rankIdx(S.xp||0)].n}
+ $('#stats').innerHTML=`<span class="chipst" title="רצף ימים">${I.flame}${streakNow()}</span><span class="chipst" title="נקודות">${I.bolt}${fmtN(S.xp)}</span>`;
  document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(busy()){pending=true;return}
  pending=false;
@@ -606,20 +607,18 @@ function vProgress(){
  const cs=C.filter(c=>POOLC[c.id]).sort((a,b)=>(subOf(a)==='acc'?0:1)-(subOf(b)==='acc'?0:1));
  return `<div class="hstack"><div class="ch" style="margin:0"><h2>ההתקדמות שלי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>${st}${cs.map(courseCard).join('')}</div>`;
 }
-function vShop(){
- const b=balance(),cur=SHOP.title;
- const rows=TITLES.map(t=>{const own=SHOP.owned.includes(t.id),on=own&&cur===t.id;
-  const btn=on?`<button class="btn sm" data-act="title" data-v="">בשימוש · הסר</button>`
-   :own?`<button class="btn sm pri" data-act="title" data-v="${t.id}">השתמש</button>`
-   :`<button class="btn sm${b>=t.p?' pri':''}" data-act="buy" data-v="${t.id}" ${b>=t.p?'':'disabled'}>${I.bolt}${fmtN(t.p)}</button>`;
-  return `<div class="shi${t.legend?' leg':''}${on?' on':''}"><div><b>${t.legend?'👑 ':''}${esc(t.n)}</b><small>${t.legend?'תואר אגדי · היקר בחנות':own?'נקנה':'תואר'}</small></div>${btn}</div>`}).join('');
- return `<div class="hstack"><div class="ch" style="margin:0"><h2>חנות</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>
- <section class="card shopb"><div class="bal">${I.bolt}<b>${fmtN(b)}</b><span>נקודות לשימוש</span></div><p class="muted small">קונים תארים בנקודות מהמשחקים. התואר שבחרת מופיע בראש האפליקציה, ליד השם.</p></section>
- <section class="card shl">${rows}</section></div>`;
+function vRanks(){
+ const xp=S.xp||0,k=rankIdx(xp),nx=RANKS[k+1];
+ const pc=nx?Math.round((xp-RANKS[k].x)/(nx.x-RANKS[k].x)*100):100;
+ const rows=RANKS.map((r,i)=>`<div class="rki${i<k?' got':''}${i===k?' cur':''}${i>k?' lock':''}"><span class="rkn">${i+1}</span><div><b>${esc(r.n)}</b><small>${i===k?'הדרגה שלך':i<k?'הושגה':fmtN(r.x)+' נקודות'}</small></div><i>${i<=k?I.check:'🔒'}</i></div>`).reverse().join('');
+ return `<div class="hstack"><div class="ch" style="margin:0"><h2>דרגות</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>
+ <section class="card rkb"><small class="muted">הדרגה שלך · ${k+1} מתוך ${RANKS.length}</small><h2>🏅 ${esc(RANKS[k].n)}</h2>
+ ${nx?`<div class="pbar"><i style="width:${pc}%"></i></div><p class="muted small">${I.bolt} ${fmtN(xp)} נקודות · עוד ${fmtN(nx.x-xp)} לדרגה "${esc(nx.n)}"</p>`:`<p class="muted small">הגעת לדרגה הגבוהה ביותר!</p>`}</section>
+ <section class="card rkl">${rows}</section></div>`;
 }
 function vGames(){
  if(GV==='progress')return vProgress();
- if(GV==='shop')return vShop();
+ if(GV==='ranks')return vRanks();
  const R=S.rounds||0;
  if(!POOL.acc.length&&!POOL.tax.length)return `<div class="empty">${mascot()}<p>עדיין אין חומר לימוד. שלח את הסיכומים ואבנה מהם שאלות.</p></div>`;
  const fs=focusStatus(),np=roundPlan(R+1);
@@ -627,7 +626,7 @@ function vGames(){
  if(GV==='focus')return `<div class="hstack"><div class="ch" style="margin:0"><h2>תרגל לפי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div><section class="card gtop"><h2>המשחק הבא: משחק ${R+1} · ${esc(np.label)}</h2>
   <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>${C.filter(c=>POOLC[c.id]).map(c=>`<optgroup label="יחידה · ${esc(shortName(c))}">${c.units.filter(u=>POOLU[c.id+'/'+u.id]).map(u=>`<option value="u:${esc(c.id+'/'+u.id)}" ${FOC==='u:'+c.id+'/'+u.id?'selected':''}>${esc(u.title)}</option>`).join('')}</optgroup>`).join('')}</select></div>
   <div class="fstat ${fs.cls}">${I.target}<div>${fs.html}</div></div></section>`+'</div>';
- let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress">${I.target} התקדמות</button><button class="btn" data-act="gview" data-v="shop">${I.bolt} חנות</button><button class="btn" data-act="gview" data-v="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> תרגל לפי: ${esc(focLbl)}</button></div>`;
+ let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress">${I.target} התקדמות</button><button class="btn" data-act="gview" data-v="ranks">🏅 דרגות</button><button class="btn" data-act="gview" data-v="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> תרגל לפי: ${esc(focLbl)}</button></div>`;
  const from=1,to=Math.max(100,R+8),GAP=R>=from?46:0,ROWH=118,W=280,cx=n=>W/2+OFFS[n%8];
  const pts=[];let st='';
  for(let n=from;n<=to;n++){
@@ -847,7 +846,7 @@ function drawL(){
   const win=L.state==='end';
   const head=win?(L.miss===0?'מושלם! בלי אף טעות':(L.mode==='lesson'?'סיימת את השיעור!':'סיימת את '+esc(L.title)+'!')):'נגמרו הלבבות';
   const tiles=win?`<div class="tiles"><div class="tile" style="--tc:#e0a800;--tk:#1c2230" data-count="${L.gain}" data-pre="+"><span>נקודות</span><b>${I.bolt}<em>+0</em></b></div><div class="tile" style="--tc:var(--ok)" data-count="${L.acc}" data-suf="%"><span>דיוק</span><b>${I.target}<em>0%</em></b></div><div class="tile" style="--tc:var(--fire)" data-count="${streakNow()}"><span>רצף</span><b>${I.flame}<em>0</em></b></div></div>`:'';
-  el.innerHTML=(win?confetti():'')+top+`<div class="lb"><div class="lbi end${win?' win':''}">${mascot(win?'happy':'sad')}<h2>${head}</h2><p class="muted">${win?(L.mode==='lesson'?esc(L.title):'כל הכבוד, ממשיכים לשלב הבא'):'לא נורא. עבור על הטעויות ונסה שוב.'}</p>${tiles}${mistakes()}</div></div><div class="lf"><div class="lfi">${win?'':`<button class="btn" data-act="retry">נסה שוב</button>`}<button class="btn pri" data-act="quit">${win?'המשך':'חזרה למסלול'}</button></div></div>`;
+  el.innerHTML=(win?confetti():'')+top+`<div class="lb"><div class="lbi end${win?' win':''}">${mascot(win?'happy':'sad')}<h2>${head}</h2><p class="muted">${win?(L.mode==='lesson'?esc(L.title):'כל הכבוד, ממשיכים לשלב הבא'):'לא נורא. עבור על הטעויות ונסה שוב.'}</p>${L.rankUp?`<div class="rkup">🏅 עלית דרגה! עכשיו אתה <b>${esc(L.rankUp)}</b></div>`:''}${tiles}${mistakes()}</div></div><div class="lf"><div class="lfi">${win?'':`<button class="btn" data-act="retry">נסה שוב</button>`}<button class="btn pri" data-act="quit">${win?'המשך':'חזרה למסלול'}</button></div></div>`;
   el.querySelector('.lf .btn.pri').focus();
   if(win)countUp();
   return;
@@ -910,7 +909,7 @@ function finish(){
  const uniq=new Set(L.queue.map(x=>x.join(':'))).size;
  L.acc=Math.round(L.first/uniq*100);
  L.gain=10+L.hearts*2;
- S.xp+=L.gain;bump();
+ const rk0=rankIdx(S.xp||0);S.xp+=L.gain;L.rankUp=rankIdx(S.xp)>rk0?RANKS[rankIdx(S.xp)].n:'';bump();
  if(L.mode==='round')S.rounds=(S.rounds||0)+1;
  if(L.lid){
   S.done[L.lid]=Math.max(S.done[L.lid]||0,L.acc);
@@ -936,9 +935,6 @@ document.addEventListener('click',ev=>{
   case'unit':startUnit(v);break;
   case'course':startCourse(v);break;
   case'gview':GV=v;render();window.scrollTo(0,0);break;
-  case'buy':{const t=TITLES.find(x=>x.id===v);if(!t||SHOP.owned.includes(t.id))break;if(balance()<t.p){toast('אין מספיק נקודות');break}
-   SHOP.spent=(SHOP.spent||0)+t.p;SHOP.owned=[...SHOP.owned,t.id];SHOP.title=t.id;saveShop();toast(t.legend?'👑 עכשיו אתה רונן קליימן!':'קנית את התואר "'+t.n+'"');render();break}
-  case'title':SHOP.title=v;saveShop();render();break;
   case'weak':startWeak(v);break;
   case'quit':quit();break;
   case'retry':if(L.mode==='lesson')startLesson(L.lid);else if(L.mode==='weak')startWeak(L.sub);else if(L.mode==='unit')startUnit(L.key);else if(L.mode==='course')startCourse(L.key);else startRound();break;
@@ -1005,7 +1001,7 @@ async function connect(){
  if(!d||!u)return;
  let own=false,id='';
  try{own=!!(await u.isOwner());if(!own)id=await u.id()}catch(e){return}
- if(!own){if(!id)return;P.prog='data/users/'+id+'/progress';P.tasks='data/users/'+id+'/lists/tasks';P.shop='data/users/'+id+'/shop'}
+ if(!own){if(!id)return;P.prog='data/users/'+id+'/progress';P.tasks='data/users/'+id+'/lists/tasks'}
  db=d;
  const err=()=>{};
  db.doc(P.prog).onSnapshot(s=>{
@@ -1021,10 +1017,6 @@ async function connect(){
   saveLocal();render();
  },err);
  sync(P.tasks,'tasks');
- db.doc(P.shop).onSnapshot(s=>{
-  if(s.exists){const d=s.data();SHOP={spent:d.spent||0,owned:[...(d.owned||[])],title:d.title||''};try{localStorage.setItem(SHOPKEY,JSON.stringify(SHOP))}catch(e){}render()}
-  else if(!s.metadata.fromCache&&(SHOP.spent||SHOP.owned.length))put(P.shop,{...SHOP});
- },err);
 }
 
 function start(data){
