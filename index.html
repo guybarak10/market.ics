@@ -772,7 +772,7 @@ function startLesson(lid){
  L=newL({mode:'lesson',title:l.title,lid},l.qs.map((_,i)=>[lid,i]));
  prep();drawL();
 }
-const ROUND=9;
+const ROUND=7;
 function weight(it){const st=S.qs[Q(it)._k];if(!st)return 5;if(st.c===0)return 7;return Math.max(.4,4/(st.c+1))}
 function pick(pool,n,skip){
  const a=pool.filter(it=>!skip.has(Q(it)._k)),out=[];
