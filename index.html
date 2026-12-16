@@ -468,7 +468,7 @@ const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const FKEY='acc-study-focus';
 let FOC='auto';try{FOC=localStorage.getItem(FKEY)||'auto'}catch(e){}
 const focOk=f=>f==='auto'||(f.startsWith('c:')&&POOLC[f.slice(2)])||(f.startsWith('u:')&&POOLU[f.slice(2)])||(f.startsWith('t:')&&POOLT[f.slice(2)]);
-if(!focOk(FOC))FOC='auto';
+if(!focOk(FOC)||FOC.startsWith('u:'))FOC='auto';
 const setFoc=f=>{FOC=focOk(f)?f:'auto';try{localStorage.setItem(FKEY,FOC)}catch(e){}};
 let db=null,chain=Promise.resolve();
 // הבעלים שומר בנתיבים המקוריים (רק הוא יכול לקרוא אותם); כל משתמש אחר שומר בתיקייה פרטית משלו
@@ -633,7 +633,7 @@ function vGames(){
  const fs=focusStatus(),np=roundPlan(R+1);
  const focLbl=FOC==='auto'?'אוטומטי':roundPlan(1).label;
  if(GV==='focus')return `<div class="hstack"><div class="ch" style="margin:0"><h2>תרגל לפי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div><section class="card gtop"><h2>המשחק הבא: משחק ${R+1} · ${esc(np.label)}</h2>
-  <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>${Object.keys(TOPICS).length?`<optgroup label="נושא">${Object.entries(TOPICS).map(([k,x])=>`<option value="t:${esc(k)}" ${FOC==='t:'+k?'selected':''}>${esc(x.t)} · כל היחידות</option>`).join('')}</optgroup>`:''}${C.filter(c=>POOLC[c.id]).flatMap(c=>{const gs=[];c.units.filter(u=>POOLU[c.id+'/'+u.id]).forEach(u=>{const lab=u.topic?u.topic.replace(/ \(.*\)$/,''):shortName(c);let g=gs.find(x=>x.lab===lab);if(!g)gs.push(g={lab,us:[]});g.us.push(u)});return gs.map(g=>`<optgroup label="יחידה · ${esc(g.lab)}">${g.us.map(u=>`<option value="u:${esc(c.id+'/'+u.id)}" ${FOC==='u:'+c.id+'/'+u.id?'selected':''}>${esc(u.title)}</option>`).join('')}</optgroup>`)}).join('')}</select></div>
+  <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${SUBJ[subOf(c)]} (${esc(shortName(c))})</option>`).join('')}</optgroup>${['acc','tax'].map(sb=>{const ts=Object.entries(TOPICS).filter(([k,x])=>subOf(x.c)===sb);return ts.length?`<optgroup label="נושאים ב${SUBJ[sb]}">${ts.map(([k,x])=>`<option value="t:${esc(k)}" ${FOC==='t:'+k?'selected':''}>${esc(x.t)}</option>`).join('')}</optgroup>`:''}).join('')}</select></div>
   <div class="fstat ${fs.cls}">${I.target}<div>${fs.html}</div></div></section>`+'</div>';
  let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress">${I.target} התקדמות</button><button class="btn" data-act="gview" data-v="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> תרגל לפי: ${esc(focLbl)}</button></div>`;
  const from=1,to=Math.max(100,R+8),GAP=R>=from?46:0,ROWH=118,W=280,cx=n=>W/2+OFFS[n%8];
