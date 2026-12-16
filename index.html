@@ -443,8 +443,8 @@ const LES={},ORDER=[];
 C.forEach(c=>c.units.forEach(u=>u.lessons.forEach(l=>{LES[l.id]={...l,course:c,unit:u};ORDER.push(l.id)})));
 const hash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
 const subOf=c=>c&&c.subject==='tax'?'tax':'acc';
-const POOL={acc:[],tax:[]},POOLC={},POOLU={},UNITS={};
-ORDER.forEach(lid=>{const l=LES[lid],sub=subOf(l.course),uk=l.course.id+'/'+l.unit.id;UNITS[uk]={c:l.course,u:l.unit};l.qs.forEach((q,i)=>{q._k=hash(JSON.stringify(q));const it=[lid,i];POOL[sub].push(it);(POOLC[l.course.id]=POOLC[l.course.id]||[]).push(it);(POOLU[uk]=POOLU[uk]||[]).push(it)})});
+const POOL={acc:[],tax:[]},POOLC={},POOLU={},UNITS={},POOLT={},TOPICS={};
+ORDER.forEach(lid=>{const l=LES[lid],sub=subOf(l.course),uk=l.course.id+'/'+l.unit.id;UNITS[uk]={c:l.course,u:l.unit};const tk=l.unit.topic?l.course.id+'|'+l.unit.topic:'';if(tk)TOPICS[tk]={c:l.course,t:l.unit.topic};l.qs.forEach((q,i)=>{q._k=hash(JSON.stringify(q));const it=[lid,i];POOL[sub].push(it);(POOLC[l.course.id]=POOLC[l.course.id]||[]).push(it);(POOLU[uk]=POOLU[uk]||[]).push(it);if(tk)(POOLT[tk]=POOLT[tk]||[]).push(it)})});
 const SUBJ={acc:'חשבונאות',tax:'מיסים'};
 const shortName=c=>c.name.split(' – ')[0];
 
@@ -467,7 +467,7 @@ const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 // בחירת "תרגל לפי" נשמרת במפתח נפרד, כדי לא לשנות את מבנה S
 const FKEY='acc-study-focus';
 let FOC='auto';try{FOC=localStorage.getItem(FKEY)||'auto'}catch(e){}
-const focOk=f=>f==='auto'||(f.startsWith('c:')&&POOLC[f.slice(2)])||(f.startsWith('u:')&&POOLU[f.slice(2)]);
+const focOk=f=>f==='auto'||(f.startsWith('c:')&&POOLC[f.slice(2)])||(f.startsWith('u:')&&POOLU[f.slice(2)])||(f.startsWith('t:')&&POOLT[f.slice(2)]);
 if(!focOk(FOC))FOC='auto';
 const setFoc=f=>{FOC=focOk(f)?f:'auto';try{localStorage.setItem(FKEY,FOC)}catch(e){}};
 let db=null,chain=Promise.resolve();
@@ -527,6 +527,7 @@ const roundSub=n=>!POOL.tax.length?'acc':!POOL.acc.length?'tax':n%3===0?'tax':'a
 const frac=n=>(n*0.6180339887)%1;
 function roundPlan(n){
  if(FOC.startsWith('c:')){const c=C.find(x=>x.id===FOC.slice(2));return{pool:POOLC[c.id],sub:subOf(c),label:shortName(c),cls:'s-'+subOf(c)}}
+ if(FOC.startsWith('t:')){const k=FOC.slice(2),x=TOPICS[k];return{pool:POOLT[k],sub:subOf(x.c),label:x.t,cls:'s-'+subOf(x.c)}}
  if(FOC.startsWith('u:')){const k=FOC.slice(2),x=UNITS[k];return{pool:POOLU[k],sub:subOf(x.c),label:x.u.title,cls:'s-'+subOf(x.c)}}
  const fe=focusExam();
  if(fe&&fe.days<=14){
@@ -537,7 +538,7 @@ function roundPlan(n){
  const sub=roundSub(n);return{pool:POOL[sub],sub,label:SUBJ[sub],cls:'s-'+sub};
 }
 function focusStatus(){
- if(FOC.startsWith('c:')||FOC.startsWith('u:')){const p=roundPlan(1);return{cls:p.cls,html:`תרגול לפי בחירה: <b>${esc(p.label)}</b>. כל המשחקים מהמאגר הזה.`}}
+ if(FOC.startsWith('c:')||FOC.startsWith('u:')||FOC.startsWith('t:')){const p=roundPlan(1);return{cls:p.cls,html:`תרגול לפי בחירה: <b>${esc(p.label)}</b>. כל המשחקים מהמאגר הזה.`}}
  const fe=focusExam();
  if(fe&&fe.days<=14)return{cls:'s-'+subOf(fe.c),html:`מיקוד: <b>${esc(fe.e.course)}</b>, מבחן ${daysTxt(fe.days)}. ${fe.days<=7?'כמעט כל המשחקים':'רוב המשחקים'} בקורס הזה.`};
  if(fe)return{cls:'s-'+subOf(fe.c),html:`חלוקה רגילה: 2 משחקי חשבונאות על כל משחק מיסים. המיקוד ב<b>${esc(fe.e.course)}</b> יתחיל ${daysTxt(fe.days-14)}.`};
@@ -632,7 +633,7 @@ function vGames(){
  const fs=focusStatus(),np=roundPlan(R+1);
  const focLbl=FOC==='auto'?'אוטומטי':roundPlan(1).label;
  if(GV==='focus')return `<div class="hstack"><div class="ch" style="margin:0"><h2>תרגל לפי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div><section class="card gtop"><h2>המשחק הבא: משחק ${R+1} · ${esc(np.label)}</h2>
-  <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>${C.filter(c=>POOLC[c.id]).map(c=>`<optgroup label="יחידה · ${esc(shortName(c))}">${c.units.filter(u=>POOLU[c.id+'/'+u.id]).map(u=>`<option value="u:${esc(c.id+'/'+u.id)}" ${FOC==='u:'+c.id+'/'+u.id?'selected':''}>${esc(u.title)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+  <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>${Object.keys(TOPICS).length?`<optgroup label="נושא">${Object.entries(TOPICS).map(([k,x])=>`<option value="t:${esc(k)}" ${FOC==='t:'+k?'selected':''}>${esc(x.t)} · כל היחידות</option>`).join('')}</optgroup>`:''}${C.filter(c=>POOLC[c.id]).flatMap(c=>{const gs=[];c.units.filter(u=>POOLU[c.id+'/'+u.id]).forEach(u=>{const lab=u.topic?u.topic.replace(/ \(.*\)$/,''):shortName(c);let g=gs.find(x=>x.lab===lab);if(!g)gs.push(g={lab,us:[]});g.us.push(u)});return gs.map(g=>`<optgroup label="יחידה · ${esc(g.lab)}">${g.us.map(u=>`<option value="u:${esc(c.id+'/'+u.id)}" ${FOC==='u:'+c.id+'/'+u.id?'selected':''}>${esc(u.title)}</option>`).join('')}</optgroup>`)}).join('')}</select></div>
   <div class="fstat ${fs.cls}">${I.target}<div>${fs.html}</div></div></section>`+'</div>';
  let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress">${I.target} התקדמות</button><button class="btn" data-act="gview" data-v="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> תרגל לפי: ${esc(focLbl)}</button></div>`;
  const from=1,to=Math.max(100,R+8),GAP=R>=from?46:0,ROWH=118,W=280,cx=n=>W/2+OFFS[n%8];
