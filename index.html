@@ -165,6 +165,7 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .stime.low{color:var(--bad)}
 .lt .bar.tb i{transition:none}
 .sinfo{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;color:var(--mute);margin-bottom:12px}
+p.sask{font-size:19px;margin:0 0 14px}
 .sdeck{position:relative;min-height:250px;display:grid;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .scard{position:relative;background:var(--card);border:2px solid var(--line2);border-radius:22px;box-shadow:var(--sh2);padding:44px 20px 24px;display:grid;place-items:center;text-align:center;font-size:21px;font-weight:700;line-height:1.4;cursor:grab;transition:transform .2s,opacity .2s}
 .scard.drag{transition:none;cursor:grabbing}
@@ -177,8 +178,6 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .sbtns .btn svg{width:20px;height:20px}
 .sready{text-align:center;display:grid;gap:14px;justify-items:center;padding-top:4vh}
 .sready svg{width:110px;height:110px}.sready h2{font-size:28px}.sready p{margin:0}
-.scats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;font-weight:800}
-.scats span{background:var(--scl);color:var(--sc);border-radius:14px;padding:12px 6px;display:flex;align-items:center;justify-content:center;gap:6px}.scats svg{width:20px;height:20px}
 /* הבלש */
 .lfi .msg.tryc{flex:1 1 90px}
 .filt{display:grid;gap:8px}.filt .seg button{min-height:44px;padding:4px 6px;font-size:14px}
@@ -752,8 +751,8 @@ const GI={
  sort:'<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="8" y="24" width="30" height="42" rx="6" fill="var(--bad)" opacity=".25" transform="rotate(-14 23 45)"/><rect x="46" y="24" width="30" height="42" rx="6" fill="var(--ok)" opacity=".3" transform="rotate(14 61 45)"/><rect x="25" y="16" width="34" height="48" rx="7" fill="#ffe600" stroke="#1c2230" stroke-width="3"/><path d="M33 30h18M33 38h18M33 46h11" stroke="#1c2230" stroke-width="3" stroke-linecap="round"/><path d="M12 76h16m-16 0 5-4m-5 4 5 4M72 76H56m16 0-5-4m5 4-5 4" stroke="var(--mute)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  cases:'<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="12" y="10" width="44" height="58" rx="7" fill="var(--card)" stroke="var(--line2)" stroke-width="3"/><path d="M21 24h26M21 34h26M21 54h14" stroke="var(--mute)" stroke-width="3.5" stroke-linecap="round"/><path d="M21 44h26" stroke="var(--bad)" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="48" r="16" fill="#ffe600" fill-opacity=".35" stroke="#1c2230" stroke-width="5"/><circle cx="50" cy="48" r="16" fill="none" stroke="#ffe600" stroke-width="2"/><path d="m62 60 12 13" stroke="#1c2230" stroke-width="8" stroke-linecap="round"/><path d="m62 60 12 13" stroke="#ffe600" stroke-width="3" stroke-linecap="round"/></svg>',
 };
-function gcard(id,color,name,desc,stat,on=true){
- return `<section class="card gcard" style="--gc:${color}">${GI[id]}<div><h3>${name}</h3><p>${desc}</p></div><div class="gst">${stat}</div><button class="btn pri" data-act="gview" data-v="${id}" ${on?'':'disabled'} aria-label="שחק: ${name}">שחק</button></section>`;
+function gcard(id,color,name,desc,stat,on=true,act='gview'){
+ return `<section class="card gcard" style="--gc:${color}">${GI[id]}<div><h3>${name}</h3><p>${desc}</p></div><div class="gst">${stat}</div><button class="btn pri" data-act="${act}" data-v="${id}" ${on?'':'disabled'} aria-label="שחק: ${name}">שחק</button></section>`;
 }
 function vHub(){
  const xp=S.xp||0,k=rankIdx(xp),nx=RANKS[k+1],pc=nx?Math.round((xp-RANKS[k].x)/(nx.x-RANKS[k].x)*100):100;
@@ -762,7 +761,7 @@ function vHub(){
  <div class="pbar"><i style="width:${pc}%"></i></div><p class="muted small" style="margin:0">${nx?`${fmtN(xp)} נקודות · עוד ${fmtN(nx.x-xp)} לדרגה "${esc(nx.n)}"`:`${fmtN(xp)} נקודות · הגעת לדרגה הגבוהה ביותר!`}</p>
  <div class="hrow"><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="ranks"><span>🏅 דרגות</span><small>הסולם המלא</small></button></div></section>
  ${gcard('path','var(--acc)','המסלול','שאלות מכל החומר, משחק אחרי משחק.',hasQ?`המשחק הנוכחי: ${n} · ${esc(roundPlan(n).label)}`:'עדיין אין חומר',hasQ)}
- ${DECKS.length?gcard('sort','#ffb000','מיון מהיר','60 שניות. מחליקים כל מצב לצד הנכון.',sortStat()):''}
+ ${DECKS.length?gcard('sort','#ffb000','מיון מהיר','60 שניות, מצבים מכל הנושאים. מחליקים כל אחד לצד הנכון.',sortStat(),true,'sstart'):''}
  ${CASES.length?gcard('cases','var(--tax)','הבלש','מוצאים את השורה השגויה בפתרון של המתמחה, ומתקנים.',`${CASES.filter(c=>caseSt(c.id)).length} מתוך ${CASES.length} תיקים נפתרו`):''}
  </div>`;
 }
@@ -857,7 +856,6 @@ function boardConnect(d,id){
 }
 function vGames(){
  if(GV==='hub')return vHub();
- if(GV==='sort')return vSort();
  if(GV==='cases')return vCases();
  if(GV==='board')return vBoard();
  if(GV==='progress')return vProgress();
@@ -1184,16 +1182,15 @@ function quit(){if(X){xClock(false);X=null;dr=null;$('#les').hidden=true;$('#les
 // X הוא המשחק הפתוח מבין המשחקים החדשים. הוא מוצג באותו מסך מלא של המסלול (#les)
 let X=null,xTimer=0,xLast=0;
 const SORTMS=60000,ARR=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
-const deckOf=id=>DECKS.find(d=>d.id===id);
+// כל הכרטיסים מכל הנושאים יחד. SQ – הכרטיסים שעוד לא הוצגו, כדי שגם במשחק הבא לא יחזרו עד שהכול נגמר
+const SCARDS=DECKS.flatMap(d=>d.cards.map(c=>({...c,d})));
+let SQ=[];
 const deckSub=c=>subOf(C.find(x=>x.id===c));
-const sortBest=()=>S.sort||{};
-function sortStat(){const b=Math.max(0,...Object.values(sortBest()).map(Number));return b?`שיא אישי: ${b} נכונים`:'עדיין אין שיא'}
+const sortBest=()=>Math.max(0,...Object.values(S.sort||{}).map(Number));
+function sortStat(){const b=sortBest();return b?`שיא אישי: ${b} נכונים`:'עדיין אין שיא'}
 const xHead=(t,sub)=>`<div class="ch" style="margin:0"><h2>${t}</h2><button class="btn sm" data-act="gview" data-v="hub">חזרה למשחקים</button></div><p class="muted" style="margin:-8px 0 0">${sub}</p>`;
-function vSort(){
- return `<div class="hstack">${xHead('מיון מהיר','בחר חפיסה. יש 60 שניות, והשעון נעצר בזמן שקוראים הסבר.')}<div class="glist">${DECKS.map(d=>{const b=Number(sortBest()[d.id])||0,sb=deckSub(d.course);return `<section class="card gitem s-${sb}"><div><span class="tagc">${SUBJ[sb]}</span><h3>${esc(d.name)}</h3><p>${d.cards.length} כרטיסים · ${b?`שיא: ${b} נכונים`:'עדיין אין שיא'}</p></div><button class="btn pri" data-act="sstart" data-v="${esc(d.id)}" aria-label="שחק: ${esc(d.name)}">שחק</button></section>`}).join('')}</div></div>`;
-}
-function sortDeal(d,last){const q=shuffle(d.cards.map((_,i)=>i));if(q.length>1&&q[0]===last)q.push(q.shift());return q}
-function sortStart(id){const d=deckOf(id);if(!d)return;X={g:'sort',id,q:sortDeal(d,-1),left:SORTMS,ok:0,bad:0,run:0,best:0,miss:[],st:'ready'};drawX()}
+function sortDeal(last){const q=shuffle(SCARDS.map((_,i)=>i));if(q.length>1&&q[0]===last)q.push(q.shift());return q}
+function sortStart(){if(!SCARDS.length)return;if(!SQ.length)SQ=sortDeal(-1);X={g:'sort',id:'mix',q:SQ.slice(),left:SORTMS,ok:0,bad:0,run:0,best:0,miss:[],st:'ready'};drawX()}
 function xClock(on){
  clearInterval(xTimer);xTimer=0;
  if(on){xLast=performance.now();xTimer=setInterval(xTick,100)}
@@ -1211,10 +1208,10 @@ function sortPlay(){if(!X||X.g!=='sort')return;X.st='play';X.lock=false;drawX();
 function sortPause(){if(X&&X.g==='sort'&&X.st==='play'){xTick();if(X.st==='play'){xClock(false);X.st='pause';drawX()}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sortPause()});
 window.addEventListener('pagehide',sortPause);
-function sortNext(){const d=deckOf(X.id),last=X.q.shift();if(!X.q.length)X.q=sortDeal(d,last)}
+function sortNext(){const last=X.q.shift();if(!X.q.length)X.q=sortDeal(last);SQ=X.q.slice()}
 function sortAnswer(side){
  if(!X||X.g!=='sort'||X.st!=='play'||X.lock)return;
- const i=X.q[0],c=deckOf(X.id).cards[i];
+ const i=X.q[0],c=SCARDS[i];
  if(side===c.a){
   X.ok++;X.run++;X.best=Math.max(X.best,X.run);X.lock=true;
   const el=$('#scard');if(el){el.classList.remove('drag');el.style.transform='';el.classList.add('out'+side)}
@@ -1226,7 +1223,7 @@ function sortAnswer(side){
 }
 function sortEnd(){
  if(!X||X.st==='end')return;
- X.st='end';X.lock=false;X.gain=Math.max(0,Math.min(20,X.ok-X.bad));X.prev=Number(sortBest()[X.id])||0;X.rec=X.ok>X.prev;
+ X.st='end';X.lock=false;X.gain=Math.max(0,Math.min(20,X.ok-X.bad));X.prev=sortBest();X.rec=X.ok>X.prev;
  if(X.ok+X.bad)X.rankUp=endGame(X.gain,X.ok>=5,()=>{S.sort=maxMerge(S.sort,{[X.id]:X.ok})});
  drawX();
 }
@@ -1243,25 +1240,25 @@ function xEnd(head,sub,tiles,extra,btns,win){
 }
 const tile=(c,k,name,ic,n,pre='',suf='')=>`<div class="tile" style="--tc:${c};${k}" data-count="${n}" data-pre="${pre}" data-suf="${suf}"><span>${name}</span><b>${ic}<em>${pre}0${suf}</em></b></div>`;
 function drawSort(el){
- const d=deckOf(X.id),c=d.cards[X.q[0]],s=Math.ceil(X.left/1000);
+ const c=SCARDS[X.q[0]],d=c.d,s=Math.ceil(X.left/1000);
  el.className='s-'+deckSub(d.course);
  const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה">${I.x}</button><div class="bar tb" aria-hidden="true"><i id="sbar" style="width:${X.left/SORTMS*100}%"></i></div><span class="stime${s<=10?' low':''}" id="stime" role="timer" aria-live="off">${s}</span></div>`;
  if(X.st==='ready'||X.st==='pause'){
   const r=X.st==='ready';
-  el.innerHTML=top+`<div class="lb"><div class="lbi sready">${GI.sort}<h2>${r?esc(d.name):'המשחק בהפסקה'}</h2><p>${r?esc(d.ask):'השעון עצור. ממשיכים מאותה נקודה.'}</p><div class="scats"><span>${ARR[0].replace('<svg','<svg style="order:-1"')}${esc(d.cats[0])}</span><span>${esc(d.cats[1])}${ARR[1]}</span></div><p class="muted small">מחליקים את הכרטיס ימינה או שמאלה, או לוחצים על הכפתורים. במחשב אפשר גם בחצי המקלדת.</p></div></div><div class="lf"><div class="lfi"><button class="btn pri wide" data-act="splay" data-focus>${r?'התחל':'המשך'}</button></div></div>`;
+  el.innerHTML=top+`<div class="lb"><div class="lbi sready">${GI.sort}<h2>${r?'מיון מהיר':'המשחק בהפסקה'}</h2><p>${r?'60 שניות של מצבים מכל הנושאים, בחשבונאות ובמיסים. השאלה והכפתורים מתחלפים בכל כרטיס, אז שים לב אליהם.':'השעון עצור. ממשיכים מאותה נקודה.'}</p><p class="muted small">מחליקים את הכרטיס ימינה או שמאלה, או לוחצים על הכפתורים. במחשב אפשר גם בחצי המקלדת.</p></div></div><div class="lf"><div class="lfi"><button class="btn pri wide" data-act="splay" data-focus>${r?'התחל':'המשך'}</button></div></div>`;
   return;
  }
  if(X.st==='end'){
   const n=X.ok+X.bad,acc=n?Math.round(X.ok/n*100):0;
   const tiles=`<div class="tiles">${tile('var(--ok)','','נכונים',I.check,X.ok)}${tile('var(--sc)','--tk:var(--onsc)','דיוק',I.target,acc,'','%')}${tile('var(--fire)','','רצף הכי ארוך',I.star,X.best)}</div><p><b>${I.bolt.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} ${X.gain?'+'+X.gain+' נקודות':'בלי נקודות הפעם'}</b> · ${X.rec?'שיא אישי חדש!':`שיא אישי: ${Math.max(X.prev,X.ok)}`}</p>${X.ok<5?'<p class="muted small">כדי לשמור על הרצף היומי צריך לפחות 5 תשובות נכונות.</p>':''}`;
-  const mist=xMist(X.miss.map(i=>{const k=d.cards[i];return `<div class="mi"><p class="mq">${esc(k.s)}</p><div class="ma ok"><b>התשובה הנכונה:</b> ${esc(d.cats[k.a])}</div><p class="mx">${esc(k.ex)}</p></div>`}));
-  el.innerHTML=(X.rec&&X.ok>4?confetti():'')+top+xEnd(X.rec?'שיא חדש!':'נגמר הזמן!',esc(d.name),tiles,mist,`<button class="btn" data-act="sstart" data-v="${esc(d.id)}">שוב</button><button class="btn pri" data-act="quit" data-focus>סיום</button>`,X.ok>=5);
+  const mist=xMist(X.miss.map(i=>{const k=SCARDS[i];return `<div class="mi"><p class="mx" style="margin:0">${esc(k.d.ask)}</p><p class="mq">${esc(k.s)}</p><div class="ma ok"><b>התשובה הנכונה:</b> ${esc(k.d.cats[k.a])}</div><p class="mx">${esc(k.ex)}</p></div>`}));
+  el.innerHTML=(X.rec&&X.ok>4?confetti():'')+top+xEnd(X.rec?'שיא חדש!':'נגמר הזמן!','מיון מהיר',tiles,mist,`<button class="btn" data-act="sstart">שוב</button><button class="btn pri" data-act="quit" data-focus>סיום</button>`,X.ok>=5);
   countUp();return;
  }
  const w=X.st==='wrong';
  const foot=w?`<div class="lf fb no"><div class="lfi"><div class="msg"><h3><i>${I.x}</i>התשובה: ${esc(d.cats[c.a])}</h3><p>${esc(c.ex)}</p></div><button class="btn badb" data-act="scont" data-focus>המשך</button></div></div>`
  :`<div class="lf"><div class="lfi"><div class="sbtns"><button class="btn sc" data-act="sside" data-v="0">${ARR[0]}${esc(d.cats[0])}</button><button class="btn sc" data-act="sside" data-v="1">${esc(d.cats[1])}${ARR[1]}</button></div></div></div>`;
- el.innerHTML=top+`<div class="lb"><div class="lbi"><div class="sinfo"><span>${I.check.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-4px;color:var(--ok)"')} ${X.ok} נכונים</span><span>רצף: ${X.run}</span></div><div class="qk"><span>${esc(d.ask)}</span></div><div class="sdeck" id="sdeck"><div class="scard${w?' bad shake':''}" id="scard"><span class="stag t0">${esc(d.cats[0])}</span><span class="stag t1">${esc(d.cats[1])}</span><span>${esc(c.s)}</span></div></div></div></div>`+foot;
+ el.innerHTML=top+`<div class="lb"><div class="lbi"><div class="sinfo"><span>${I.check.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-4px;color:var(--ok)"')} ${X.ok} נכונים</span><span>רצף: ${X.run}</span></div><div class="qk"><span class="tagc">${SUBJ[deckSub(d.course)]}</span></div><p class="qq sask">${esc(d.ask)}</p><div class="sdeck" id="sdeck"><div class="scard${w?' bad shake':''}" id="scard"><span class="stag t0">${esc(d.cats[0])}</span><span class="stag t1">${esc(d.cats[1])}</span><span>${esc(c.s)}</span></div></div></div></div>`+foot;
 }
 /* ---------- הבלש ---------- */
 // S.cases: 1 – נפתר, 2 – נפתר בלי טעות
@@ -1351,7 +1348,7 @@ document.addEventListener('click',ev=>{
   case'course':startCourse(v);break;
   case'gview':goGV(v);break;
   case'tocur':document.querySelector('.node.cur')?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});break;
-  case'sstart':sortStart(v);break;
+  case'sstart':sortStart();break;
   case'splay':sortPlay();break;
   case'sside':sortAnswer(Number(v));break;
   case'scont':sortNext();sortPlay();break;
@@ -1474,7 +1471,7 @@ async function connect(){
 
 function start(data){
  if(data&&data.L&&data.L.queue&&data.L.queue.every(x=>LES[x[0]]&&LES[x[0]].qs[x[1]]))L=data.L;
- if(data&&data.X&&data.X.g==='sort'&&deckOf(data.X.id)&&data.X.q.every(i=>deckOf(data.X.id).cards[i]))X=data.X;
+ if(data&&data.X&&data.X.g==='sort'&&data.X.q.every(i=>SCARDS[i]))X=data.X;
  if(data&&data.X&&data.X.g==='case'&&caseOf(data.X.id))X=data.X;
  route();
  if(L)drawL();else if(X)drawX();
