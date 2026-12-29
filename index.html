@@ -152,7 +152,15 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .pr{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:12px}
 /* games */
 .course{max-width:620px;margin:0 auto}
-.gbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gbtns{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.gbtns .btn:not(.back) svg{display:none}}
+.gbtns .btn.back{padding:0;justify-content:center}.gbtns .btn.back svg{width:22px;height:22px}
+/* מסך בחירת המשחק */
+.hrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.gcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 14px;align-items:center;border-top:6px solid var(--gc)}
+.gcard>svg{width:84px;height:84px;grid-row:span 2}
+.gcard h3{font-size:22px;margin:0}.gcard p{margin:0;font-size:15px;color:var(--mute)}
+.gcard .gst{font-weight:700;font-size:15px}.gcard .btn{grid-column:1/-1;margin-top:8px}
 /* הכפתורים נשארים צמודים מתחת לכותרת בזמן הגלילה */
 .course>.gbtns{position:sticky;top:var(--hh,56px);z-index:9;background:var(--bg);margin:-12px -16px 0;padding:12px 16px 14px}
 .tocur{position:fixed;inset-inline:0;bottom:calc(86px + env(safe-area-inset-bottom));margin-inline:auto;width:max-content;z-index:12;border-radius:999px;padding-inline:22px}
@@ -681,7 +689,7 @@ function vHome(){
  return h+`<div class="hstack"><p class="joke"><i aria-hidden="true">😄</i><span>${esc(JOKE).replace(/^([^:.,?!&]{2,30}): /,'<b>$1:</b> ')}</span></p>${cd}${todayC}${genC}</div>`;
 }
 const OFFS=[0,62,88,62,0,-62,-88,-62];
-let GV='path';
+let GV='hub',GVB='hub';
 function courseCard(c){
  const pool=POOLC[c.id]||[],m=mastered(pool),pc=pool.length?Math.round(m/pool.length*100):0,cls='s-'+subOf(c);
  const ex=upcoming().find(e=>courseFor(e.course)===c),days=ex?diff(today(),ex.date):null;
@@ -695,11 +703,31 @@ function vProgress(){
  const cs=C.filter(c=>POOLC[c.id]).sort((a,b)=>(subOf(a)==='acc'?0:1)-(subOf(b)==='acc'?0:1));
  return `<div class="hstack"><div class="ch" style="margin:0"><h2>ההתקדמות שלי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>${st}${cs.map(courseCard).join('')}</div>`;
 }
+const backBtn=()=>`<button class="btn sm" data-act="gview" data-v="${GVB}">${GVB==='path'?'חזרה למסלול':'חזרה למשחקים'}</button>`;
+const BACKI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* ---------- מסך בחירת המשחק ---------- */
+const GI={
+ path:'<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M22 70C70 66 66 46 40 44S20 24 60 16" fill="none" stroke="var(--line2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/><circle cx="22" cy="68" r="11" fill="var(--acc)"/><path d="m17 68 4 4 7-8" fill="none" stroke="var(--onsc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="44" r="11" fill="var(--tax)"/><path d="m37 44 4 4 7-8" fill="none" stroke="var(--onsc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="18" r="14" fill="#ffe600" stroke="#d4bd00" stroke-width="2"/><path d="m62 10 2.4 5 5.5.7-4 3.8 1 5.4-4.9-2.7-4.9 2.7 1-5.4-4-3.8 5.5-.7z" fill="#1c2230"/></svg>',
+ sort:'<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="8" y="24" width="30" height="42" rx="6" fill="var(--bad)" opacity=".25" transform="rotate(-14 23 45)"/><rect x="46" y="24" width="30" height="42" rx="6" fill="var(--ok)" opacity=".3" transform="rotate(14 61 45)"/><rect x="25" y="16" width="34" height="48" rx="7" fill="#ffe600" stroke="#1c2230" stroke-width="3"/><path d="M33 30h18M33 38h18M33 46h11" stroke="#1c2230" stroke-width="3" stroke-linecap="round"/><path d="M12 76h16m-16 0 5-4m-5 4 5 4M72 76H56m16 0-5-4m5 4-5 4" stroke="var(--mute)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ cases:'<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="12" y="10" width="44" height="58" rx="7" fill="var(--card)" stroke="var(--line2)" stroke-width="3"/><path d="M21 24h26M21 34h26M21 54h14" stroke="var(--mute)" stroke-width="3.5" stroke-linecap="round"/><path d="M21 44h26" stroke="var(--bad)" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="48" r="16" fill="#ffe600" fill-opacity=".35" stroke="#1c2230" stroke-width="5"/><circle cx="50" cy="48" r="16" fill="none" stroke="#ffe600" stroke-width="2"/><path d="m62 60 12 13" stroke="#1c2230" stroke-width="8" stroke-linecap="round"/><path d="m62 60 12 13" stroke="#ffe600" stroke-width="3" stroke-linecap="round"/></svg>',
+};
+function gcard(id,color,name,desc,stat,on=true){
+ return `<section class="card gcard" style="--gc:${color}">${GI[id]}<div><h3>${name}</h3><p>${desc}</p></div><div class="gst">${stat}</div><button class="btn pri" data-act="gview" data-v="${id}" ${on?'':'disabled'} aria-label="שחק: ${name}">שחק</button></section>`;
+}
+function vHub(){
+ const xp=S.xp||0,k=rankIdx(xp),nx=RANKS[k+1],pc=nx?Math.round((xp-RANKS[k].x)/(nx.x-RANKS[k].x)*100):100;
+ const n=(S.rounds||0)+1,hasQ=POOL.acc.length||POOL.tax.length;
+ return `<div class="hstack"><section class="card rkb"><small class="muted">דרגה ${k+1} מתוך ${RANKS.length}, משותפת לכל המשחקים</small><h2>🏅 ${esc(RANKS[k].n)}</h2>
+ <div class="pbar"><i style="width:${pc}%"></i></div><p class="muted small" style="margin:0">${nx?`${fmtN(xp)} נקודות · עוד ${fmtN(nx.x-xp)} לדרגה "${esc(nx.n)}"`:`${fmtN(xp)} נקודות · הגעת לדרגה הגבוהה ביותר!`}</p>
+ <div class="hrow"><button class="btn" data-act="gview" data-v="board">${I.trophy} דירוג · <span id="bdplace">${boardPlace()}</span></button><button class="btn" data-act="gview" data-v="ranks">🏅 דרגות</button></div></section>
+ ${gcard('path','var(--acc)','המסלול','שאלות מכל החומר, משחק אחרי משחק.',hasQ?`המשחק הנוכחי: ${n} · ${esc(roundPlan(n).label)}`:'עדיין אין חומר',hasQ)}
+ </div>`;
+}
 function vRanks(){
  const xp=S.xp||0,k=rankIdx(xp),nx=RANKS[k+1];
  const pc=nx?Math.round((xp-RANKS[k].x)/(nx.x-RANKS[k].x)*100):100;
  const rows=RANKS.map((r,i)=>`<div class="rki${i<k?' got':''}${i===k?' cur':''}${i>k?' lock':''}"><span class="rkn">${i+1}</span><div><b>${esc(r.n)}</b><small>${i===k?'הדרגה שלך':i<k?'הושגה':fmtN(r.x)+' נקודות'}</small></div><i>${i<=k?I.check:'🔒'}</i></div>`).reverse().join('');
- return `<div class="hstack"><div class="ch" style="margin:0"><h2>דרגות</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>
+ return `<div class="hstack"><div class="ch" style="margin:0"><h2>דרגות</h2>${backBtn()}</div>
  <section class="card rkb"><small class="muted">הדרגה שלך · ${k+1} מתוך ${RANKS.length}</small><h2>🏅 ${esc(RANKS[k].n)}</h2>
  ${nx?`<div class="pbar"><i style="width:${pc}%"></i></div><p class="muted small">${I.bolt} ${fmtN(xp)} נקודות · עוד ${fmtN(nx.x-xp)} לדרגה "${esc(nx.n)}"</p>`:`<p class="muted small">הגעת לדרגה הגבוהה ביותר!</p>`}</section>
  <section class="card rkl">${rows}</section></div>`;
@@ -760,7 +788,7 @@ function vBoard(){
   ${me?'':'<p class="muted small">מה כולם יראו: הכינוי, סך הנקודות, הדרגה והרצף. נשמר גם תאריך המשחק האחרון, כדי לדעת אם הרצף עדיין בתוקף. הטעויות והמשימות שלך לא נחשפות. ההצטרפות היא רק מבחירה, ואחריה אפשר לשנות כינוי אבל לא לצאת מהדירוג.</p>'}
   <div class="row"><button class="btn pri" ${BD.sure&&cloudP&&!BD.busy?'':'disabled'}>${me?'שמור כינוי':'הצטרף לדירוג'}</button>${me?'<button type="button" class="btn" data-act="bdcancel">ביטול</button>':''}</div></form>`;
  const note=BD.no?`<p>${NOWRITE}</p>`:'';
- return `<div class="hstack"><div class="ch" style="margin:0"><h2>דירוג</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>
+ return `<div class="hstack"><div class="ch" style="margin:0"><h2>דירוג</h2>${backBtn()}</div>
  <section class="card rkb bdf"><div><small class="muted" id="bdtop">${boardPlaceTxt()}</small><h2 style="margin-bottom:0">${fmtN(S.xp||0)} נקודות</h2><span class="bdk">🏅 ${esc(RANKS[rankIdx(S.xp||0)].n)}</span></div>${me||off?'':note||form}</section>
  <section class="card rkl" id="bdlist" aria-label="טבלת הדירוג">${boardList()}</section>
  <section class="card bdf">${me?note||(BD.edit?form:'<button class="btn wide" data-act="bdedit">שינוי כינוי</button>'):''}<button class="btn wide" data-act="share">${SHI} שתף תוצאה</button></section></div>`;
@@ -785,6 +813,7 @@ function boardConnect(d,id){
  },()=>{clearTimeout(t);BD.st='off';BD.sure=false;boardDraw()});
 }
 function vGames(){
+ if(GV==='hub')return vHub();
  if(GV==='board')return vBoard();
  if(GV==='progress')return vProgress();
  if(GV==='ranks')return vRanks();
@@ -795,7 +824,7 @@ function vGames(){
  if(GV==='focus')return `<div class="hstack"><div class="ch" style="margin:0"><h2>תרגל לפי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div><section class="card gtop"><h2>המשחק הבא: משחק ${R+1} · ${esc(np.label)}</h2>
   <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${SUBJ[subOf(c)]} (${esc(shortName(c))})</option>`).join('')}</optgroup>${['acc','tax'].map(sb=>{const ts=Object.entries(TOPICS).filter(([k,x])=>subOf(x.c)===sb);return ts.length?`<optgroup label="נושאים ב${SUBJ[sb]}">${ts.map(([k,x])=>`<option value="t:${esc(k)}" ${FOC==='t:'+k?'selected':''}>${esc(x.t)}</option>`).join('')}</optgroup>`:''}).join('')}</select></div>
   <div class="fstat ${fs.cls}">${I.target}<div>${fs.html}</div></div></section>`+'</div>';
- let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress"><span>${I.target}התקדמות</span><small>${(()=>{const a=POOL.acc.concat(POOL.tax);return Math.round(mastered(a)/a.length*100)})()}% שליטה</small></button><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="focus"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>תרגל לפי</span><small>${esc(focLbl)}</small></button></div>`;
+ let h=`<div class="course"><div class="gbtns"><button class="btn back" data-act="gview" data-v="hub" aria-label="חזרה לבחירת משחק">${BACKI}</button><button class="btn" data-act="gview" data-v="progress"><span>${I.target}התקדמות</span><small>${(()=>{const a=POOL.acc.concat(POOL.tax);return Math.round(mastered(a)/a.length*100)})()}% שליטה</small></button><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="focus"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>תרגל לפי</span><small>${esc(focLbl)}</small></button></div>`;
  const from=1,to=Math.max(100,R+8),GAP=R>=from?46:0,ROWH=118,W=280,cx=n=>W/2+OFFS[n%8];
  const pts=[];let st='';
  for(let n=from;n<=to;n++){
@@ -1111,12 +1140,12 @@ document.addEventListener('click',ev=>{
   case'round':startRound();break;
   case'unit':startUnit(v);break;
   case'course':startCourse(v);break;
-  case'gview':GV=v;render();window.scrollTo(0,0);break;
+  case'gview':goGV(v);break;
   case'tocur':document.querySelector('.node.cur')?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});break;
   case'share':shareResult();break;
   case'bdedit':BD.edit=true;BD.draft=null;render();$('#bd-nick')?.focus();break;
   case'bdcancel':BD.edit=false;BD.draft=null;document.activeElement?.blur();render();break;
-  case'ranks':if(view==='games'){GV='ranks';render();window.scrollTo(0,0)}else location.hash='ranks';break;
+  case'ranks':if(view==='games')goGV('ranks');else location.hash='ranks';break;
   case'weak':startWeak(v);break;
   case'quit':quit();break;
   case'retry':if(L.mode==='lesson')startLesson(L.lid);else if(L.mode==='weak')startWeak(L.sub);else if(L.mode==='unit')startUnit(L.key);else if(L.mode==='course')startCourse(L.key);else startRound();break;
@@ -1176,7 +1205,10 @@ document.addEventListener('keydown',ev=>{
  if(ev.key==='Enter'){ev.preventDefault();if(L.state==='q')check();else if(L.state==='fb')next();else quit();return}
  if(q&&q.t==='mc'&&/^[1-9]$/.test(ev.key)){const n=Number(ev.key)-1;if(L.ord[n]!=null){L.ans=L.ord[n];drawL()}}
 });
-function route(){let h=location.hash.slice(1);const toRanks=h==='ranks';if(toRanks){h='games';history.replaceState(null,'','#games')}if(h==='plan'){CM='plan';h='calendar';history.replaceState(null,'','#calendar')}view=['home','games','calendar'].includes(h)?h:'home';GV=toRanks?'ranks':'path';render();window.scrollTo(0,0);if(view==='games'){const n=document.querySelector('.node.cur');if(n&&n.getBoundingClientRect().bottom>innerHeight-110)n.scrollIntoView({block:'center'})}}
+// לדירוג ולדרגות אפשר להגיע ממסך הבחירה או מהמסלול, וכפתור החזרה מחזיר למקום שממנו באו
+function goGV(v){if(v==='board'||v==='ranks'){if(GV==='hub'||GV==='path')GVB=GV}GV=v;render();window.scrollTo(0,0);if(v==='path')toCur()}
+function toCur(){const n=document.querySelector('.node.cur');if(n&&n.getBoundingClientRect().bottom>innerHeight-110)n.scrollIntoView({block:'center'})}
+function route(){let h=location.hash.slice(1);const toRanks=h==='ranks',toPath=h==='path';if(toRanks||toPath){h='games';history.replaceState(null,'','#games')}if(h==='plan'){CM='plan';h='calendar';history.replaceState(null,'','#calendar')}view=['home','games','calendar'].includes(h)?h:'home';GV=toRanks?'ranks':toPath?'path':'hub';GVB='hub';render();window.scrollTo(0,0);if(toPath)toCur()}
 window.addEventListener('hashchange',route);
 
 /* ---------- cloud sync ---------- */
