@@ -1,0 +1,21 @@
+{
+  "note": "מצב ה-artifact החי ברגע הגיבוי. הקבצים שלו הם index.html, content.js, schedule.js, jokes.js, hints.js בתגית הזו.",
+  "artifact": "https://claude.ai/artifact/P3KPdaRUgkoWUwCpVfuWDu",
+  "title": "לומדים חשבונאות",
+  "version": "1798546819-8146",
+  "contract": "0.2.110",
+  "read": "owner",
+  "capabilities": {
+    "db": {
+      "rules": [
+        {"path": "progress", "read": "owner", "write": "owner"},
+        {"path": "tasks", "read": "owner", "write": "owner"},
+        {"path": "shop", "read": "owner", "write": "owner"},
+        {"path": "board", "read": "view", "write": "owner"},
+        {"path": "board/{self}", "read": "view", "write": "interact"}
+      ]
+    },
+    "ui": {"claims": "all"},
+    "user": {}
+  }
+}
