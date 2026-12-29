@@ -25,7 +25,7 @@
 :root[data-theme=dark]{--sh:0 1px 2px #0006,0 8px 24px #0005;--sh2:0 1px 2px #0008,0 14px 34px #0007}
 .s-acc{--sc:var(--acc);--scl:var(--accl)}.s-tax{--sc:var(--tax);--scl:var(--taxl)}.s-oth{--sc:var(--oth);--scl:var(--othl)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html{height:100%}body{min-height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -153,6 +153,10 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 /* games */
 .course{max-width:620px;margin:0 auto}
 .gbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+/* הכפתורים נשארים צמודים מתחת לכותרת בזמן הגלילה */
+.course>.gbtns{position:sticky;top:var(--hh,56px);z-index:9;background:var(--bg);margin:-12px -16px 0;padding:12px 16px 14px}
+.tocur{position:fixed;inset-inline:0;bottom:calc(86px + env(safe-area-inset-bottom));margin-inline:auto;width:max-content;z-index:12;border-radius:999px;padding-inline:22px}
+.tocur[hidden]{display:none}.tocur svg{width:18px;height:18px}.tocur.dn svg{transform:rotate(180deg)}
 .gbtns .btn{flex-direction:column;gap:1px;padding:7px 4px;font-size:14px;line-height:1.25;white-space:nowrap}
 .gbtns .btn span{display:flex;align-items:center;gap:5px}.gbtns .btn svg{width:18px;height:18px}
 .gbtns .btn small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500;color:var(--mute)}
@@ -603,7 +607,16 @@ function render(){
  if(busy()){pending=true;return}
  pending=false;
  $('#main').innerHTML=view==='calendar'?vCal():view==='games'?vGames():vHome();
+ curBtn();
 }
+// הכפתור "למשחק N" מופיע רק כשהמשחק הנוכחי מחוץ למסך, והחץ מראה לאיזה כיוון
+function curBtn(){
+ const b=$('#tocur'),n=document.querySelector('.node.cur');if(!b||!n)return;
+ const r=n.getBoundingClientRect(),top=(document.querySelector('.gbtns')||n).getBoundingClientRect().bottom,up=r.bottom<top+10,dn=r.top>innerHeight-110;
+ b.hidden=!(up||dn);b.classList.toggle('dn',dn);
+}
+window.addEventListener('scroll',curBtn,{passive:true});
+{const hd=document.querySelector('header'),f=()=>{document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');curBtn()};window.addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(hd);f()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!busy())render()},0));
 
 function taskRow(t,cls='task'){
@@ -780,6 +793,7 @@ function vGames(){
  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c2,e]=pts[i],my=(b+e)/2;d+=` C${a} ${my} ${c2} ${my} ${c2} ${e}`}
  h+=`<div class="path" style="height:${(to-from+1)*ROWH+30+GAP}px"><svg viewBox="0 0 ${W} ${(to-from+1)*ROWH+30+GAP}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--line2)" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/></svg>${st}</div></div>`;
  h+=`<div class="practice">${['acc','tax'].filter(k=>POOL[k].length).map(k=>{const w=weakItems(k).length;return `<button class="btn sc s-${k}" data-act="weak" data-v="${k}" ${w?'':'disabled'}>תרגול טעויות · ${SUBJ[k]}${w?` (${w})`:''}</button>`}).join('')}</div>`;
+ h+=`<button class="btn pri tocur" id="tocur" data-act="tocur" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>למשחק ${R+1}</button>`;
  return h;
 }
 
@@ -1083,6 +1097,7 @@ document.addEventListener('click',ev=>{
   case'unit':startUnit(v);break;
   case'course':startCourse(v);break;
   case'gview':GV=v;render();window.scrollTo(0,0);break;
+  case'tocur':document.querySelector('.node.cur')?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});break;
   case'share':shareResult();break;
   case'bdedit':BD.edit=true;BD.draft=null;render();$('#bd-nick')?.focus();break;
   case'bdcancel':BD.edit=false;BD.draft=null;document.activeElement?.blur();render();break;
