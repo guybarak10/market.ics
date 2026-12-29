@@ -504,7 +504,7 @@ const RANKS=[
 ];
 const rankIdx=xp=>{let k=0;RANKS.forEach((r,i)=>{if(xp>=r.x)k=i});return k};
 let warned=false;
-const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{}});
+const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{},...(S.retro?{retro:1}:{})});
 // שינויים שעוד לא הגיעו לענן. נשמרים בנפרד ומתווספים לנתונים מהענן, כדי שמשחק או משימה מלפני החיבור לא יאבדו
 const PKEY='acc-study-pend';
 const PD0=()=>({xp:0,rounds:0,qs:{},done:{}});
@@ -514,7 +514,22 @@ const savePend=()=>{try{localStorage.setItem(PKEY,JSON.stringify({p:PD,t:PT}))}c
 // cloudP/cloudT: הענן כבר ענה פעם אחת. RO: למשתמש אין הרשאת שמירה
 let cloudP=false,cloudT=false,RO=false,OWN=false,lastR=null;
 const denied=e=>!!e&&(e.code==='invalid_argument'||e.code==='not_granted');
+/* עדכון חד-פעמי של נקודות ממשחקים קודמים לשיטה החדשה (3 ללב, 30 למשחק מושלם).
+   לא נשמר כמה טעויות היו בכל משחק. סך הלבבות מחושב מהנקודות וממספר המשחקים, ומספר המשחקים המושלמים מוערך מממוצע הטעויות. */
+function retroBonus(xp,games){
+ if(xp<=0)return 0;
+ const n=Math.max(games,Math.ceil(xp/20)),h=Math.min(5*n,Math.max(0,(xp-10*n)/2)),perfect=n*Math.exp(-(5*n-h)/n);
+ return Math.round(h+5*perfect);
+}
+function applyRetro(){
+ if(S.retro)return false;
+ const b=retroBonus((S.xp||0)-PD.xp,(S.rounds||0)-PD.rounds+Object.keys(S.done||{}).length);
+ S.retro=1;S.xp=(S.xp||0)+b;PD.xp+=b;
+ if(b)toast(`הנקודות ממשחקים קודמים עודכנו: +${fmtN(b)}`);
+ return true;
+}
 function applyProg(d){
+ if(d.retro)S.retro=1;
  const lq=S.qs||{},ll=S.last,ls=S.streak;
  S.xp=(d.xp||0)+PD.xp;S.rounds=(d.rounds||0)+PD.rounds;
  S.done={...(d.done||{})};for(const k in PD.done)S.done[k]=Math.max(S.done[k]||0,PD.done[k]);
@@ -1069,7 +1084,7 @@ function next(){
 function finish(){
  const uniq=new Set(L.queue.map(x=>x.join(':'))).size;
  L.acc=Math.round(L.first/uniq*100);
- L.gain=10+L.hearts*3;
+ L.gain=L.miss===0?30:10+L.hearts*3;
  PD.xp+=L.gain;
  const rk0=rankIdx(S.xp||0);S.xp+=L.gain;L.rankUp=rankIdx(S.xp)>rk0?RANKS[rankIdx(S.xp)].n:'';bump();
  if(L.mode==='round'){S.rounds=(S.rounds||0)+1;PD.rounds++}
@@ -1182,7 +1197,8 @@ async function connect(){
   // בלי הרשאת שמירה העותק במכשיר הוא העדכני; הענן משמש רק אם המכשיר ריק
   if(s.exists&&!(RO&&(S.xp||S.rounds))){if(sure&&!s.metadata.hasPendingWrites)lastR=s.data();applyProg(s.data())}
   if(sure)cloudP=true;
-  if(first&&!RO){const has=PD.xp||PD.rounds||Object.keys(PD.qs).length;if(has||(!s.exists&&!S.synced&&(S.xp||S.rounds)))saveProg()}
+  const upd=first&&applyRetro()&&S.xp>0;if(upd)BD.due=true;
+  if(first&&!RO){const has=upd||PD.xp||PD.rounds||Object.keys(PD.qs).length;if(has||(!s.exists&&!S.synced&&(S.xp||S.rounds)))saveProg()}
   saveLocal();render();
   if(BD.due)boardPush();
  },err);
