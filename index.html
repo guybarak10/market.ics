@@ -537,7 +537,7 @@ const RANKS=[
 ];
 const rankIdx=xp=>{let k=0;RANKS.forEach((r,i)=>{if(xp>=r.x)k=i});return k};
 let warned=false;
-const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{},sort:S.sort||{},cases:S.cases||{},...(S.cr?{cr:S.cr}:{}),...(S.retro?{retro:1}:{})});
+const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{},sort:S.sort||{},cases:S.cases||{},...(S.cr?{cr:S.cr}:{}),...(S.sr?{sr:S.sr}:{}),...(S.retro?{retro:1}:{})});
 // שינויים שעוד לא הגיעו לענן. נשמרים בנפרד ומתווספים לנתונים מהענן, כדי שמשחק או משימה מלפני החיבור לא יאבדו
 const PKEY='acc-study-pend';
 const PD0=()=>({xp:0,rounds:0,qs:{},done:{},extra:0});
@@ -565,7 +565,10 @@ function applyRetro(){
 const maxMerge=(a,b)=>{const o={...(a||{})};for(const k in b||{})o[k]=Math.max(Number(o[k])||0,Number(b[k])||0);return o};
 function applyProg(d){
  if(d.retro)S.retro=1;
- S.sort=maxMerge(d.sort,S.sort);
+ // sr – מספר האיפוס של השיא במיון מהיר, באותו אופן כמו cr של התיקים
+ const rs=Number(d.sr)||0,ls0=Number(S.sr)||0;
+ if(rs>ls0){S.sr=rs;S.sort=maxMerge(d.sort,{})}
+ else if(rs===ls0)S.sort=maxMerge(d.sort,S.sort);
  // cr – מספר האיפוס של התיקים. איפוס חדש יותר מוחק את התיקים הישנים במכשיר, במקום למזג אותם בחזרה
  const rc=Number(d.cr)||0,lc=Number(S.cr)||0;
  if(rc>lc){S.cases={...(d.cases||{})};S.cr=rc;CTRY={};try{localStorage.removeItem(CKEY)}catch(e){}}
