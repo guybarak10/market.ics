@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>לומדים חשבונאות</title>
-<meta name="claude:search" content="אפליקציית לימוד חשבונאות ומיסים בעברית בסגנון משחק: מסלול משחקים מתפתל עם שאלות ידע – בחירה, נכון/לא נכון, התאמת זוגות ובניית פקודות יומן בכרטיס T, עם לבבות, נקודות, רצף ימים וחזרה מרווחת. מצב מיקוד שמכוון את המשחקים לקורס של המבחן הקרוב, מדד מוכנות למבחן, סיכום טעויות בסוף כל משחק ודירוג כללי בין המשתתפים. כוללת לוח שנה עם המבחנים והשיעורים מתחנת המידע, מערכת שעות שבועית ומחולל לו״ז לימודים עד המבחן.">
+<meta name="claude:search" content="אפליקציית לימוד חשבונאות ומיסים בעברית בסגנון משחק: מסלול משחקים מתפתל עם שאלות ידע – בחירה, נכון/לא נכון, התאמת זוגות ובניית פקודות יומן בכרטיס T, עם לבבות, נקודות, רצף ימים וחזרה מרווחת. מצב מיקוד שמכוון את המשחקים לקורס של המבחן הקרוב, מדד מוכנות למבחן, סיכום טעויות בסוף כל משחק ודירוג כללי בין המשתתפים. כוללת לוח שנה עם המבחנים והשיעורים מתחנת המידע.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
@@ -187,11 +187,9 @@ p.sask{font-size:19px;margin:0 0 14px}
 @media(max-height:700px){.sdeck{min-height:190px}.scard{font-size:19px;padding:38px 16px 18px}.shp{margin:16px 0 14px}.shp i{width:50px;height:50px}}
 /* הבלש */
 .lfi .msg.tryc{flex:1 1 90px}
+.filt{display:grid;gap:8px}.filt .seg button{min-height:44px;padding:4px 3px;font-size:14px;white-space:nowrap}
 .lvl{letter-spacing:2px}.cst{display:inline-flex;align-items:center;gap:4px;font-weight:700}.cst svg{width:16px;height:16px}
-.cst.cx{color:var(--mute)}.stl{list-style:none;margin:8px 0 0;padding:0;grid-column:1/-1}
-.stl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.card>.stl{margin:0}.card>.stl:only-child li:first-child{border-top:0}
-.stl .cst{white-space:nowrap}
-.cst.c1{color:var(--ok)}.cst.c2{color:light-dark(#8a6800,#ffd84d)}
+.cst.cx{color:var(--bad)}.cst.c1{color:var(--ok)}.cst.c2{color:light-dark(#8a6800,#ffd84d)}
 .story{background:var(--paper);border:2px solid var(--line2);border-radius:18px;padding:14px 16px;margin:0 0 16px;font-size:17px}
 .story.wl{border-color:var(--bad);background:var(--badbg)}
 .story b{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
@@ -422,26 +420,6 @@ textarea.in{min-height:150px;line-height:1.5}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row>label{flex:1 1 140px}
 .fa{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-/* plan */
-.gen{display:grid;gap:14px;align-content:start}
-.wds{display:flex;gap:6px;flex-wrap:wrap}
-.wds label{display:block}
-.wds input{position:absolute;opacity:0}
-.wds span{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--line2);border-radius:12px;font-weight:700;background:var(--card);cursor:pointer;box-shadow:0 3px 0 var(--line2)}
-.wds input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 60%,#000)}
-.wds input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
-.prog{display:grid;gap:4px;margin-bottom:10px}
-.grp{margin-top:14px}
-.grp h3{font-size:16px;margin:0 0 2px;display:flex;gap:8px;align-items:center}
-.grp h3 small{font-weight:500;color:var(--mute);font-size:14px}
-.grp.late h3{color:var(--bad)}
-.grp.today h3::before{content:"";width:10px;height:10px;background:var(--y);border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--yd)}
-.task{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-.task .tt{flex:1}
-.task .tg{font-size:13px;color:var(--mute);display:block}
-.task.d .tt>span{text-decoration:line-through;color:var(--mute)}
-.del{border:0;background:none;width:40px;height:40px;color:var(--mute);display:grid;place-items:center;flex:none;border-radius:10px}
-.del svg{width:18px;height:18px}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:500;z-index:30;max-width:calc(100% - 32px);box-shadow:var(--sh2)}
 @media all{#toast{bottom:calc(96px + env(safe-area-inset-bottom))}}
 #toast[hidden]{display:none}
@@ -614,6 +592,7 @@ function saveProg(){
   }
  });
 }
+// הלו״ז הוסר מהתצוגה. משימות שכבר נשמרו נשארות בחשבון ולא נמחקות
 function putTask(id,data){
  saveLocal();
  if(!db||!cloudT||RO){PT[id]=data||0;savePend();if(RO)saveFail();return}
@@ -692,10 +671,6 @@ window.addEventListener('scroll',curBtn,{passive:true});
 {const hd=document.querySelector('header'),f=()=>{document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');curBtn()};window.addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(hd);f()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!busy())render()},0));
 
-function taskRow(t,cls='task'){
- const e=EX()[t.examId];
- return `<div class="${cls}${t.done?' d':''}"><input class="rc" type="checkbox" id="tk-${esc(t.id)}" data-act="tick" data-id="${esc(t.id)}" ${t.done?'checked':''} aria-label="בוצע"><label class="tt" for="tk-${esc(t.id)}" style="display:block;cursor:pointer"><span>${esc(t.title)}</span>${e?`<small class="tg">${esc(e.course)}</small>`:''}</label>${t.lessonId&&LES[t.lessonId]?`<button class="btn sm" data-act="les" data-id="${esc(t.lessonId)}">תרגל</button>`:''}${cls==='task'?`<button class="del" data-act="deltask" data-id="${esc(t.id)}" aria-label="מחק משימה">${I.x}</button>`:''}</div>`;
-}
 function ring(p){const r=62,c=2*Math.PI*r;return `<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--scl)" stroke-width="16"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--sc)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" style="transition:stroke-dashoffset .8s"/></svg>`}
 function greet(){const h=new Date().getHours();return h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'}
 function weakUnits(units,n){
@@ -726,15 +701,14 @@ function vHome(){
  const up=upcoming(),nx=up[0];
  const cd=nx?(()=>{const n=diff(today(),nx.date);return `<section class="cdown" aria-label="המבחן הקרוב"><div class="cdn"><b>${n}</b><span>${n===1?'יום':'ימים'}</span></div><div class="cdi"><h2>${n===0?'היום המבחן ב'+esc(nx.course):'עד המבחן ב'+esc(nx.course)}</h2><div class="meta">${nice(nx.date)}${nx.time?' · '+esc(nx.time):''}${nx.kind?' · '+esc(nx.kind):''}</div><button class="link" data-go="calendar">ללוח המבחנים</button></div></section>`})()
   :`<section class="cdown"><div class="cdi"><h2>אין מבחנים קרובים</h2><div class="meta">המבחנים מתעדכנים אוטומטית מתחנת המידע.</div><button class="link" data-go="calendar">ללוח השנה</button></div></section>`;
- const tt0=tasksSorted().filter(t=>t.date===today()),tt=tt0.filter(t=>!t.done);
  const ss=SES[today()]||[],hs=HOL[today()]||[];
  const todayC=`<section class="card"><h3>היום</h3>${hs.map(x=>`<div class="hol${x.off?' off':''}" style="margin-bottom:8px">${esc(x.title)}</div>`).join('')}
   ${ss.length?`<div class="sub">שיעורים</div><div class="list">${ss.map(x=>`<div class="li"><span class="tm">${esc(x.st)}<small>${esc(x.en)}</small></span><div class="tt"><span>${esc(x.c)}${x.ty==='תרגיל'?' · תרגיל':''}</span><small>${esc(x.rm)}</small></div></div>`).join('')}</div>`:''}
-  <div class="sub">משימות לימוד</div>${tt.length?`<div class="list">${tt.slice(0,5).map(t=>taskRow(t,'li')).join('')}</div>${tt.length>5?`<button class="link" data-go="plan">ועוד ${tt.length-5}</button>`:''}`:(tt0.length?`<p class="muted small" style="margin:4px 0 0">סיימת את כל המשימות של היום. כל הכבוד!</p>`:`<p class="muted small" style="margin:4px 0 10px">אין משימות להיום.</p><button class="btn sm" data-go="plan">לבניית לו״ז</button>`)}</section>`;
+  ${ss.length||hs.length?'':'<p class="muted" style="margin:0">אין שיעורים היום.</p>'}</section>`;
  const progC=`<section class="card"><div class="kv"><div><b>${S.rounds||0}</b>משחקים</div><div><b>${fmtN(S.xp)}</b>נקודות</div><div><b>${streakNow()}</b>ימי רצף</div></div>
   ${['acc','tax'].map(k=>{const t=POOL[k].length,mm=mastered(POOL[k]);const us=Object.entries(UNITS).filter(([uk,x])=>subOf(x.c)===k);
    return `<details class="sp s-${k}"><summary><div class="pr"><b>${SUBJ[k]}</b><div class="bar"><i style="width:${t?Math.max(2,mm/t*100):0}%"></i></div><span class="muted">${t?`${mm}/${t}`:'אין חומר'}</span></div></summary>${us.map(([uk,x])=>{const pl=POOLU[uk]||[],um=mastered(pl),r=pl.length?um/pl.length:0;return `<div class="wu"><div class="wt">${esc(x.u.title)}<div class="bar"><i style="width:${Math.max(3,r*100)}%"></i></div></div><span class="pc">${Math.round(r*100)}%</span><button class="btn sm" data-act="unit" data-v="${esc(uk)}">תרגל</button></div>`}).join('')}</details>`}).join('')}</section>`;
- const all=tasksSorted(),dn=all.filter(t=>t.done).length,allQ=POOL.acc.concat(POOL.tax),mq=mastered(allQ),mp=allQ.length?Math.round(mq/allQ.length*100):0;
+ const allQ=POOL.acc.concat(POOL.tax),mq=mastered(allQ),mp=allQ.length?Math.round(mq/allQ.length*100):0;
  const genC=`<section class="card s-acc"><h3>ההתקדמות הכללית</h3><div class="kv"><div><b>${I.flame.replace('<svg','<svg style="width:22px;height:22px;vertical-align:-3px"')} ${streakNow()}</b>ימים ברצף</div><div><b>${mp}%</b>שליטה בחומר</div></div></section>`;
  return h+`<div class="hstack"><p class="joke"><i aria-hidden="true">😄</i><span>${esc(JOKE).replace(/^([^:.,?!&]{2,30}): /,'<b>$1:</b> ')}</span></p>${cd}${todayC}${genC}</div>`;
 }
@@ -756,8 +730,7 @@ function vProgress(){
 const backBtn=()=>`<button class="btn sm" data-act="gview" data-v="${GVB}">${GVB==='path'?'חזרה למסלול':'חזרה למשחקים'}</button>`;
 const BACKI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* ---------- מסך בחירת המשחק ---------- */
-const CASES_BY=id=>(window.CASES||[]).some(c=>c.id===id);
-const DECKS=window.SORT||[],CASES=window.CASES||[],STAGES=(window.CASE_STAGES||[]).map(s=>s.filter(id=>CASES_BY(id)));
+const DECKS=window.SORT||[],CASES=window.CASES||[];
 const GI={
  path:'<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M22 70C70 66 66 46 40 44S20 24 60 16" fill="none" stroke="var(--line2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/><circle cx="22" cy="68" r="11" fill="var(--acc)"/><path d="m17 68 4 4 7-8" fill="none" stroke="var(--onsc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="44" r="11" fill="var(--tax)"/><path d="m37 44 4 4 7-8" fill="none" stroke="var(--onsc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="18" r="14" fill="#ffe600" stroke="#d4bd00" stroke-width="2"/><path d="m62 10 2.4 5 5.5.7-4 3.8 1 5.4-4.9-2.7-4.9 2.7 1-5.4-4-3.8 5.5-.7z" fill="#1c2230"/></svg>',
  sort:'<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="8" y="24" width="30" height="42" rx="6" fill="var(--bad)" opacity=".25" transform="rotate(-14 23 45)"/><rect x="46" y="24" width="30" height="42" rx="6" fill="var(--ok)" opacity=".3" transform="rotate(14 61 45)"/><rect x="25" y="16" width="34" height="48" rx="7" fill="#ffe600" stroke="#1c2230" stroke-width="3"/><path d="M33 30h18M33 38h18M33 46h11" stroke="#1c2230" stroke-width="3" stroke-linecap="round"/><path d="M12 76h16m-16 0 5-4m-5 4 5 4M72 76H56m16 0-5-4m5 4-5 4" stroke="var(--mute)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -774,7 +747,7 @@ function vHub(){
  <div class="hrow"><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="ranks"><span>🏅 דרגות</span><small>הסולם המלא</small></button></div></section>
  ${gcard('path','var(--acc)','המסלול','שאלות מכל החומר, משחק אחרי משחק.',hasQ?`המשחק הנוכחי: ${n} · ${esc(roundPlan(n).label)}`:'עדיין אין חומר',hasQ)}
  ${DECKS.length?gcard('sort','#ffb000','מיון מהיר','90 שניות ו-3 לבבות. מחליקים כל מצב לצד הנכון.',sortStat(),true,'sstart'):''}
- ${CASES.length?gcard('cases','var(--tax)','הבלש','3 תיקים בכל שלב. מוצאים את השורה השגויה ומתקנים.',`${stageNext()<0?'כל השלבים הושלמו':'השלב הנוכחי: '+(stageNext()+1)} · ${CASES.filter(c=>caseSt(c.id)).length} מתוך ${CASES.length} תיקים נפתרו`):''}
+ ${CASES.length?gcard('cases','var(--tax)','הבלש','מוצאים את השורה השגויה בפתרון של המתמחה, ומתקנים.',(()=>{const b=CASES.filter(c=>caseSt(c.id)===CFAIL).length;return `${CASES.filter(c=>caseSt(c.id)>=1).length} מתוך ${CASES.length} תיקים נפתרו${b?` · ${b} שגויים`:''}`})()):''}
  </div>`;
 }
 function vRanks(){
@@ -840,7 +813,7 @@ function vBoard(){
  bsig=boardSig();
  const me=myRaw(),off=BD.st==='off'&&!BD.rows;
  const form=`<form id="bdf" class="bdf"><label for="bd-nick">${me?'כינוי חדש':'בחר כינוי'}<input class="in" id="bd-nick" autocomplete="off" maxlength="40" placeholder="2–16 תווים" value="${esc(BD.draft??(me?me.nick:''))}"></label>
-  ${me?'':'<p class="muted small">מה כולם יראו: הכינוי, סך הנקודות, הדרגה, הרצף והשיא במיון מהיר. נשמר גם תאריך המשחק האחרון, כדי לדעת אם הרצף עדיין בתוקף. הטעויות והמשימות שלך לא נחשפות. ההצטרפות היא רק מבחירה, ואחריה אפשר לשנות כינוי אבל לא לצאת מהדירוג.</p>'}
+  ${me?'':'<p class="muted small">מה כולם יראו: הכינוי, סך הנקודות, הדרגה, הרצף והשיא במיון מהיר. נשמר גם תאריך המשחק האחרון, כדי לדעת אם הרצף עדיין בתוקף. הטעויות שלך לא נחשפות. ההצטרפות היא רק מבחירה, ואחריה אפשר לשנות כינוי אבל לא לצאת מהדירוג.</p>'}
   <div class="row"><button class="btn pri" ${BD.sure&&cloudP&&!BD.busy?'':'disabled'}>${me?'שמור כינוי':'הצטרף לדירוג'}</button>${me?'<button type="button" class="btn" data-act="bdcancel">ביטול</button>':''}</div></form>`;
  const note=BD.no?`<p>${NOWRITE}</p>`:'';
  return `<div class="hstack"><div class="ch" style="margin:0"><h2>דירוג</h2>${backBtn()}</div>
@@ -901,24 +874,9 @@ function vGames(){
 
 /* ---------- calendar ---------- */
 let cm=(()=>{const d=new Date();return{y:d.getFullYear(),m:d.getMonth()}})();
-let CM='month';
-const weekStart=s=>addD(s,-pd(s).getDay());
-let wk=weekStart(today());
 const sesRow=x=>`<div class="ses${x.ty==='תרגיל'?' tr':''}" style="--cc:${courseColor(x.c)}"><b>${esc(x.st)}–${esc(x.en)}</b><span>${esc(x.c)}${x.ty==='תרגיל'?' · תרגיל':''}</span><small>${esc(x.rm)}${x.lec?' · '+esc(x.lec):''}</small></div>`;
 function vCal(){
  const byDate={};examsSorted().forEach(e=>(byDate[e.date]=byDate[e.date]||[]).push(e));
- const tasksBy={};tasksSorted().forEach(t=>{if(!t.done)tasksBy[t.date]=1});
- const tog=`<div class="seg segw" role="group" aria-label="תצוגה"><button data-act="cmode" data-v="month" ${CM==='month'?'aria-pressed="true"':''}>חודש</button><button data-act="cmode" data-v="plan" ${CM==='plan'?'aria-pressed="true"':''}>לו״ז לימודים</button></div>`;
- if(CM==='week')CM='month';
- if(CM==='plan')return tog+vPlan();
- let main;
- if(CM==='week'){
-  const days=[0,1,2,3,4,5].map(i=>addD(wk,i));
-  main=`<div class="ch"><h2>שבוע ${short(days[0])}–${short(days[5])}</h2><button class="btn sm" data-act="wprev" aria-label="השבוע הקודם">→</button><button class="btn sm" data-act="wtoday">השבוע</button><button class="btn sm" data-act="wnext" aria-label="השבוע הבא">←</button></div>
-  <div class="week">${days.map(d=>{const ss=(SES[d]||[]),hs=HOL[d]||[],ex=byDate[d]||[],dl=DL[d]||[];
-   return `<div class="wday${d===today()?' td':''}"><h4>${WD[pd(d).getDay()]} <small>${short(d).split(' ')[1]}</small></h4>${hs.map(h=>`<div class="hol${h.off?' off':''}">${esc(h.title)}</div>`).join('')}${ex.map(e=>`<button class="etag ${subjCls(e.course)}" style="font-size:13px;padding:4px 8px" data-act="pday" data-id="${d}">מבחן: ${esc(e.course)} ${esc(e.time||'')}</button>`).join('')}${dl.map(x=>`<div class="hol">${esc(x.title)} · ${esc(x.course)}</div>`).join('')}${ss.map(sesRow).join('')}${!ss.length&&!hs.length&&!ex.length&&!dl.length?'<p class="muted small" style="margin:0">אין שיעורים</p>':''}</div>`}).join('')}</div>
-  <p class="muted small">כל קורס בצבע משלו, תרגולים בגוון בהיר יותר. מתעדכן אוטומטית מתחנת המידע (עודכן ${esc(SCH.updated||'')}).</p>`;
- }else{
   const first=new Date(cm.y,cm.m,1),start=new Date(cm.y,cm.m,1-first.getDay());
   const dim=new Date(cm.y,cm.m+1,0).getDate(),cnt=Math.ceil((first.getDay()+dim)/7)*7;
   let cells=WS.map(w=>`<div class="wd">${w}</div>`).join('');
@@ -927,91 +885,30 @@ function vCal(){
    const off=(HOL[s]||[]).some(h=>h.off);
    const cls=['day',d.getMonth()!==cm.m?'out':'',s===today()?'td':'',s<today()?'past':'',off?'offd':''].join(' ');
    const nC=(SES[s]||[]).filter(x=>x.ty!=='תרגיל').length;
-   cells+=`<button class="${cls}" data-act="day" data-d="${s}" aria-label="${nice(s)}${byDate[s]?' – מבחן: '+byDate[s].map(e=>esc(e.course)).join(', '):''}"><span class="n">${d.getDate()}</span>${(byDate[s]||[]).map(e=>`<span class="etag ${subjCls(e.course)}">${esc(e.course)}</span>`).join('')}${off?'<span class="tag">אין לימודים</span>':''}${(DL[s]||[]).length?'<span class="tag">הגשה</span>':''}<span class="dots">${nC?'<i title="שיעורים"></i>'.repeat(Math.min(nC,3)):''}${tasksBy[s]?'<i class="dt" title="משימות לימוד"></i>':''}</span></button>`;
+   cells+=`<button class="${cls}" data-act="day" data-d="${s}" aria-label="${nice(s)}${byDate[s]?' – מבחן: '+byDate[s].map(e=>esc(e.course)).join(', '):''}"><span class="n">${d.getDate()}</span>${(byDate[s]||[]).map(e=>`<span class="etag ${subjCls(e.course)}">${esc(e.course)}</span>`).join('')}${off?'<span class="tag">אין לימודים</span>':''}${(DL[s]||[]).length?'<span class="tag">הגשה</span>':''}<span class="dots">${nC?'<i title="שיעורים"></i>'.repeat(Math.min(nC,3)):''}</span></button>`;
   }
-  main=`<div class="ch"><h2>${MON[cm.m]} ${cm.y}</h2><button class="btn sm" data-act="mprev" aria-label="החודש הקודם">→</button><button class="btn sm" data-act="mtoday">היום</button><button class="btn sm" data-act="mnext" aria-label="החודש הבא">←</button></div>
-  <div class="cal">${cells}</div><div class="legend"><span><i style="background:var(--acc)"></i>מבחן בחשבונאות</span><span><i style="background:var(--tax)"></i>מבחן במיסים</span><span><i style="background:var(--oth)"></i>מבחן בקורס אחר</span><span><i style="background:var(--ink);opacity:.35"></i>שיעור</span><span><i style="background:var(--y)"></i>משימת לימוד</span></div><p class="muted small">מתעדכן אוטומטית מתחנת המידע (עודכן ${esc(SCH.updated||'')}). לחיצה על יום מציגה את כל מה שיש בו.</p>`;
- }
+  const main=`<div class="ch"><h2>${MON[cm.m]} ${cm.y}</h2><button class="btn sm" data-act="mprev" aria-label="החודש הקודם">→</button><button class="btn sm" data-act="mtoday">היום</button><button class="btn sm" data-act="mnext" aria-label="החודש הבא">←</button></div>
+  <div class="cal">${cells}</div><div class="legend"><span><i style="background:var(--acc)"></i>מבחן בחשבונאות</span><span><i style="background:var(--tax)"></i>מבחן במיסים</span><span><i style="background:var(--oth)"></i>מבחן בקורס אחר</span><span><i style="background:var(--ink);opacity:.35"></i>שיעור</span></div><p class="muted small">מתעדכן אוטומטית מתחנת המידע (עודכן ${esc(SCH.updated||'')}). לחיצה על יום מציגה את כל מה שיש בו.</p>`;
  const up=upcoming(),past=examsSorted().filter(e=>e.date<today()).reverse();
- return tog+`<div class="cols"><div>${main}</div>
+ return `<div class="cols"><div>${main}</div>
  <div><h3 style="font-size:21px;margin-bottom:12px">מבחנים קרובים</h3>${up.length?`<div class="el">${up.map((e,i)=>examCard(e,i===0)).join('')}</div>`:`<div class="empty">${mascot()}<p>אין מבחנים קרובים בתחנת המידע.</p></div>`}
  ${past.length?`<details style="margin-top:18px"><summary class="muted" style="cursor:pointer;min-height:44px">מבחנים שעברו (${past.length})</summary><div class="el" style="margin-top:10px">${past.map(e=>examCard(e,false,true)).join('')}</div></details>`:''}</div></div>`;
 }
 function dayDialog(d){
- const ex=examsSorted().filter(e=>e.date===d),ss=SES[d]||[],hs=HOL[d]||[],dl=DL[d]||[],tk=tasksSorted().filter(t=>t.date===d);
+ const ex=examsSorted().filter(e=>e.date===d),ss=SES[d]||[],hs=HOL[d]||[],dl=DL[d]||[];
  $('#dlg').innerHTML=`<div class="form"><h3>${nice(d)}</h3>
  ${hs.map(h=>`<div class="hol${h.off?' off':''}">${esc(h.title)}</div>`).join('')}
  ${ex.length?`<div><b>מבחנים</b>${ex.map(e=>`<div class="etag ${subjCls(e.course)}" style="margin-top:6px;padding:8px 10px;font-size:15px;white-space:normal">${esc(e.course)} · ${esc(e.time||'')} · ${esc(e.kind||'')} · ${esc(e.place||'')}</div>`).join('')}</div>`:''}
  ${dl.length?`<div><b>הגשות</b>${dl.map(x=>`<div>${esc(x.title)} · ${esc(x.course)} · עד ${esc(x.time)}</div>`).join('')}</div>`:''}
  ${ss.length?`<div><b>שיעורים</b>${ss.map(sesRow).join('')}</div>`:''}
- ${tk.length?`<div><b>משימות לימוד</b>${tk.map(t=>`<div>${t.done?'✓ ':''}${esc(t.title)}</div>`).join('')}</div>`:''}
- ${!ex.length&&!ss.length&&!hs.length&&!dl.length&&!tk.length?'<p class="muted" style="margin:0">אין שום דבר ביום הזה.</p>':''}
+ ${!ex.length&&!ss.length&&!hs.length&&!dl.length?'<p class="muted" style="margin:0">אין שום דבר ביום הזה.</p>':''}
  <div class="fa"><button class="btn" data-act="close">סגירה</button></div></div>`;
  {const g=$('#dlg');if(!g.open)g.showModal()}
 }
 function examCard(e,first,past){
  const n=diff(today(),e.date);
- const tl=tasksSorted().filter(t=>t.examId===e.id),td=tl.filter(t=>t.done).length;
- return `<div class="ex ${subjCls(e.course)}${first?' first':''}"><div class="dn">${past?'✓':n}<small>${past?'עבר':n===0?'היום':n===1?'יום':'ימים'}</small></div><div class="info"><b>${esc(e.course)}</b><span>${nice(e.date)}${e.time?' · '+esc(e.time):''}</span><span>${[e.kind,e.place].filter(Boolean).map(esc).join(' · ')}${tl.length?` · לו״ז: ${td}/${tl.length}`:''}</span>${e.note?`<span>${esc(e.note)}</span>`:''}</div>${past?'':`<button class="btn sm" data-act="planfor" data-id="${esc(e.id)}">לו״ז</button>`}</div>`;
+ return `<div class="ex ${subjCls(e.course)}${first?' first':''}"><div class="dn">${past?'✓':n}<small>${past?'עבר':n===0?'היום':n===1?'יום':'ימים'}</small></div><div class="info"><b>${esc(e.course)}</b><span>${nice(e.date)}${e.time?' · '+esc(e.time):''}</span><span>${[e.kind,e.place].filter(Boolean).map(esc).join(' · ')}</span>${e.note?`<span>${esc(e.note)}</span>`:''}</div></div>`;
 }
-/* ---------- plan ---------- */
-let G={exam:'',topics:'',wd:[0,1,2,3,4,5],per:1,start:'',showDone:false,forExam:''};
-function topicsFor(eid){
- const e=EX()[eid];if(!e)return'';
- const c=courseFor(e.course);
- return c?c.units.flatMap(u=>u.lessons.map(l=>l.title)).join('\n'):'';
-}
-function vPlan(){
- const up=upcoming();
- const X=EX();if(!G.exam||!X[G.exam]||X[G.exam].date<today())G.exam=up[0]?.id||'';
- if(G.forExam!==G.exam){G.topics=topicsFor(G.exam);G.forExam=G.exam}
- if(!G.start)G.start=today();
- const all=tasksSorted();
- const t0=today();
- const vis=all.filter(t=>G.showDone||!t.done);
- const late=vis.filter(t=>t.date<t0&&!t.done),rest=vis.filter(t=>t.date>=t0||t.done&&t.date>=t0);
- const groups={};rest.forEach(t=>(groups[t.date]=groups[t.date]||[]).push(t));
- if(G.showDone)vis.filter(t=>t.date<t0&&t.done).forEach(t=>(groups[t.date]=groups[t.date]||[]).push(t));
- const label=d=>d===t0?'היום':d===addD(t0,1)?'מחר':`יום ${WD[pd(d).getDay()]}`;
- const ups=up.filter(e=>all.some(t=>t.examId===e.id));
- const gen=up.length?`<form class="card gen" id="gf"><h3 style="font-size:21px;margin:0">בניית לו״ז אוטומטי</h3>
-  <label>למבחן<select class="in" id="g-exam">${up.map(e=>`<option value="${esc(e.id)}" ${e.id===G.exam?'selected':''}>${esc(e.course)} · ${short(e.date)}</option>`).join('')}</select></label>
-  <label>נושאים ללימוד, נושא בכל שורה<textarea class="in" id="g-topics" placeholder="לדוגמה:\nהמשוואה החשבונאית\nפקודות יומן\nדוחות כספיים">${esc(G.topics)}</textarea></label>
-  <div><div style="font-weight:500;font-size:15px;margin-bottom:6px">ימי לימוד</div><div class="wds">${WS.map((w,i)=>`<label><input type="checkbox" id="g-wd${i}" data-wd="${i}" ${G.wd.includes(i)?'checked':''}><span>${w}</span></label>`).join('')}</div></div>
-  <div class="row"><label>מתחילים ב<input class="in" type="date" id="g-start" value="${esc(G.start)}"></label><label>נושאים ביום<select class="in" id="g-per">${[1,2,3].map(n=>`<option value="${n}" ${n===G.per?'selected':''}>${n}</option>`).join('')}</select></label></div>
-  <p class="muted small" style="margin:0">הנושאים מתחלקים על ימי הלימוד עד יום לפני המבחן, וימים פנויים מתמלאים בחזרות. היומיים האחרונים מוקדשים לחזרה כללית ולמבחן לדוגמה. משימות שלא סומנו כבוצעו למבחן הזה יוחלפו.</p>
-  <button class="btn pri" type="submit">צור לו״ז</button></form>`
- :`<div class="card gen"><h3 style="font-size:21px;margin:0">בניית לו״ז אוטומטי</h3><p class="muted" style="margin:0">אין מבחנים קרובים בתחנת המידע.</p></div>`;
- const list=`<div class="ch"><h2>הלו״ז שלי</h2><label style="display:flex;align-items:center;gap:8px;font-size:15px"><input class="rc" type="checkbox" id="g-show" ${G.showDone?'checked':''} style="width:22px;height:22px">הצג משימות שבוצעו</label></div>
- ${ups.length?`<div class="card prog">${ups.map(e=>{const tl=all.filter(t=>t.examId===e.id),d=tl.filter(t=>t.done).length,p=Math.round(d/tl.length*100);return `<div class="pr ${subjCls(e.course)}" style="margin-top:4px"><b>${esc(e.course)}</b><div class="bar"><i style="width:${p}%"></i></div><span class="muted">${d}/${tl.length} · עוד ${diff(t0,e.date)} ימים</span></div>`}).join('')}</div>`:''}
- ${late.length?`<div class="grp late"><h3>באיחור <small>${late.length} משימות</small></h3>${late.map(t=>taskRow({...t,title:t.title+' ('+short(t.date)+')'})).join('')}</div>`:''}
- ${Object.keys(groups).sort().map(d=>`<div class="grp${d===t0?' today':''}"><h3>${label(d)} <small>${short(d)}</small></h3>${groups[d].map(t=>taskRow(t)).join('')}</div>`).join('')}
- ${!vis.length?`<div class="empty">${mascot()}<p>${all.length?'כל המשימות בוצעו. כל הכבוד!':'עדיין אין משימות. בנה לו״ז אוטומטי או הוסף משימה.'}</p></div>`:''}
- <form id="af" class="row" style="margin-top:18px"><label style="flex:3 1 200px">משימה חדשה<input class="in" id="a-title" placeholder="לדוגמה: לפתור מבחן 2023 מועד א׳" required></label><label>תאריך<input class="in" type="date" id="a-date" value="${today()}" required></label><button class="btn" type="submit" style="align-self:end">הוסף</button></form>`;
- return `<div class="cols"><div>${list}</div><div>${gen}</div></div>`;
-}
-function generate(){
- const e=EX()[G.exam];if(!e)return;
- const lines=G.topics.split('\n').map(s=>s.trim()).filter(Boolean);
- if(!lines.length){toast('כתוב לפחות נושא אחד');return}
- const c=courseFor(e.course);
- const lid=t=>{if(!c)return'';for(const u of c.units)for(const l of u.lessons)if(l.title===t)return l.id;return''};
- const end=addD(e.date,-1),days=[];
- for(let d=G.start;d<=end;d=addD(d,1))if(G.wd.includes(pd(d).getDay()))days.push(d);
- if(!days.length){toast('אין ימי לימוד בין תאריך ההתחלה למבחן');return}
- const rev=days.length>=5?2:days.length>=2?1:0;
- const study=days.slice(0,days.length-rev),revD=days.slice(days.length-rev);
- const slots=[];(study.length?study:days).forEach(d=>{for(let k=0;k<G.per;k++)slots.push(d)});
- const out=[],used=new Set();
- lines.forEach((t,i)=>{const s=Math.floor(i*slots.length/lines.length);used.add(s);out.push({date:slots[s],title:t,lessonId:lid(t)})});
- let r=0;slots.forEach((d,s)=>{if(!used.has(s)){const t=lines[r++%lines.length];out.push({date:d,title:'חזרה ותרגול: '+t,lessonId:lid(t)})}});
- if(rev===2){out.push({date:revD[0],title:'חזרה כללית על כל החומר',lessonId:''});out.push({date:revD[1],title:'מבחן לדוגמה בתנאי זמן + מעבר על טעויות',lessonId:''})}
- else if(rev===1)out.push({date:revD[0],title:'חזרה כללית ומבחן לדוגמה',lessonId:''});
- for(const [id,t] of Object.entries(S.tasks))if(t.examId===G.exam&&!t.done){delete S.tasks[id];putTask(id,null)}
- out.forEach((t,i)=>{const id=uid()+i;const x={...t,examId:G.exam,done:false,ord:i};S.tasks[id]=x;putTask(id,x)});
- render();toast(`נוצרו ${out.length} משימות עד ${short(e.date)}`);
-}
-
 /* ---------- lesson engine ---------- */
 let L=null;
 const Q=it=>LES[it[0]].qs[it[1]];
@@ -1260,7 +1157,7 @@ function sortEnd(){
 }
 function drawX(){
  const el=$('#les');el.hidden=false;document.body.style.overflow='hidden';
- const lb=el.querySelector('.lb'),y=lb?lb.scrollTop:0,k=el.dataset.k,nk=X.g+X.id+X.st+(X.ri||0);
+ const lb=el.querySelector('.lb'),y=lb?lb.scrollTop:0,k=el.dataset.k,nk=X.g+X.id+X.st;
  if(X.g==='sort')drawSort(el);else drawCase(el);
  el.dataset.k=nk;if(k===nk){const n=el.querySelector('.lb');if(n)n.scrollTop=y}
  const f=el.querySelector('[data-focus]');if(f)f.focus({preventScroll:true});
@@ -1296,73 +1193,71 @@ function drawSort(el){
  if(w){const lb=el.querySelector('.lb');lb.scrollTop=lb.scrollHeight}
 }
 /* ---------- הבלש ---------- */
-// S.cases: 1 – נפתר, 2 – נפתר בלי טעות
+// S.cases: 0.5 – תיק שגוי (סגור לתמיד), 1 – נפתר, 2 – נפתר בלי טעות. במיזוג בין מכשירים הגבוה קובע
+const CFAIL=.5;
 const caseSt=id=>Number((S.cases||{})[id])||0;
 const caseOf=id=>CASES.find(c=>c.id===id);
-const CST=['חדש','נפתר','נפתר בלי טעות'];
-const caseTag=k=>`<span class="cst c${k}">${k===2?I.star:k===1?I.check:''}${CST[k]}</span>`;
-const stageDone=n=>STAGES[n].every(id=>caseSt(id));
-const stageNext=()=>STAGES.findIndex((s,n)=>!stageDone(n));
+const caseTag=k=>k===CFAIL?`<span class="cst cx">${I.x}תיק שגוי</span>`:`<span class="cst c${k}">${k===2?I.star:k===1?I.check:''}${['חדש','נפתר','נפתר בלי טעות'][k]}</span>`;
+let CF={c:'all',s:'all'};
+// הסדר ברשימה: מהקל לקשה, וחשבונאות ומיסים לסירוגין
+const CLIST=[1,2,3].flatMap(l=>{const [a,b]=['acc','tax'].map(k=>CASES.filter(c=>c.lvl===l&&deckSub(c.course)===k)),o=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(a[i]);if(b[i])o.push(b[i])}return o});
+const inCourse=c=>CF.c==='all'||deckSub(c.course)===CF.c;
 function vCases(){
- const nx=stageNext();
- return `<div class="hstack">${xHead('הבלש','בכל שלב 3 תיקים. בכל תיק יש 2 ניסיונות למצוא את השורה השגויה בפתרון של המתמחה, ואז בוחרים מה התיקון.')}
- <div class="glist">${STAGES.map((ids,n)=>{const cs=ids.map(caseOf),ok=cs.filter(c=>caseSt(c.id)).length,done=ok===cs.length,lv=Math.max(...cs.map(c=>c.lvl));
-  return `<section class="card gitem stg${n===nx?' next':''}" style="--sc:${done?'var(--ok)':n===nx?'var(--y)':'var(--line2)'}"><div><h3>שלב ${n+1}</h3><p><span class="lvl" role="img" aria-label="רמת קושי ${lv} מתוך 3">${'●'.repeat(lv)}${'○'.repeat(3-lv)}</span> · ${ok} מתוך ${cs.length} נפתרו</p></div><button class="btn${done?'':' pri'}" data-act="copen" data-v="${n}" aria-label="${done?'שחק שוב':ok?'המשך':'שחק'}: שלב ${n+1}">${done?'שוב':ok?'המשך':'שחק'}</button><ul class="stl">${cs.map(c=>`<li><span>${esc(c.topic)}</span>${caseTag(caseSt(c.id))}</li>`).join('')}</ul></section>`}).join('')}</div></div>`;
+ const list=CLIST.filter(c=>inCourse(c)&&(CF.s==='all'||caseSt(c.id)===Number(CF.s)));
+ const seg=(k,o,l)=>`<div class="seg" role="group" aria-label="${l}">${o.map(([v,t])=>`<button data-act="cfilt" data-k="${k}" data-v="${v}" aria-pressed="${CF[k]===v}">${t}</button>`).join('')}</div>`;
+ return `<div class="hstack">${xHead('הבלש','בכל תיק יש 2 ניסיונות למצוא את השורה השגויה, וניסיון אחד לבחור את התיקון. תיק שלא הצלחת נסגר כתיק שגוי, ואי אפשר לפתור אותו שוב.')}
+ <div class="filt">${seg('c',[['all','הכול'],['acc','חשבונאות'],['tax','מיסים']],'סינון לפי קורס')}${seg('s',[['all','הכול'],['0','חדש'],['1','נפתר'],['2','בלי טעות'],['0.5','שגוי']],'סינון לפי מצב')}</div>
+ <div class="glist">${list.length?list.map(c=>{const k=caseSt(c.id);return `<section class="card gitem s-${deckSub(c.course)}"><div><span class="tagc">${esc(c.topic)}</span><h3>${esc(c.title)}</h3><p><span class="lvl" role="img" aria-label="רמת קושי ${c.lvl} מתוך 3">${'●'.repeat(c.lvl)}${'○'.repeat(3-c.lvl)}</span> · ${caseTag(k)}</p></div><button class="btn${k?'':' pri'}" data-act="${k===CFAIL?'cview':'copen'}" data-v="${esc(c.id)}" aria-label="${k===CFAIL?'לפתרון':k?'שחק שוב':'פתח תיק'}: ${esc(c.title)}">${k===CFAIL?'לפתרון':k?'שוב':'פתח'}</button></section>`}).join(''):`<div class="empty">${mascot()}<p>אין תיקים שמתאימים לסינון הזה.</p></div>`}</div></div>`;
 }
-// שלב שהתחיל ולא הושלם ממשיך רק עם התיקים שעוד לא נפתרו. שלב שהושלם משוחק שוב במלואו
-function caseStart(n){
- const ids=STAGES[n];if(!ids)return;const left=ids.filter(id=>!caseSt(id));
- X={g:'case',stage:n,run:left.length?left:ids.slice(),ri:0,out:[]};caseLoad();
+// ניסיונות שנוצלו נשמרים במכשיר, כדי שיציאה וכניסה מחדש לא יאפסו אותם
+const CKEY='acc-study-case';
+let CTRY={};try{CTRY=JSON.parse(localStorage.getItem(CKEY)||'{}')||{}}catch(e){}
+function saveTry(done){if(done)delete CTRY[X.id];else CTRY[X.id]={st:X.st,no:X.no,err:X.err};try{localStorage.setItem(CKEY,JSON.stringify(CTRY))}catch(e){}}
+function caseOpen(id){
+ if(!caseOf(id)||caseSt(id)===CFAIL)return;const t=CTRY[id]||{};
+ X={g:'case',id,st:t.st==='b'?'b':'a',sel:-1,no:Array.isArray(t.no)?t.no:[],err:Number(t.err)||0,rev:false,rankUp:'',ord:shuffle([0,1,2])};drawX();$('#les .lb').scrollTop=0;
 }
-function caseLoad(){Object.assign(X,{id:X.run[X.ri],st:'a',sel:-1,no:[],err:0,rev:false,rankUp:'',ord:shuffle([0,1,2])});drawX();$('#les .lb').scrollTop=0}
-function caseGo(){if(!X||X.st!=='end')return;if(X.ri+1<X.run.length){X.ri++;caseLoad()}else{X.st='sum';X.rankUp='';drawX();$('#les .lb').scrollTop=0}}
-// st: a – חיפוש השורה, a2 – השורה נחשפה, b – בחירת תיקון, end – סיום
+// צפייה בפתרון של תיק שגוי, בלי לפתור אותו שוב
+function caseView(id){if(!caseOf(id)||caseSt(id)!==CFAIL)return;X={g:'case',id,st:'end',view:true,rev:true,res:CFAIL,gain:0,rankUp:'',no:[],ord:[0,1,2]};drawX();$('#les .lb').scrollTop=0}
+// st: a – חיפוש השורה (2 ניסיונות), b – בחירת תיקון (ניסיון אחד), end – סיום
 function caseCheck(){
  if(!X||X.g!=='case'||X.sel<0)return;
  const c=caseOf(X.id),A=X.st==='a',B=X.st==='b';if(!A&&!B)return;
  if(X.sel===(A?c.bad:0)){
   if(A){X.st='b';X.sel=-1;X.no=[]}else{caseEnd();return}
  }else{
-  X.err++;X.no.push(X.sel);X.sel=-1;
-  if(X.no.length>=2){X.rev=true;if(A)X.st='a2';else{caseEnd();return}}
+  X.err++;X.no.push(X.sel);
+  if(B||X.no.length>=2){X.rev=true;X.miss=B?'fix':'line';caseEnd();return}
+  X.sel=-1;
  }
- drawX();
+ saveTry();drawX();
 }
-function caseNext(){if(X&&X.st==='a2'){X.st='b';X.no=[];X.sel=-1;drawX()}}
 function caseEnd(){
  if(!X||X.st==='end')return;
- const was=caseSt(X.id);X.st='end';X.res=X.rev?0:X.err?1:2;X.was=was;
+ const was=caseSt(X.id);X.st='end';X.res=X.rev?CFAIL:X.err?1:2;X.was=was;saveTry(true);
  X.gain=X.rev?0:was?3:X.err?8:15;
- // תיק שהתשובה בו נחשפה לא נחשב פתור, ולכן לא משנה דבר
- if(!X.rev)X.rankUp=endGame(X.gain,true,()=>{S.cases=maxMerge(S.cases,{[X.id]:X.res})});
- X.out.push({id:X.id,res:X.res,gain:X.gain});
+ // תיק שכבר נפתר בעבר נשאר פתור גם אם נכשלים בו במשחק חוזר
+ X.rankUp=endGame(X.gain,!X.rev,()=>{S.cases=maxMerge(S.cases,{[X.id]:X.res})});
  drawX();$('#les .lb').scrollTop=0;
 }
 function drawCase(el){
  const c=caseOf(X.id),end=X.st==='end',B=X.st==='b',ic=k=>`<span class="ic">${k?I.check:I.x}</span>`;
  el.className='s-'+deckSub(c.course);
- const N=X.run.length,sum=X.st==='sum',step=sum?100:Math.round((X.ri+(X.st==='a'?0:end?1:.5))/N*100);
- const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה">${I.x}</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${step}"><i style="width:${Math.max(4,step)}%"></i></div><span class="qleft">${sum?`שלב ${X.stage+1}`:`תיק ${X.ri+1} מתוך ${N}`}</span></div>`;
+ const step=X.st==='a'?0:end?100:50;
+ const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה">${I.x}</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${step}"><i style="width:${Math.max(4,step)}%"></i></div><span class="qleft">${end?'סוף התיק':B?'בוחרים תיקון':'מחפשים שורה'}</span></div>`;
  const story=`<div class="story"><b>תיק: ${esc(c.title)}</b>${esc(c.story)}</div>`;
  const known=X.st!=='a';
- if(sum){
-  const ok=X.out.filter(o=>o.res).length,pts=X.out.reduce((s,o)=>s+o.gain,0),done=stageDone(X.stage),nx=stageNext();
-  const tiles=`<div class="tiles">${tile('#e0a800','--tk:#1c2230','נקודות',I.bolt,pts,'+')}${tile('var(--ok)','','נפתרו',I.check,ok)}${tile('var(--fire)','','בלי טעות',I.star,X.out.filter(o=>o.res===2).length)}</div>`;
-  const rows=`<section class="card" style="text-align:start;padding:8px 16px"><ul class="stl">${X.out.map(o=>`<li><span>${esc(caseOf(o.id).title)}</span>${o.res?caseTag(o.res):`<span class="cst cx">${I.x}התשובה נחשפה</span>`}</li>`).join('')}</ul></section>`;
-  el.innerHTML=(done&&ok===X.out.length?confetti():'')+top+xEnd(done?`שלב ${X.stage+1} הושלם!`:`סוף שלב ${X.stage+1}`,done?'כל שלושת התיקים נפתרו.':'תיק שהתשובה בו נחשפה נשאר פתוח, ואפשר לנסות אותו שוב.',tiles,rows,`${!done?`<button class="btn" data-act="copen" data-v="${X.stage}">נסה שוב</button>`:nx>=0?`<button class="btn" data-act="copen" data-v="${nx}">לשלב ${nx+1}</button>`:''}<button class="btn pri" data-act="quit" data-focus>לשלבים</button>`,ok>0);
-  countUp();return;
- }
  if(end){
   const body=`<div class="story" style="text-align:start"><b>השורה השגויה</b>${esc(c.lines[c.bad])}</div><div class="mi" style="border:0;text-align:start;padding:0"><div class="ma ok" style="font-size:16px"><b>התיקון:</b> ${esc(c.fix[0])}</div><p class="mx" style="font-size:15px">${esc(c.ex)}</p></div>`;
-  const pts=X.rev?'התשובה נחשפה, ולכן אין נקודות על התיק הזה.':`${I.bolt.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} <b>+${X.gain} נקודות</b>${X.was?' · תיק שכבר נפתר':''}`;
-  el.innerHTML=(X.res===2?confetti():'')+top+xEnd(X.rev?'התיק נשאר פתוח':X.res===2?'התיק נפתר בלי טעות!':'התיק נפתר!',pts,'',body,`<button class="btn pri" data-act="cgo" data-focus>${X.ri+1<N?'לתיק הבא':'לסיכום השלב'}</button>`,!X.rev);
+  const nx=CLIST.find(k=>k.id!==c.id&&!caseSt(k.id)&&inCourse(k)),lost=X.rev&&!X.was;
+  const pts=X.view?'הפתרון של תיק שנסגר.':X.rev?(X.miss==='fix'?`בחרת: "${esc(c.fix[X.no[X.no.length-1]])}" `:'השורה השגויה לא נמצאה. ')+(lost?'התיק נסגר ואי אפשר לפתור אותו שוב.':'התיק כבר נפתר בעבר, ולכן הוא נשאר פתור.'):`${I.bolt.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} <b>+${X.gain} נקודות</b>${X.was?' · תיק שכבר נפתר':''}`;
+  el.innerHTML=(X.res===2?confetti():'')+top+xEnd(X.view||lost?'תיק שגוי':X.rev?'לא הפעם':X.res===2?'התיק נפתר בלי טעות!':'התיק נפתר!',pts,'',body,`${nx?`<button class="btn" data-act="copen" data-v="${esc(nx.id)}">לתיק הבא</button>`:''}<button class="btn pri" data-act="quit" data-focus>לתיקים</button>`,!X.rev);
   return;
  }
  const lines=`<div class="opts cl">${c.lines.map((t,i)=>{let k='opt',x='';if(known){if(i===c.bad){k+=' found';x=ic(0)}else k+=' off'}else if(X.no.includes(i)){k+=' off';x=ic(1)}else if(X.sel===i)k+=' sel';return `<button class="${k}" data-act="cpick" data-v="${i}" ${known||X.no.includes(i)?'disabled':''} ${known?'':`aria-pressed="${X.sel===i}"`}><kbd>${i+1}</kbd><span>${esc(t)}</span>${x}</button>`}).join('')}</div>`;
  const fixes=B?`<div class="opts cl">${X.ord.map((i,n)=>{let k='opt',x='';if(X.no.includes(i)){k+=' no';x=ic(0)}else if(X.sel===i)k+=' sel';return `<button class="${k}" data-act="cpick" data-v="${i}" ${X.no.includes(i)?'disabled':''} aria-pressed="${X.sel===i}"><kbd>${['א','ב','ג'][n]}</kbd><span>${esc(c.fix[i])}</span>${x}</button>`}).join('')}</div>`:'';
- const hint=X.no.length&&X.st!=='a2'?`<p class="hintt" role="status">💡 ${X.st==='a'?'השורה הזו נכונה. ':'זה לא התיקון. '}${esc(X.st==='a'?c.h1:c.h2)}</p>`:'';
- const foot=X.st==='a2'?`<div class="lf fb no"><div class="lfi"><div class="msg"><h3><i>${I.x}</i>זו השורה: ${c.bad+1}</h3><p>${esc(c.lines[c.bad])}</p></div><button class="btn badb" data-act="cnext" data-focus>לתיקון</button></div></div>`
- :`<div class="lf"><div class="lfi"><div class="msg muted small tryc">${X.no.length?'נשאר ניסיון אחד':'יש 2 ניסיונות'}</div><button class="btn pri" data-act="ccheck" ${X.sel<0?'disabled':''}>${B?'זה התיקון':'זו השורה השגויה'}</button></div></div>`;
+ const hint=!B&&X.no.length?`<p class="hintt" role="status">💡 השורה הזו נכונה. ${esc(c.h1)}</p>`:'';
+ const foot=`<div class="lf"><div class="lfi"><div class="msg muted small tryc">${B?'ניסיון אחד בלבד':X.no.length?'נשאר ניסיון אחד':'יש 2 ניסיונות'}</div><button class="btn pri" data-act="ccheck" ${X.sel<0?'disabled':''}>${B?'זה התיקון':'זו השורה השגויה'}</button></div></div>`;
  el.innerHTML=top+`<div class="lb"><div class="lbi">${B?`${story}<div class="story wl"><b>השורה השגויה</b>${esc(c.lines[c.bad])}</div><p class="qq" style="margin-bottom:12px">מה התיקון הנכון?</p>${hint}${fixes}`:`${story}<p class="qq" style="margin-bottom:12px">הפתרון של המתמחה. איזו שורה שגויה?</p>${hint}${lines}`}</div></div>`+foot;
 }
 /* החלקה: רק תנועה אופקית ברורה מזיזה את הכרטיס, ותנועה אנכית נשארת גלילה */
@@ -1388,7 +1283,6 @@ document.addEventListener('click',ev=>{
  if(g){if(location.hash==='#'+g.dataset.go)route();else location.hash='#'+g.dataset.go;return}
  const b=ev.target.closest('[data-act]');if(!b)return;
  const act=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
- if(act==='tick'){const t=S.tasks[id];if(t){S.tasks[id]={...t,done:b.checked};putTask(id,S.tasks[id]);render()}return}
  ev.preventDefault();
  switch(act){
   case'les':startLesson(id);break;
@@ -1401,11 +1295,11 @@ document.addEventListener('click',ev=>{
   case'splay':sortPlay();break;
   case'sside':sortAnswer(Number(v));break;
   case'scont':sortCont();break;
-  case'copen':caseStart(Number(v));break;
-  case'cgo':caseGo();break;
+  case'copen':caseOpen(v);break;
+  case'cview':caseView(v);break;
+  case'cfilt':CF[b.dataset.k]=v;render();break;
   case'cpick':X.sel=Number(v);drawX();break;
   case'ccheck':caseCheck();break;
-  case'cnext':caseNext();break;
   case'share':shareResult();break;
   case'bdedit':BD.edit=true;BD.draft=null;render();$('#bd-nick')?.focus();break;
   case'bdcancel':BD.edit=false;BD.draft=null;document.activeElement?.blur();render();break;
@@ -1428,13 +1322,7 @@ document.addEventListener('click',ev=>{
   case'hint':useHint();break;
   case'next':next();break;
   case'day':dayDialog(b.dataset.d);break;
-  case'cmode':CM=v;render();break;
-  case'wprev':wk=addD(wk,-7);render();break;
-  case'wnext':wk=addD(wk,7);render();break;
-  case'wtoday':wk=weekStart(today());render();break;
   case'close':$('#dlg').close();break;
-  case'planfor':G.exam=id;CM='plan';if(view==='calendar')render();else location.hash='#calendar';break;
-  case'deltask':delete S.tasks[id];putTask(id,null);render();break;
   case'mprev':cm.m--;if(cm.m<0){cm.m=11;cm.y--}render();break;
   case'mnext':cm.m++;if(cm.m>11){cm.m=0;cm.y++}render();break;
   case'mtoday':{const d=new Date();cm={y:d.getFullYear(),m:d.getMonth()};render();break}
@@ -1445,21 +1333,13 @@ document.addEventListener('input',ev=>{
  const t=ev.target;
  if(t.id==='numi'&&L){L.ans=t.value;const c=$('#checkb');if(c)c.disabled=!ready()}
  else if(t.id==='bd-nick')BD.draft=t.value;
- else if(t.id==='g-topics')G.topics=t.value;
- else if(t.id==='g-start')G.start=t.value;
 });
 document.addEventListener('change',ev=>{
  const t=ev.target;
  if(t.id==='focus-sel'){setFoc(t.value);t.blur();render();toast(FOC==='auto'?'המשחקים יתמקדו לפי המבחן הקרוב':'המשחקים הבאים יהיו מהמאגר שבחרת')}
- else if(t.id==='g-exam'){G.exam=t.value;render()}
- else if(t.id==='g-per')G.per=Number(t.value);
- else if(t.dataset.wd!=null){const i=Number(t.dataset.wd);G.wd=t.checked?[...new Set([...G.wd,i])]:G.wd.filter(x=>x!==i)}
- else if(t.id==='g-show'){G.showDone=t.checked;render()}
 });
 document.addEventListener('submit',ev=>{
- if(ev.target.id==='gf'){ev.preventDefault();G.topics=$('#g-topics').value;G.start=$('#g-start').value||today();document.activeElement?.blur();generate()}
- else if(ev.target.id==='bdf'){ev.preventDefault();const n=cleanNick($('#bd-nick').value),k=[...n].length;if(k<2||k>16){toast('הכינוי צריך להיות באורך 2–16 תווים');return}document.activeElement?.blur();boardSet(n)}
- else if(ev.target.id==='af'){ev.preventDefault();const title=$('#a-title').value.trim(),date=$('#a-date').value;if(!title||!date)return;const id=uid();S.tasks[id]={date,title,examId:'',lessonId:'',done:false,ord:0};putTask(id,S.tasks[id]);document.activeElement?.blur();render();toast('המשימה נוספה')}
+ if(ev.target.id==='bdf'){ev.preventDefault();const n=cleanNick($('#bd-nick').value),k=[...n].length;if(k<2||k>16){toast('הכינוי צריך להיות באורך 2–16 תווים');return}document.activeElement?.blur();boardSet(n)}
 });
 document.addEventListener('keydown',ev=>{
  if(X&&!$('#les').hidden){
@@ -1477,7 +1357,7 @@ document.addEventListener('keydown',ev=>{
 // לדירוג ולדרגות אפשר להגיע ממסך הבחירה או מהמסלול, וכפתור החזרה מחזיר למקום שממנו באו
 function goGV(v){if(v==='board'||v==='ranks'){if(GV==='hub'||GV==='path')GVB=GV}GV=v;render();window.scrollTo(0,0);if(v==='path')toCur()}
 function toCur(){const n=document.querySelector('.node.cur');if(n&&n.getBoundingClientRect().bottom>innerHeight-110)n.scrollIntoView({block:'center'})}
-function route(){let h=location.hash.slice(1);const toRanks=h==='ranks',toPath=h==='path';if(toRanks||toPath){h='games';history.replaceState(null,'','#games')}if(h==='plan'){CM='plan';h='calendar';history.replaceState(null,'','#calendar')}view=['home','games','calendar'].includes(h)?h:'home';GV=toRanks?'ranks':toPath?'path':'hub';GVB='hub';render();window.scrollTo(0,0);if(toPath)toCur()}
+function route(){let h=location.hash.slice(1);const toRanks=h==='ranks',toPath=h==='path';if(toRanks||toPath){h='games';history.replaceState(null,'','#games')}if(h==='plan'){h='calendar';history.replaceState(null,'','#calendar')}view=['home','games','calendar'].includes(h)?h:'home';GV=toRanks?'ranks':toPath?'path':'hub';GVB='hub';render();window.scrollTo(0,0);if(toPath)toCur()}
 window.addEventListener('hashchange',route);
 
 /* ---------- cloud sync ---------- */
@@ -1522,7 +1402,7 @@ async function connect(){
 function start(data){
  if(data&&data.L&&data.L.queue&&data.L.queue.every(x=>LES[x[0]]&&LES[x[0]].qs[x[1]]))L=data.L;
  if(data&&data.X&&data.X.g==='sort'&&data.X.log&&data.X.q.every(i=>SCARDS[i]))X=data.X;
- if(data&&data.X&&data.X.g==='case'&&data.X.run&&STAGES[data.X.stage]&&caseOf(data.X.id))X=data.X;
+ if(data&&data.X&&data.X.g==='case'&&caseOf(data.X.id))X=data.X;
  route();
  if(L)drawL();else if(X)drawX();
  connect();
