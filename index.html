@@ -156,7 +156,7 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .gbtns .btn{flex-direction:column;gap:1px;padding:7px 4px;font-size:14px;line-height:1.25;white-space:nowrap}
 .gbtns .btn span{display:flex;align-items:center;gap:5px}.gbtns .btn svg{width:18px;height:18px}
 .gbtns .btn small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500;color:var(--mute)}
-.bdr div b{overflow-wrap:anywhere}.bdr .bdx{flex:none;text-align:center;font-weight:800;font-size:20px;line-height:1.1}.bdr .bdx small{display:block;font-weight:500}
+.bdr div b{overflow-wrap:anywhere}.bdr .bdk{font-weight:700;font-size:15px;color:light-dark(#8a6800,#ffd84d)}.bdr .bdx{flex:none;text-align:center;font-weight:800;font-size:20px;line-height:1.1}.bdr .bdx small{display:block;font-weight:500}
 .bdr.t1 .rkn{background:#ffd23f;color:#1c2230}.bdr.t2 .rkn{background:#cfd6e2;color:#1c2230}.bdr.t3 .rkn{background:#e3a36b;color:#1c2230}
 .bdr.t1 .bdx,.bdr.t2 .bdx,.bdr.t3 .bdx{font-size:23px}
 .bdr.cur small{color:inherit;opacity:.8}
@@ -716,7 +716,7 @@ function boardList(){
  if(!BD.rows)return `<p class="muted" style="padding:14px 0;margin:0;text-align:center">${BD.st==='load'?'טוען את הדירוג...':'הדירוג לא זמין כרגע. שאר האפליקציה עובדת כרגיל.'}</p>`;
  const a=boardRows();
  if(!a.length)return `<div class="empty">${mascot()}<p>עדיין אין משתתפים. הראשון שמצטרף תופס את המקום הראשון!</p></div>`;
- return a.map(r=>`<div class="rki bdr${r.id===BD.me?' cur':''}${r.pl<=3&&r.xp>0?' t'+r.pl:''}"><span class="rkn">${r.pl}</span><div><b><bdi>${esc(r.nick)}</bdi>${r.id===BD.me?' (אני)':''}</b><small>🏅 ${esc(RANKS[rankIdx(r.total)].n)} · 🔥 ${fmtN(r.streak)}</small></div><span class="bdx">${fmtN(r.xp)}<small>נקודות</small></span></div>`).join('');
+ return a.map(r=>`<div class="rki bdr${r.id===BD.me?' cur':''}${r.pl<=3&&r.xp>0?' t'+r.pl:''}"><span class="rkn">${r.pl}</span><div><b><bdi>${esc(r.nick)}</bdi>${r.id===BD.me?' (אני)':''}</b><span class="bdk">🏅 ${esc(RANKS[rankIdx(r.total)].n)}</span><small>${fmtN(r.total)} נקודות בסך הכול · 🔥 ${fmtN(r.streak)}</small></div><span class="bdx">${fmtN(r.xp)}<small>השבוע</small></span></div>`).join('');
 }
 const boardPlace=()=>{const r=boardRows().find(r=>r.id===BD.me);return r?'מקום '+r.pl:'שבועי'};
 let bsig='';
