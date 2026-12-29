@@ -193,6 +193,7 @@ p.sask{font-size:19px;margin:0 0 14px}
 .stl .cst{white-space:nowrap}
 .cst.c1{color:var(--ok)}.cst.c2{color:light-dark(#8a6800,#ffd84d)}
 .story{background:var(--paper);border:2px solid var(--line2);border-radius:18px;padding:14px 16px;margin:0 0 16px;font-size:17px}
+.story.wl{border-color:var(--bad);background:var(--badbg)}
 .story b{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
 .opts.cl .opt{font-size:16px;min-height:56px}
 .opt.found{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}.opt.found .ic{background:var(--bad)}
@@ -1362,7 +1363,7 @@ function drawCase(el){
  const hint=X.no.length&&X.st!=='a2'?`<p class="hintt" role="status">💡 ${X.st==='a'?'השורה הזו נכונה. ':'זה לא התיקון. '}${esc(X.st==='a'?c.h1:c.h2)}</p>`:'';
  const foot=X.st==='a2'?`<div class="lf fb no"><div class="lfi"><div class="msg"><h3><i>${I.x}</i>זו השורה: ${c.bad+1}</h3><p>${esc(c.lines[c.bad])}</p></div><button class="btn badb" data-act="cnext" data-focus>לתיקון</button></div></div>`
  :`<div class="lf"><div class="lfi"><div class="msg muted small tryc">${X.no.length?'נשאר ניסיון אחד':'יש 2 ניסיונות'}</div><button class="btn pri" data-act="ccheck" ${X.sel<0?'disabled':''}>${B?'זה התיקון':'זו השורה השגויה'}</button></div></div>`;
- el.innerHTML=top+`<div class="lb"><div class="lbi">${B?`<div class="story"><b>השורה השגויה</b>${esc(c.lines[c.bad])}</div><p class="qq" style="margin-bottom:12px">מה התיקון הנכון?</p>${hint}${fixes}<details class="sp" style="margin-top:18px"><summary style="min-height:44px"><b class="pr" style="margin:0;display:block">הסיפור והפתרון המלא</b></summary>${story}${lines}</details>`:`${story}<p class="qq" style="margin-bottom:12px">הפתרון של המתמחה. איזו שורה שגויה?</p>${hint}${lines}`}</div></div>`+foot;
+ el.innerHTML=top+`<div class="lb"><div class="lbi">${B?`${story}<div class="story wl"><b>השורה השגויה</b>${esc(c.lines[c.bad])}</div><p class="qq" style="margin-bottom:12px">מה התיקון הנכון?</p>${hint}${fixes}`:`${story}<p class="qq" style="margin-bottom:12px">הפתרון של המתמחה. איזו שורה שגויה?</p>${hint}${lines}`}</div></div>`+foot;
 }
 /* החלקה: רק תנועה אופקית ברורה מזיזה את הכרטיס, ותנועה אנכית נשארת גלילה */
 let dr=null;
