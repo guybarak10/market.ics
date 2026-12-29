@@ -190,6 +190,7 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 /* lesson */
 #les{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
 #les[hidden]{display:none}
+.qleft{flex:none;font-size:13px;font-weight:600;color:var(--mute);background:var(--soft);border-radius:99px;padding:4px 10px;white-space:nowrap}.qleft b{font-weight:800;color:var(--ink)}
 .lt{display:flex;align-items:center;gap:14px;padding:14px 16px;max-width:560px;width:100%;margin:0 auto}
 .x{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;flex:none;color:var(--mute);border-radius:12px}
 .x svg{width:26px;height:26px}
@@ -849,7 +850,7 @@ function drawL(){
  el.className='s-'+(cur?subjOfIt(cur):'acc');
  const pct=L.state==='end'?100:L.pos/L.queue.length*100;
  const lost=L.justLost;L.justLost=false;
- const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה">${I.x}</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i class="${L.sheen?'sheen':''}" style="width:${Math.max(4,pct)}%"></i></div><span class="hearts" aria-label="${L.hearts} לבבות"><span class="hw${lost?' beat':''}">${I.heart}${lost?`<span class="hlost">${I.heart}</span>`:''}</span>${L.hearts}</span></div>`;
+ const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה">${I.x}</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i class="${L.sheen?'sheen':''}" style="width:${Math.max(4,pct)}%"></i></div>${L.state==='end'?'':(()=>{const r=L.queue.length-L.pos;return `<span class="qleft" aria-label="נותרו ${r} שאלות">נותרו <b>${r}</b></span>`})()}<span class="hearts" aria-label="${L.hearts} לבבות"><span class="hw${lost?' beat':''}">${I.heart}${lost?`<span class="hlost">${I.heart}</span>`:''}</span>${L.hearts}</span></div>`;
  L.sheen=false;
  if(L.state==='end'||L.state==='fail'){
   const win=L.state==='end';
