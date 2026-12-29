@@ -1201,7 +1201,7 @@ function drawSort(el){
 const CFAIL=.5;
 const caseSt=id=>Number((S.cases||{})[id])||0;
 const caseOf=id=>CASES.find(c=>c.id===id);
-const caseTag=k=>k===CFAIL?`<span class="cst cx">${I.x}תיק שגוי</span>`:`<span class="cst c${k}">${k===2?I.star:k===1?I.check:''}${['חדש','נפתר','נפתר בלי טעות'][k]}</span>`;
+const caseTag=k=>k===CFAIL?`<span class="cst cx">${I.x}תיק שגוי</span>`:`<span class="cst c${k}">${k===2?I.star:k===1?I.check:''}${['חדש','תיק פתור','תיק פתור בלי טעות'][k]}</span>`;
 let CF={c:'all',s:'all'};
 // הסדר ברשימה: מהקל לקשה, וחשבונאות ומיסים לסירוגין
 const CLIST=[1,2,3].flatMap(l=>{const [a,b]=['acc','tax'].map(k=>CASES.filter(c=>c.lvl===l&&deckSub(c.course)===k)),o=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(a[i]);if(b[i])o.push(b[i])}return o});
@@ -1210,7 +1210,7 @@ function vCases(){
  const list=CLIST.filter(c=>inCourse(c)&&(CF.s==='all'||caseSt(c.id)===Number(CF.s)));
  const seg=(k,o,l)=>`<div class="seg" role="group" aria-label="${l}">${o.map(([v,t])=>`<button data-act="cfilt" data-k="${k}" data-v="${v}" aria-pressed="${CF[k]===v}">${t}</button>`).join('')}</div>`;
  return `<div class="hstack">${xHead('הבלש','בכל תיק יש 2 ניסיונות למצוא את השורה השגויה, וניסיון אחד לבחור את התיקון. תיק שלא הצלחת נסגר כתיק שגוי, ואי אפשר לפתור אותו שוב.')}
- <div class="filt">${seg('c',[['all','הכול'],['acc','חשבונאות'],['tax','מיסים']],'סינון לפי קורס')}${seg('s',[['all','הכול'],['0','חדש'],['1','נפתר'],['2','בלי טעות'],['0.5','שגוי']],'סינון לפי מצב')}</div>
+ <div class="filt">${seg('c',[['all','הכול'],['acc','חשבונאות'],['tax','מיסים']],'סינון לפי קורס')}${seg('s',[['all','הכול'],['0','חדש'],['1','פתור'],['2','בלי טעות'],['0.5','שגוי']],'סינון לפי מצב')}</div>
  <div class="glist">${list.length?list.map(c=>{const k=caseSt(c.id);return `<section class="card gitem s-${deckSub(c.course)}"><div><span class="tagc">${esc(c.topic)}</span><h3>${esc(c.title)}</h3><p><span class="lvl" role="img" aria-label="רמת קושי ${c.lvl} מתוך 3">${'●'.repeat(c.lvl)}${'○'.repeat(3-c.lvl)}</span> · ${caseTag(k)}</p></div><button class="btn${k?'':' pri'}" data-act="${k===CFAIL?'cview':'copen'}" data-v="${esc(c.id)}" aria-label="${k===CFAIL?'לפתרון':k?'שחק שוב':'פתח תיק'}: ${esc(c.title)}">${k===CFAIL?'לפתרון':k?'שוב':'פתח'}</button></section>`}).join(''):`<div class="empty">${mascot()}<p>אין תיקים שמתאימים לסינון הזה.</p></div>`}</div></div>`;
 }
 // ניסיונות שנוצלו נשמרים במכשיר, כדי שיציאה וכניסה מחדש לא יאפסו אותם
@@ -1255,7 +1255,7 @@ function drawCase(el){
   const body=`<div class="story" style="text-align:start"><b>השורה השגויה</b>${esc(c.lines[c.bad])}</div><div class="mi" style="border:0;text-align:start;padding:0"><div class="ma ok" style="font-size:16px"><b>התיקון:</b> ${esc(c.fix[0])}</div><p class="mx" style="font-size:15px">${esc(c.ex)}</p></div>`;
   const nx=CLIST.find(k=>k.id!==c.id&&!caseSt(k.id)&&inCourse(k)),lost=X.rev&&!X.was;
   const pts=X.view?'הפתרון של תיק שנסגר.':X.rev?(X.miss==='fix'?`בחרת: "${esc(c.fix[X.no[X.no.length-1]])}" `:'השורה השגויה לא נמצאה. ')+(lost?'התיק נסגר ואי אפשר לפתור אותו שוב.':'התיק כבר נפתר בעבר, ולכן הוא נשאר פתור.'):`${I.bolt.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} <b>+${X.gain} נקודות</b>${X.was?' · תיק שכבר נפתר':''}`;
-  el.innerHTML=(X.res===2?confetti():'')+top+xEnd(X.view||lost?'תיק שגוי':X.rev?'לא הפעם':X.res===2?'התיק נפתר בלי טעות!':'התיק נפתר!',pts,'',body,`${nx?`<button class="btn" data-act="copen" data-v="${esc(nx.id)}">לתיק הבא</button>`:''}<button class="btn pri" data-act="quit" data-focus>לתיקים</button>`,!X.rev);
+  el.innerHTML=(X.res===2?confetti():'')+top+xEnd(X.view||lost?'תיק שגוי':X.rev?'לא הפעם':X.res===2?'תיק פתור בלי טעות!':'תיק פתור!',pts,'',body,`${nx?`<button class="btn" data-act="copen" data-v="${esc(nx.id)}">לתיק הבא</button>`:''}<button class="btn pri" data-act="quit" data-focus>לתיקים</button>`,!X.rev);
   return;
  }
  const lines=`<div class="opts cl">${c.lines.map((t,i)=>{let k='opt',x='';if(known){if(i===c.bad){k+=' found';x=ic(0)}else k+=' off'}else if(X.no.includes(i)){k+=' off';x=ic(1)}else if(X.sel===i)k+=' sel';return `<button class="${k}" data-act="cpick" data-v="${i}" ${known||X.no.includes(i)?'disabled':''} ${known?'':`aria-pressed="${X.sel===i}"`}><kbd>${i+1}</kbd><span>${esc(t)}</span>${x}</button>`}).join('')}</div>`;
