@@ -180,6 +180,7 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .scats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;font-weight:800}
 .scats span{background:var(--scl);color:var(--sc);border-radius:14px;padding:12px 6px;display:flex;align-items:center;justify-content:center;gap:6px}.scats svg{width:20px;height:20px}
 /* הבלש */
+.lfi .msg.tryc{flex:1 1 90px}
 .filt{display:grid;gap:8px}.filt .seg button{min-height:44px;padding:4px 6px;font-size:14px}
 .lvl{letter-spacing:2px}.cst{display:inline-flex;align-items:center;gap:4px;font-weight:700}.cst svg{width:16px;height:16px}
 .cst.c1{color:var(--ok)}.cst.c2{color:light-dark(#8a6800,#ffd84d)}
@@ -190,6 +191,7 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .opt.off{opacity:.55}.opt.off .ic{background:var(--mute)}
 /* מסך בחירת המשחק */
 .hrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hrow .btn{flex-direction:column;gap:1px;padding:7px 6px;line-height:1.25}.hrow .btn span{display:flex;align-items:center;gap:6px}.hrow .btn small{font-size:12px;font-weight:500;color:var(--mute)}.hrow .btn svg{width:18px;height:18px}
 .gcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 14px;align-items:center;border-top:6px solid var(--gc)}
 .gcard>svg{width:84px;height:84px;grid-row:span 2}
 .gcard h3{font-size:22px;margin:0}.gcard p{margin:0;font-size:15px;color:var(--mute)}
@@ -547,10 +549,10 @@ const RANKS=[
 ];
 const rankIdx=xp=>{let k=0;RANKS.forEach((r,i)=>{if(xp>=r.x)k=i});return k};
 let warned=false;
-const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{},...(S.retro?{retro:1}:{})});
+const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{},sort:S.sort||{},cases:S.cases||{},...(S.retro?{retro:1}:{})});
 // שינויים שעוד לא הגיעו לענן. נשמרים בנפרד ומתווספים לנתונים מהענן, כדי שמשחק או משימה מלפני החיבור לא יאבדו
 const PKEY='acc-study-pend';
-const PD0=()=>({xp:0,rounds:0,qs:{},done:{}});
+const PD0=()=>({xp:0,rounds:0,qs:{},done:{},extra:0});
 let PD=PD0(),PT={};
 try{const r=JSON.parse(localStorage.getItem(PKEY));if(r&&r.p){PD={...PD0(),...r.p};PT=r.t||{}}}catch(e){}
 const savePend=()=>{try{localStorage.setItem(PKEY,JSON.stringify({p:PD,t:PT}))}catch(e){}};
@@ -571,14 +573,17 @@ function applyRetro(){
  if(b)toast(`הנקודות ממשחקים קודמים עודכנו: +${fmtN(b)}`);
  return true;
 }
+// שיאים ותיקים שנפתרו רק עולים, ולכן במיזוג לוקחים תמיד את הגבוה
+const maxMerge=(a,b)=>{const o={...(a||{})};for(const k in b||{})o[k]=Math.max(Number(o[k])||0,Number(b[k])||0);return o};
 function applyProg(d){
  if(d.retro)S.retro=1;
+ S.sort=maxMerge(d.sort,S.sort);S.cases=maxMerge(d.cases,S.cases);
  const lq=S.qs||{},ll=S.last,ls=S.streak;
  S.xp=(d.xp||0)+PD.xp;S.rounds=(d.rounds||0)+PD.rounds;
  S.done={...(d.done||{})};for(const k in PD.done)S.done[k]=Math.max(S.done[k]||0,PD.done[k]);
  S.qs=JSON.parse(JSON.stringify(d.qs||{}));for(const k in PD.qs)if(lq[k])S.qs[k]=lq[k];
  S.streak=d.streak||0;S.last=d.last||'';
- if(PD.xp&&ll>S.last){S.streak=S.last===addD(ll,-1)?S.streak+1:ls;S.last=ll}
+ if((PD.xp||PD.extra)&&ll>S.last){S.streak=S.last===addD(ll,-1)?S.streak+1:ls;S.last=ll}
 }
 function saveFail(e){
  if(e&&e.code==='quota_exceeded')toast('אין מקום לשמור עוד – מחק משימות ישנות');
@@ -593,7 +598,7 @@ function saveProg(){
   try{await db.doc(P.prog).set(prog())}
   catch(e){
    if(denied(e)&&!OWN)RO=true;
-   PD={xp:PD.xp+sent.xp,rounds:PD.rounds+sent.rounds,qs:{...sent.qs,...PD.qs},done:{...sent.done,...PD.done}};
+   PD={xp:PD.xp+sent.xp,rounds:PD.rounds+sent.rounds,qs:{...sent.qs,...PD.qs},done:{...sent.done,...PD.done},extra:PD.extra||sent.extra};
    if(lastR&&!RO)applyProg(lastR);
    saveLocal();savePend();saveFail(e);
   }
@@ -755,7 +760,7 @@ function vHub(){
  const n=(S.rounds||0)+1,hasQ=POOL.acc.length||POOL.tax.length;
  return `<div class="hstack"><section class="card rkb"><small class="muted">דרגה ${k+1} מתוך ${RANKS.length}, משותפת לכל המשחקים</small><h2>🏅 ${esc(RANKS[k].n)}</h2>
  <div class="pbar"><i style="width:${pc}%"></i></div><p class="muted small" style="margin:0">${nx?`${fmtN(xp)} נקודות · עוד ${fmtN(nx.x-xp)} לדרגה "${esc(nx.n)}"`:`${fmtN(xp)} נקודות · הגעת לדרגה הגבוהה ביותר!`}</p>
- <div class="hrow"><button class="btn" data-act="gview" data-v="board">${I.trophy} דירוג · <span id="bdplace">${boardPlace()}</span></button><button class="btn" data-act="gview" data-v="ranks">🏅 דרגות</button></div></section>
+ <div class="hrow"><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="ranks"><span>🏅 דרגות</span><small>הסולם המלא</small></button></div></section>
  ${gcard('path','var(--acc)','המסלול','שאלות מכל החומר, משחק אחרי משחק.',hasQ?`המשחק הנוכחי: ${n} · ${esc(roundPlan(n).label)}`:'עדיין אין חומר',hasQ)}
  ${DECKS.length?gcard('sort','#ffb000','מיון מהיר','60 שניות. מחליקים כל מצב לצד הנכון.',sortStat()):''}
  ${CASES.length?gcard('cases','var(--tax)','הבלש','מוצאים את השורה השגויה בפתרון של המתמחה, ומתקנים.',`${CASES.filter(c=>caseSt(c.id)).length} מתוך ${CASES.length} תיקים נפתרו`):''}
@@ -1070,7 +1075,7 @@ function countUp(){
  document.querySelectorAll('#les [data-count]').forEach(el=>{
   const to=Number(el.dataset.count),pre=el.dataset.pre||'',suf=el.dataset.suf||'',tx=el.querySelector('em');
   if(reduce()){tx.textContent=pre+to+suf;return}
-  const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1000);tx.textContent=pre+Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+  const t0=performance.now();const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1000));tx.textContent=pre+Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);
  });
 }
 function drawL(){
@@ -1150,19 +1155,27 @@ function next(){
  if(L.pos>=L.queue.length){finish();return}
  prep();drawL();
 }
+// סיום משחק, משותף לכל המשחקים: נקודות, דרגה, רצף, שמירה ודירוג. נקרא פעם אחת בסוף כל משחק ומחזיר את הדרגה החדשה אם עלו
+function endGame(gain,streak,update){
+ const r0=rankIdx(S.xp||0);
+ S.xp=(S.xp||0)+gain;PD.xp+=gain;PD.extra=1;
+ if(streak)bump();
+ if(update)update();
+ saveProg();boardPush();
+ const r1=rankIdx(S.xp);return r1>r0?RANKS[r1].n:'';
+}
 function finish(){
  const uniq=new Set(L.queue.map(x=>x.join(':'))).size;
  L.acc=Math.round(L.first/uniq*100);
  L.gain=L.miss===0?30:10+L.hearts*3;
- PD.xp+=L.gain;
- const rk0=rankIdx(S.xp||0);S.xp+=L.gain;L.rankUp=rankIdx(S.xp)>rk0?RANKS[rankIdx(S.xp)].n:'';bump();
- if(L.mode==='round'){S.rounds=(S.rounds||0)+1;PD.rounds++}
- if(L.lid){
-  S.done[L.lid]=PD.done[L.lid]=Math.max(S.done[L.lid]||0,L.acc);
-  const t=tasksSorted().find(t=>t.lessonId===L.lid&&!t.done&&t.date<=today());
-  if(t){S.tasks[t.id]={...S.tasks[t.id],done:true};putTask(t.id,S.tasks[t.id])}
- }
- saveProg();boardPush();
+ L.rankUp=endGame(L.gain,true,()=>{
+  if(L.mode==='round'){S.rounds=(S.rounds||0)+1;PD.rounds++}
+  if(L.lid){
+   S.done[L.lid]=PD.done[L.lid]=Math.max(S.done[L.lid]||0,L.acc);
+   const t=tasksSorted().find(t=>t.lessonId===L.lid&&!t.done&&t.date<=today());
+   if(t){S.tasks[t.id]={...S.tasks[t.id],done:true};putTask(t.id,S.tasks[t.id])}
+  }
+ });
  L.state='end';drawL();render();
 }
 function quit(){if(X){xClock(false);X=null;dr=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render();return}if(L&&L.state!=='end'&&L.pos>0)saveProg();L=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render()}
@@ -1214,7 +1227,7 @@ function sortAnswer(side){
 function sortEnd(){
  if(!X||X.st==='end')return;
  X.st='end';X.lock=false;X.gain=Math.max(0,Math.min(20,X.ok-X.bad));X.prev=Number(sortBest()[X.id])||0;X.rec=X.ok>X.prev;
- /*SORT-SAVE*/
+ if(X.ok+X.bad)X.rankUp=endGame(X.gain,X.ok>=5,()=>{S.sort=maxMerge(S.sort,{[X.id]:X.ok})});
  drawX();
 }
 function drawX(){
@@ -1246,7 +1259,7 @@ function drawSort(el){
   countUp();return;
  }
  const w=X.st==='wrong';
- const foot=w?`<div class="lf fb no"><div class="lfi"><div class="msg"><h3><i>${I.x}</i>${esc(d.cats[c.a])}</h3><p>${esc(c.ex)}</p></div><button class="btn badb" data-act="scont" data-focus>המשך</button></div></div>`
+ const foot=w?`<div class="lf fb no"><div class="lfi"><div class="msg"><h3><i>${I.x}</i>התשובה: ${esc(d.cats[c.a])}</h3><p>${esc(c.ex)}</p></div><button class="btn badb" data-act="scont" data-focus>המשך</button></div></div>`
  :`<div class="lf"><div class="lfi"><div class="sbtns"><button class="btn sc" data-act="sside" data-v="0">${ARR[0]}${esc(d.cats[0])}</button><button class="btn sc" data-act="sside" data-v="1">${esc(d.cats[1])}${ARR[1]}</button></div></div></div>`;
  el.innerHTML=top+`<div class="lb"><div class="lbi"><div class="sinfo"><span>${I.check.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-4px;color:var(--ok)"')} ${X.ok} נכונים</span><span>רצף: ${X.run}</span></div><div class="qk"><span>${esc(d.ask)}</span></div><div class="sdeck" id="sdeck"><div class="scard${w?' bad shake':''}" id="scard"><span class="stag t0">${esc(d.cats[0])}</span><span class="stag t1">${esc(d.cats[1])}</span><span>${esc(c.s)}</span></div></div></div></div>`+foot;
 }
@@ -1260,7 +1273,7 @@ const caseTag=k=>`<span class="cst c${k}">${k===2?I.star:k===1?I.check:''}${CST[
 function vCases(){
  const list=CASES.filter(c=>(CF.c==='all'||deckSub(c.course)===CF.c)&&(CF.s==='all'||caseSt(c.id)===Number(CF.s)));
  const seg=(k,o,l)=>`<div class="seg" role="group" aria-label="${l}">${o.map(([v,t])=>`<button data-act="cfilt" data-k="${k}" data-v="${v}" aria-pressed="${CF[k]===v}">${t}</button>`).join('')}</div>`;
- return `<div class="hstack">${xHead('הבלש','בכל תיק שורה אחת שגויה בפתרון של המתמחה. מצא אותה ותקן.')}<div class="filt">${seg('c',[['all','הכול'],['acc','חשבונאות'],['tax','מיסים']],'סינון לפי קורס')}${seg('s',[['all','כל המצבים'],['0','חדש'],['1','נפתר'],['2','בלי טעות']],'סינון לפי מצב')}</div>
+ return `<div class="hstack">${xHead('הבלש','בכל תיק שורה אחת שגויה בפתרון של המתמחה. מצא אותה ותקן.')}<div class="filt">${seg('c',[['all','הכול'],['acc','חשבונאות'],['tax','מיסים']],'סינון לפי קורס')}${seg('s',[['all','הכול'],['0','חדש'],['1','נפתר'],['2','בלי טעות']],'סינון לפי מצב')}</div>
  <div class="glist">${list.length?list.map(c=>{const k=caseSt(c.id);return `<section class="card gitem s-${deckSub(c.course)}"><div><span class="tagc">${esc(c.topic)}</span><h3>${esc(c.title)}</h3><p><span class="lvl" role="img" aria-label="רמת קושי ${c.lvl} מתוך 3">${'●'.repeat(c.lvl)}${'○'.repeat(3-c.lvl)}</span> · ${caseTag(k)}</p></div><button class="btn${k?'':' pri'}" data-act="copen" data-v="${esc(c.id)}" aria-label="${k?'שחק שוב':'פתח תיק'}: ${esc(c.title)}">${k?'שוב':'פתח'}</button></section>`}).join(''):`<div class="empty">${mascot()}<p>אין תיקים שמתאימים לסינון הזה.</p></div>`}</div></div>`;
 }
 function caseOpen(id){if(!caseOf(id))return;X={g:'case',id,st:'a',sel:-1,no:[],err:0,rev:false,ord:shuffle([0,1,2])};drawX();$('#les .lb').scrollTop=0}
@@ -1281,7 +1294,8 @@ function caseEnd(){
  if(!X||X.st==='end')return;
  const was=caseSt(X.id);X.st='end';X.res=X.rev?0:X.err?1:2;X.was=was;
  X.gain=X.rev?0:was?3:X.err?8:15;
- /*CASE-SAVE*/
+ // תיק שהתשובה בו נחשפה לא נחשב פתור, ולכן לא משנה דבר
+ if(!X.rev)X.rankUp=endGame(X.gain,true,()=>{S.cases=maxMerge(S.cases,{[X.id]:X.res})});
  drawX();$('#les .lb').scrollTop=0;
 }
 function drawCase(el){
@@ -1302,7 +1316,7 @@ function drawCase(el){
  const fixes=B?`<div class="opts cl">${X.ord.map((i,n)=>{let k='opt',x='';if(X.no.includes(i)){k+=' no';x=ic(0)}else if(X.sel===i)k+=' sel';return `<button class="${k}" data-act="cpick" data-v="${i}" ${X.no.includes(i)?'disabled':''} aria-pressed="${X.sel===i}"><kbd>${['א','ב','ג'][n]}</kbd><span>${esc(c.fix[i])}</span>${x}</button>`}).join('')}</div>`:'';
  const hint=X.no.length&&X.st!=='a2'?`<p class="hintt" role="status">💡 ${X.st==='a'?'השורה הזו נכונה. ':'זה לא התיקון. '}${esc(X.st==='a'?c.h1:c.h2)}</p>`:'';
  const foot=X.st==='a2'?`<div class="lf fb no"><div class="lfi"><div class="msg"><h3><i>${I.x}</i>זו השורה: ${c.bad+1}</h3><p>${esc(c.lines[c.bad])}</p></div><button class="btn badb" data-act="cnext" data-focus>לתיקון</button></div></div>`
- :`<div class="lf"><div class="lfi"><div class="msg muted small">${X.no.length?'נשאר ניסיון אחד':'יש 2 ניסיונות'}</div><button class="btn pri" data-act="ccheck" ${X.sel<0?'disabled':''}>${B?'זה התיקון':'זו השורה השגויה'}</button></div></div>`;
+ :`<div class="lf"><div class="lfi"><div class="msg muted small tryc">${X.no.length?'נשאר ניסיון אחד':'יש 2 ניסיונות'}</div><button class="btn pri" data-act="ccheck" ${X.sel<0?'disabled':''}>${B?'זה התיקון':'זו השורה השגויה'}</button></div></div>`;
  el.innerHTML=top+`<div class="lb"><div class="lbi">${B?`<div class="story"><b>השורה השגויה</b>${esc(c.lines[c.bad])}</div><p class="qq" style="margin-bottom:12px">מה התיקון הנכון?</p>${hint}${fixes}<details class="sp" style="margin-top:18px"><summary style="min-height:44px"><b class="pr" style="margin:0;display:block">הסיפור והפתרון המלא</b></summary>${story}${lines}</details>`:`${story}<p class="qq" style="margin-bottom:12px">הפתרון של המתמחה. איזו שורה שגויה?</p>${hint}${lines}`}</div></div>`+foot;
 }
 /* החלקה: רק תנועה אופקית ברורה מזיזה את הכרטיס, ותנועה אנכית נשארת גלילה */
@@ -1439,7 +1453,7 @@ async function connect(){
   if(s.exists&&!(RO&&(S.xp||S.rounds))){if(sure&&!s.metadata.hasPendingWrites)lastR=s.data();applyProg(s.data())}
   if(sure)cloudP=true;
   const upd=first&&applyRetro()&&S.xp>0;if(upd)BD.due=true;
-  if(first&&!RO){const has=upd||PD.xp||PD.rounds||Object.keys(PD.qs).length;if(has||(!s.exists&&!S.synced&&(S.xp||S.rounds)))saveProg()}
+  if(first&&!RO){const has=upd||PD.xp||PD.extra||PD.rounds||Object.keys(PD.qs).length;if(has||(!s.exists&&!S.synced&&(S.xp||S.rounds)))saveProg()}
   saveLocal();render();
   if(BD.due)boardPush();
  },err);
