@@ -177,7 +177,7 @@ p.sask{font-size:19px;margin:0 0 14px}
 .lfi .sbtns .btn{min-width:0;margin:0;min-height:68px;font-size:18px;padding:6px 8px;line-height:1.2}
 .sbtns .btn svg{width:20px;height:20px}
 .sready{text-align:center;display:grid;gap:14px;justify-items:center;padding-top:4vh}
-.sready svg{width:110px;height:110px}.sready h2{font-size:28px}.sready p{margin:0}
+.sready>svg{width:110px;height:110px}.sready.slead{padding-top:0;gap:10px}.sready.slead>svg{width:72px;height:72px}.sready h2{font-size:28px}.sready p{margin:0}
 /* הבלש */
 .lfi .msg.tryc{flex:1 1 90px}
 .filt{display:grid;gap:8px}.filt .seg button{min-height:44px;padding:4px 6px;font-size:14px}
@@ -343,6 +343,7 @@ p.sask{font-size:19px;margin:0 0 14px}
 .mist summary .tg{margin-inline-start:auto;color:var(--acc);font-weight:700;font-size:15px}
 .mist summary .tg::before{content:"הצג"}
 .mist[open] summary .tg::before{content:"הסתר"}
+.mist.all summary i{background:var(--scl)!important;color:var(--sc)!important;font-size:14px;font-weight:800}
 .mist summary i{width:28px;height:28px;border-radius:50%;background:var(--badbg);color:var(--bad);display:grid;place-items:center;font-style:normal}
 .mi{border-top:1px solid var(--line);padding:14px 18px}
 .mi .mq{font-weight:700;margin:0 0 8px}
@@ -761,7 +762,7 @@ function vHub(){
  <div class="pbar"><i style="width:${pc}%"></i></div><p class="muted small" style="margin:0">${nx?`${fmtN(xp)} נקודות · עוד ${fmtN(nx.x-xp)} לדרגה "${esc(nx.n)}"`:`${fmtN(xp)} נקודות · הגעת לדרגה הגבוהה ביותר!`}</p>
  <div class="hrow"><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="ranks"><span>🏅 דרגות</span><small>הסולם המלא</small></button></div></section>
  ${gcard('path','var(--acc)','המסלול','שאלות מכל החומר, משחק אחרי משחק.',hasQ?`המשחק הנוכחי: ${n} · ${esc(roundPlan(n).label)}`:'עדיין אין חומר',hasQ)}
- ${DECKS.length?gcard('sort','#ffb000','מיון מהיר','60 שניות, מצבים מכל הנושאים. מחליקים כל אחד לצד הנכון.',sortStat(),true,'sstart'):''}
+ ${DECKS.length?gcard('sort','#ffb000','מיון מהיר','90 שניות, מצבים מכל הנושאים. מחליקים כל אחד לצד הנכון.',sortStat(),true,'sstart'):''}
  ${CASES.length?gcard('cases','var(--tax)','הבלש','מוצאים את השורה השגויה בפתרון של המתמחה, ומתקנים.',`${CASES.filter(c=>caseSt(c.id)).length} מתוך ${CASES.length} תיקים נפתרו`):''}
  </div>`;
 }
@@ -781,7 +782,7 @@ const cleanNick=t=>String(t??'').replace(/[\p{C}\p{Zl}\p{Zp}]/gu,'').replace(/\s
 const num0=v=>Math.min(1e9,Math.max(0,Math.floor(Number(v))||0));
 function boardRow(id,x){
  const l=String(x.last||''),alive=!l||l>=addD(today(),-1);
- return{id,nick:[...cleanNick(x.nick)].slice(0,16).join('')||'ללא כינוי',total:num0(x.totalXp),streak:alive?num0(x.streak):0};
+ return{id,nick:[...cleanNick(x.nick)].slice(0,16).join('')||'ללא כינוי',total:num0(x.totalXp),streak:alive?num0(x.streak):0,sort:num0(x.sort)};
 }
 function boardRows(){
  const a=(BD.rows||[]).map(([id,x])=>boardRow(id,x)).sort((a,b)=>b.total-a.total||b.streak-a.streak||(a.id<b.id?-1:1));
@@ -789,7 +790,7 @@ function boardRows(){
  return a;
 }
 const myRaw=()=>{const r=BD.me&&(BD.rows||[]).find(([id])=>id===BD.me);return r?r[1]:null};
-const boardBody=nick=>({nick,totalXp:S.xp||0,streak:streakNow(),last:S.last||''});
+const boardBody=nick=>({nick,totalXp:S.xp||0,streak:streakNow(),last:S.last||'',sort:sortBest()});
 let bchain=Promise.resolve();
 // סוף משחק: מעדכן רק שורה שכבר קיימת. אם הנתונים עוד לא נטענו, העדכון ממתין להם
 function boardPush(){
@@ -819,6 +820,7 @@ const boardSig=()=>[BD.st,BD.no,BD.sure,cloudP,!!myRaw(),myRaw()&&myRaw().nick].
 function boardDraw(force){
  const l=$('#bdlist');if(l)l.innerHTML=boardList();
  const t=$('#bdtop');if(t)t.textContent=boardPlaceTxt();
+ const sl=$('#sblist');if(sl)sl.innerHTML=sortList();
  const p=$('#bdplace');if(p)p.textContent=boardPlace();
  if(l&&(force||bsig!==boardSig()))render();
 }
@@ -827,7 +829,7 @@ function vBoard(){
  bsig=boardSig();
  const me=myRaw(),off=BD.st==='off'&&!BD.rows;
  const form=`<form id="bdf" class="bdf"><label for="bd-nick">${me?'כינוי חדש':'בחר כינוי'}<input class="in" id="bd-nick" autocomplete="off" maxlength="40" placeholder="2–16 תווים" value="${esc(BD.draft??(me?me.nick:''))}"></label>
-  ${me?'':'<p class="muted small">מה כולם יראו: הכינוי, סך הנקודות, הדרגה והרצף. נשמר גם תאריך המשחק האחרון, כדי לדעת אם הרצף עדיין בתוקף. הטעויות והמשימות שלך לא נחשפות. ההצטרפות היא רק מבחירה, ואחריה אפשר לשנות כינוי אבל לא לצאת מהדירוג.</p>'}
+  ${me?'':'<p class="muted small">מה כולם יראו: הכינוי, סך הנקודות, הדרגה, הרצף והשיא במיון מהיר. נשמר גם תאריך המשחק האחרון, כדי לדעת אם הרצף עדיין בתוקף. הטעויות והמשימות שלך לא נחשפות. ההצטרפות היא רק מבחירה, ואחריה אפשר לשנות כינוי אבל לא לצאת מהדירוג.</p>'}
   <div class="row"><button class="btn pri" ${BD.sure&&cloudP&&!BD.busy?'':'disabled'}>${me?'שמור כינוי':'הצטרף לדירוג'}</button>${me?'<button type="button" class="btn" data-act="bdcancel">ביטול</button>':''}</div></form>`;
  const note=BD.no?`<p>${NOWRITE}</p>`:'';
  return `<div class="hstack"><div class="ch" style="margin:0"><h2>דירוג</h2>${backBtn()}</div>
@@ -850,6 +852,8 @@ function boardConnect(d,id){
   if(s.metadata.fromCache&&s.empty)return;
   clearTimeout(t);BD.st='ok';BD.rows=s.docs.map(x=>[x.id,x.data()||{}]);
   if(!s.metadata.fromCache)BD.sure=true;
+  // שיא שנקבע לפני שהשיאים הוצגו לכולם: מעדכנים פעם אחת
+  if(BD.sure&&!BD.synced&&cloudP){BD.synced=true;const r=myRaw();if(r&&sortBest()>num0(r.sort))BD.due=true}
   if(BD.due)boardPush();
   boardDraw();
  },()=>{clearTimeout(t);BD.st='off';BD.sure=false;boardDraw()});
@@ -1181,16 +1185,28 @@ function quit(){if(X){xClock(false);X=null;dr=null;$('#les').hidden=true;$('#les
 /* ---------- מיון מהיר ---------- */
 // X הוא המשחק הפתוח מבין המשחקים החדשים. הוא מוצג באותו מסך מלא של המסלול (#les)
 let X=null,xTimer=0,xLast=0;
-const SORTMS=60000,ARR=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
+const SORTMS=90000,ARR=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
 // כל הכרטיסים מכל הנושאים יחד. SQ – הכרטיסים שעוד לא הוצגו, כדי שגם במשחק הבא לא יחזרו עד שהכול נגמר
 const SCARDS=DECKS.flatMap(d=>d.cards.map(c=>({...c,d})));
 let SQ=[];
 const deckSub=c=>subOf(C.find(x=>x.id===c));
 const sortBest=()=>Math.max(0,...Object.values(S.sort||{}).map(Number));
 function sortStat(){const b=sortBest();return b?`שיא אישי: ${b} נכונים`:'עדיין אין שיא'}
+// השיאים של כל מי שבדירוג ושיחק במיון מהיר
+function sortList(){
+ if(!BD.rows)return `<p class="muted" style="padding:12px 0;margin:0">${BD.st==='load'?'טוען את השיאים...':'השיאים של שאר השחקנים לא זמינים כרגע.'}</p>`;
+ const a=boardRows().filter(r=>r.sort>0).sort((x,y)=>y.sort-x.sort||y.total-x.total||(x.id<y.id?-1:1));
+ a.forEach((r,i)=>{const p=a[i-1];r.pl=p&&p.sort===r.sort?p.pl:i+1});
+ return a.length?a.map(r=>`<div class="rki bdr${r.id===BD.me?' cur':''}${r.pl<=3?' t'+r.pl:''}"><span class="rkn">${r.pl}</span><div><b><bdi>${esc(r.nick)}</bdi>${r.id===BD.me?' (אני)':''}</b></div><span class="bdx">${fmtN(r.sort)}<small>נכונים</small></span></div>`).join(''):'<p class="muted" style="padding:12px 0;margin:0">עדיין אף אחד לא קבע שיא. תהיה הראשון!</p>';
+}
+function sortNote(){
+ const b=sortBest(),mine=b?`השיא שלך: ${b} נכונים. `:'';
+ if(myRaw())return BD.no?mine+NOWRITE+'.':mine+'השיא שלך מוצג כאן לכל השחקנים.';
+ return mine+(BD.no?NOWRITE+'.':BD.st==='off'?'':'כדי להופיע כאן צריך להצטרף לדירוג, במסך "דירוג".');
+}
 const xHead=(t,sub)=>`<div class="ch" style="margin:0"><h2>${t}</h2><button class="btn sm" data-act="gview" data-v="hub">חזרה למשחקים</button></div><p class="muted" style="margin:-8px 0 0">${sub}</p>`;
 function sortDeal(last){const q=shuffle(SCARDS.map((_,i)=>i));if(q.length>1&&q[0]===last)q.push(q.shift());return q}
-function sortStart(){if(!SCARDS.length)return;if(!SQ.length)SQ=sortDeal(-1);X={g:'sort',id:'mix',q:SQ.slice(),left:SORTMS,ok:0,bad:0,run:0,best:0,miss:[],st:'ready'};drawX()}
+function sortStart(){if(!SCARDS.length)return;if(!SQ.length)SQ=sortDeal(-1);X={g:'sort',id:'mix',q:SQ.slice(),left:SORTMS,ok:0,bad:0,run:0,best:0,miss:[],log:[],st:'ready'};drawX()}
 function xClock(on){
  clearInterval(xTimer);xTimer=0;
  if(on){xLast=performance.now();xTimer=setInterval(xTick,100)}
@@ -1213,12 +1229,12 @@ function sortAnswer(side){
  if(!X||X.g!=='sort'||X.st!=='play'||X.lock)return;
  const i=X.q[0],c=SCARDS[i];
  if(side===c.a){
-  X.ok++;X.run++;X.best=Math.max(X.best,X.run);X.lock=true;
+  X.log.push([i,1]);X.ok++;X.run++;X.best=Math.max(X.best,X.run);X.lock=true;
   const el=$('#scard');if(el){el.classList.remove('drag');el.style.transform='';el.classList.add('out'+side)}
   const me=X;setTimeout(()=>{if(X!==me||X.st!=='play'){return}X.lock=false;sortNext();drawX()},reduce()?0:200);
  }else{
   xTick();if(X.st!=='play')return;
-  xClock(false);X.bad++;X.run=0;if(!X.miss.includes(i))X.miss.push(i);X.st='wrong';drawX();
+  xClock(false);X.log.push([i,0]);X.bad++;X.run=0;if(!X.miss.includes(i))X.miss.push(i);X.st='wrong';drawX();
  }
 }
 function sortEnd(){
@@ -1234,6 +1250,7 @@ function drawX(){
  el.dataset.k=nk;if(k===nk){const n=el.querySelector('.lb');if(n)n.scrollTop=y}
  const f=el.querySelector('[data-focus]');if(f)f.focus({preventScroll:true});
 }
+const LI=k=>`<svg style="width:16px;height:16px;vertical-align:-3px;color:var(--${k?'okd':'bad'})" ${(k?I.check:I.x).slice(5)}`;
 const xMist=list=>list.length?`<details class="mist"><summary><i>!</i>${list.length===1?'טעות אחת':`${list.length} טעויות`}<span class="tg"></span></summary>${list.join('')}</details>`:'';
 function xEnd(head,sub,tiles,extra,btns,win){
  return `<div class="lb"><div class="lbi end${win?' win':''}">${mascot(win?'happy':'sad')}<h2>${head}</h2><p class="muted">${sub}</p>${X.rankUp?`<div class="rkup">🏅 עלית דרגה! עכשיו אתה <b>${esc(X.rankUp)}</b></div>`:''}${tiles}${extra}</div></div><div class="lf"><div class="lfi">${btns}</div></div>`;
@@ -1245,13 +1262,14 @@ function drawSort(el){
  const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה">${I.x}</button><div class="bar tb" aria-hidden="true"><i id="sbar" style="width:${X.left/SORTMS*100}%"></i></div><span class="stime${s<=10?' low':''}" id="stime" role="timer" aria-live="off">${s}</span></div>`;
  if(X.st==='ready'||X.st==='pause'){
   const r=X.st==='ready';
-  el.innerHTML=top+`<div class="lb"><div class="lbi sready">${GI.sort}<h2>${r?'מיון מהיר':'המשחק בהפסקה'}</h2><p>${r?'60 שניות של מצבים מכל הנושאים, בחשבונאות ובמיסים. השאלה והכפתורים מתחלפים בכל כרטיס, אז שים לב אליהם.':'השעון עצור. ממשיכים מאותה נקודה.'}</p><p class="muted small">מחליקים את הכרטיס ימינה או שמאלה, או לוחצים על הכפתורים. במחשב אפשר גם בחצי המקלדת.</p></div></div><div class="lf"><div class="lfi"><button class="btn pri wide" data-act="splay" data-focus>${r?'התחל':'המשך'}</button></div></div>`;
+  el.innerHTML=top+`<div class="lb"><div class="lbi sready${r?' slead':''}">${GI.sort}<h2>${r?'מיון מהיר':'המשחק בהפסקה'}</h2><p>${r?'90 שניות של מצבים מכל הנושאים. השאלה והכפתורים מתחלפים בכל כרטיס.':'השעון עצור. ממשיכים מאותה נקודה.'}</p>${r?`<section class="card rkl" style="width:100%;text-align:start"><h3 style="margin:8px 0 2px">השיאים של כולם</h3><div id="sblist">${sortList()}</div></section><p class="muted small">${sortNote()}</p>`:''}<p class="muted small">מחליקים את הכרטיס ימינה או שמאלה, או לוחצים על הכפתורים. במחשב אפשר גם בחצי המקלדת.</p></div></div><div class="lf"><div class="lfi"><button class="btn pri wide" data-act="splay" data-focus>${r?'התחל':'המשך'}</button></div></div>`;
   return;
  }
  if(X.st==='end'){
   const n=X.ok+X.bad,acc=n?Math.round(X.ok/n*100):0;
   const tiles=`<div class="tiles">${tile('var(--ok)','','נכונים',I.check,X.ok)}${tile('var(--sc)','--tk:var(--onsc)','דיוק',I.target,acc,'','%')}${tile('var(--fire)','','רצף הכי ארוך',I.star,X.best)}</div><p><b>${I.bolt.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} ${X.gain?'+'+X.gain+' נקודות':'בלי נקודות הפעם'}</b> · ${X.rec?'שיא אישי חדש!':`שיא אישי: ${Math.max(X.prev,X.ok)}`}</p>${X.ok<5?'<p class="muted small">כדי לשמור על הרצף היומי צריך לפחות 5 תשובות נכונות.</p>':''}`;
-  const mist=xMist(X.miss.map(i=>{const k=SCARDS[i];return `<div class="mi"><p class="mx" style="margin:0">${esc(k.d.ask)}</p><p class="mq">${esc(k.s)}</p><div class="ma ok"><b>התשובה הנכונה:</b> ${esc(k.d.cats[k.a])}</div><p class="mx">${esc(k.ex)}</p></div>`}));
+  const item=([i,ok])=>{const k=SCARDS[i],g=ok?k.a:1-k.a;return `<div class="mi"><p class="mx" style="margin:0">${esc(k.d.ask)}</p><p class="mq">${esc(k.s)}</p>${ok?'':`<div class="ma no">${LI(0)} <b>עניתי:</b> ${esc(k.d.cats[g])}</div>`}<div class="ma ok">${LI(1)} <b>${ok?'עניתי נכון:':'התשובה הנכונה:'}</b> ${esc(k.d.cats[k.a])}</div><p class="mx">${esc(k.ex)}</p></div>`};
+  const mist=xMist(X.log.filter(x=>!x[1]).map(item))+(X.log.length?`<details class="mist all"><summary><i>${X.log.length}</i>כל השאלות שענית עליהן<span class="tg"></span></summary>${X.log.map(item).join('')}</details>`:'');
   el.innerHTML=(X.rec&&X.ok>4?confetti():'')+top+xEnd(X.rec?'שיא חדש!':'נגמר הזמן!','מיון מהיר',tiles,mist,`<button class="btn" data-act="sstart">שוב</button><button class="btn pri" data-act="quit" data-focus>סיום</button>`,X.ok>=5);
   countUp();return;
  }
@@ -1452,6 +1470,7 @@ async function connect(){
   const upd=first&&applyRetro()&&S.xp>0;if(upd)BD.due=true;
   if(first&&!RO){const has=upd||PD.xp||PD.extra||PD.rounds||Object.keys(PD.qs).length;if(has||(!s.exists&&!S.synced&&(S.xp||S.rounds)))saveProg()}
   saveLocal();render();
+  if(BD.sure&&!BD.synced){BD.synced=true;const r=myRaw();if(r&&sortBest()>num0(r.sort))BD.due=true}
   if(BD.due)boardPush();
  },err);
  db.collection(P.tasks).onSnapshot(s=>{
@@ -1471,7 +1490,7 @@ async function connect(){
 
 function start(data){
  if(data&&data.L&&data.L.queue&&data.L.queue.every(x=>LES[x[0]]&&LES[x[0]].qs[x[1]]))L=data.L;
- if(data&&data.X&&data.X.g==='sort'&&data.X.q.every(i=>SCARDS[i]))X=data.X;
+ if(data&&data.X&&data.X.g==='sort'&&data.X.log&&data.X.q.every(i=>SCARDS[i]))X=data.X;
  if(data&&data.X&&data.X.g==='case'&&caseOf(data.X.id))X=data.X;
  route();
  if(L)drawL();else if(X)drawX();
