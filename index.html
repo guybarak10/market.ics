@@ -187,8 +187,10 @@ p.sask{font-size:19px;margin:0 0 14px}
 @media(max-height:700px){.sdeck{min-height:190px}.scard{font-size:19px;padding:38px 16px 18px}.shp{margin:16px 0 14px}.shp i{width:50px;height:50px}}
 /* הבלש */
 .lfi .msg.tryc{flex:1 1 90px}
-.filt{display:grid;gap:8px}.filt .seg button{min-height:44px;padding:4px 6px;font-size:14px}
 .lvl{letter-spacing:2px}.cst{display:inline-flex;align-items:center;gap:4px;font-weight:700}.cst svg{width:16px;height:16px}
+.cst.cx{color:var(--mute)}.stl{list-style:none;margin:8px 0 0;padding:0;grid-column:1/-1}
+.stl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.card>.stl{margin:0}.card>.stl:only-child li:first-child{border-top:0}
+.stl .cst{white-space:nowrap}
 .cst.c1{color:var(--ok)}.cst.c2{color:light-dark(#8a6800,#ffd84d)}
 .story{background:var(--paper);border:2px solid var(--line2);border-radius:18px;padding:14px 16px;margin:0 0 16px;font-size:17px}
 .story b{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
@@ -753,7 +755,8 @@ function vProgress(){
 const backBtn=()=>`<button class="btn sm" data-act="gview" data-v="${GVB}">${GVB==='path'?'חזרה למסלול':'חזרה למשחקים'}</button>`;
 const BACKI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* ---------- מסך בחירת המשחק ---------- */
-const DECKS=window.SORT||[],CASES=window.CASES||[];
+const CASES_BY=id=>(window.CASES||[]).some(c=>c.id===id);
+const DECKS=window.SORT||[],CASES=window.CASES||[],STAGES=(window.CASE_STAGES||[]).map(s=>s.filter(id=>CASES_BY(id)));
 const GI={
  path:'<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M22 70C70 66 66 46 40 44S20 24 60 16" fill="none" stroke="var(--line2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/><circle cx="22" cy="68" r="11" fill="var(--acc)"/><path d="m17 68 4 4 7-8" fill="none" stroke="var(--onsc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="44" r="11" fill="var(--tax)"/><path d="m37 44 4 4 7-8" fill="none" stroke="var(--onsc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="18" r="14" fill="#ffe600" stroke="#d4bd00" stroke-width="2"/><path d="m62 10 2.4 5 5.5.7-4 3.8 1 5.4-4.9-2.7-4.9 2.7 1-5.4-4-3.8 5.5-.7z" fill="#1c2230"/></svg>',
  sort:'<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="8" y="24" width="30" height="42" rx="6" fill="var(--bad)" opacity=".25" transform="rotate(-14 23 45)"/><rect x="46" y="24" width="30" height="42" rx="6" fill="var(--ok)" opacity=".3" transform="rotate(14 61 45)"/><rect x="25" y="16" width="34" height="48" rx="7" fill="#ffe600" stroke="#1c2230" stroke-width="3"/><path d="M33 30h18M33 38h18M33 46h11" stroke="#1c2230" stroke-width="3" stroke-linecap="round"/><path d="M12 76h16m-16 0 5-4m-5 4 5 4M72 76H56m16 0-5-4m5 4-5 4" stroke="var(--mute)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -770,7 +773,7 @@ function vHub(){
  <div class="hrow"><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="ranks"><span>🏅 דרגות</span><small>הסולם המלא</small></button></div></section>
  ${gcard('path','var(--acc)','המסלול','שאלות מכל החומר, משחק אחרי משחק.',hasQ?`המשחק הנוכחי: ${n} · ${esc(roundPlan(n).label)}`:'עדיין אין חומר',hasQ)}
  ${DECKS.length?gcard('sort','#ffb000','מיון מהיר','90 שניות ו-3 לבבות. מחליקים כל מצב לצד הנכון.',sortStat(),true,'sstart'):''}
- ${CASES.length?gcard('cases','var(--tax)','הבלש','מוצאים את השורה השגויה בפתרון של המתמחה, ומתקנים.',`${CASES.filter(c=>caseSt(c.id)).length} מתוך ${CASES.length} תיקים נפתרו`):''}
+ ${CASES.length?gcard('cases','var(--tax)','הבלש','3 תיקים בכל שלב. מוצאים את השורה השגויה ומתקנים.',`${stageNext()<0?'כל השלבים הושלמו':'השלב הנוכחי: '+(stageNext()+1)} · ${CASES.filter(c=>caseSt(c.id)).length} מתוך ${CASES.length} תיקים נפתרו`):''}
  </div>`;
 }
 function vRanks(){
@@ -1256,7 +1259,7 @@ function sortEnd(){
 }
 function drawX(){
  const el=$('#les');el.hidden=false;document.body.style.overflow='hidden';
- const lb=el.querySelector('.lb'),y=lb?lb.scrollTop:0,k=el.dataset.k,nk=X.g+X.id+X.st;
+ const lb=el.querySelector('.lb'),y=lb?lb.scrollTop:0,k=el.dataset.k,nk=X.g+X.id+X.st+(X.ri||0);
  if(X.g==='sort')drawSort(el);else drawCase(el);
  el.dataset.k=nk;if(k===nk){const n=el.querySelector('.lb');if(n)n.scrollTop=y}
  const f=el.querySelector('[data-focus]');if(f)f.focus({preventScroll:true});
@@ -1295,16 +1298,23 @@ function drawSort(el){
 // S.cases: 1 – נפתר, 2 – נפתר בלי טעות
 const caseSt=id=>Number((S.cases||{})[id])||0;
 const caseOf=id=>CASES.find(c=>c.id===id);
-let CF={c:'all',s:'all'};
 const CST=['חדש','נפתר','נפתר בלי טעות'];
 const caseTag=k=>`<span class="cst c${k}">${k===2?I.star:k===1?I.check:''}${CST[k]}</span>`;
+const stageDone=n=>STAGES[n].every(id=>caseSt(id));
+const stageNext=()=>STAGES.findIndex((s,n)=>!stageDone(n));
 function vCases(){
- const list=CASES.filter(c=>(CF.c==='all'||deckSub(c.course)===CF.c)&&(CF.s==='all'||caseSt(c.id)===Number(CF.s)));
- const seg=(k,o,l)=>`<div class="seg" role="group" aria-label="${l}">${o.map(([v,t])=>`<button data-act="cfilt" data-k="${k}" data-v="${v}" aria-pressed="${CF[k]===v}">${t}</button>`).join('')}</div>`;
- return `<div class="hstack">${xHead('הבלש','בכל תיק שורה אחת שגויה בפתרון של המתמחה. מצא אותה ותקן.')}<div class="filt">${seg('c',[['all','הכול'],['acc','חשבונאות'],['tax','מיסים']],'סינון לפי קורס')}${seg('s',[['all','הכול'],['0','חדש'],['1','נפתר'],['2','בלי טעות']],'סינון לפי מצב')}</div>
- <div class="glist">${list.length?list.map(c=>{const k=caseSt(c.id);return `<section class="card gitem s-${deckSub(c.course)}"><div><span class="tagc">${esc(c.topic)}</span><h3>${esc(c.title)}</h3><p><span class="lvl" role="img" aria-label="רמת קושי ${c.lvl} מתוך 3">${'●'.repeat(c.lvl)}${'○'.repeat(3-c.lvl)}</span> · ${caseTag(k)}</p></div><button class="btn${k?'':' pri'}" data-act="copen" data-v="${esc(c.id)}" aria-label="${k?'שחק שוב':'פתח תיק'}: ${esc(c.title)}">${k?'שוב':'פתח'}</button></section>`}).join(''):`<div class="empty">${mascot()}<p>אין תיקים שמתאימים לסינון הזה.</p></div>`}</div></div>`;
+ const nx=stageNext();
+ return `<div class="hstack">${xHead('הבלש','בכל שלב 3 תיקים. בכל תיק יש 2 ניסיונות למצוא את השורה השגויה בפתרון של המתמחה, ואז בוחרים מה התיקון.')}
+ <div class="glist">${STAGES.map((ids,n)=>{const cs=ids.map(caseOf),ok=cs.filter(c=>caseSt(c.id)).length,done=ok===cs.length,lv=Math.max(...cs.map(c=>c.lvl));
+  return `<section class="card gitem stg${n===nx?' next':''}" style="--sc:${done?'var(--ok)':n===nx?'var(--y)':'var(--line2)'}"><div><h3>שלב ${n+1}</h3><p><span class="lvl" role="img" aria-label="רמת קושי ${lv} מתוך 3">${'●'.repeat(lv)}${'○'.repeat(3-lv)}</span> · ${ok} מתוך ${cs.length} נפתרו</p></div><button class="btn${done?'':' pri'}" data-act="copen" data-v="${n}" aria-label="${done?'שחק שוב':ok?'המשך':'שחק'}: שלב ${n+1}">${done?'שוב':ok?'המשך':'שחק'}</button><ul class="stl">${cs.map(c=>`<li><span>${esc(c.topic)}</span>${caseTag(caseSt(c.id))}</li>`).join('')}</ul></section>`}).join('')}</div></div>`;
 }
-function caseOpen(id){if(!caseOf(id))return;X={g:'case',id,st:'a',sel:-1,no:[],err:0,rev:false,ord:shuffle([0,1,2])};drawX();$('#les .lb').scrollTop=0}
+// שלב שהתחיל ולא הושלם ממשיך רק עם התיקים שעוד לא נפתרו. שלב שהושלם משוחק שוב במלואו
+function caseStart(n){
+ const ids=STAGES[n];if(!ids)return;const left=ids.filter(id=>!caseSt(id));
+ X={g:'case',stage:n,run:left.length?left:ids.slice(),ri:0,out:[]};caseLoad();
+}
+function caseLoad(){Object.assign(X,{id:X.run[X.ri],st:'a',sel:-1,no:[],err:0,rev:false,rankUp:'',ord:shuffle([0,1,2])});drawX();$('#les .lb').scrollTop=0}
+function caseGo(){if(!X||X.st!=='end')return;if(X.ri+1<X.run.length){X.ri++;caseLoad()}else{X.st='sum';X.rankUp='';drawX();$('#les .lb').scrollTop=0}}
 // st: a – חיפוש השורה, a2 – השורה נחשפה, b – בחירת תיקון, end – סיום
 function caseCheck(){
  if(!X||X.g!=='case'||X.sel<0)return;
@@ -1324,20 +1334,27 @@ function caseEnd(){
  X.gain=X.rev?0:was?3:X.err?8:15;
  // תיק שהתשובה בו נחשפה לא נחשב פתור, ולכן לא משנה דבר
  if(!X.rev)X.rankUp=endGame(X.gain,true,()=>{S.cases=maxMerge(S.cases,{[X.id]:X.res})});
+ X.out.push({id:X.id,res:X.res,gain:X.gain});
  drawX();$('#les .lb').scrollTop=0;
 }
 function drawCase(el){
  const c=caseOf(X.id),end=X.st==='end',B=X.st==='b',ic=k=>`<span class="ic">${k?I.check:I.x}</span>`;
  el.className='s-'+deckSub(c.course);
- const step=X.st==='a'?0:end?100:50;
- const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה">${I.x}</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${step}"><i style="width:${Math.max(4,step)}%"></i></div><span class="qleft">${end?'סוף':B||X.st==='a2'?'שלב 2 מתוך 2':'שלב 1 מתוך 2'}</span></div>`;
+ const N=X.run.length,sum=X.st==='sum',step=sum?100:Math.round((X.ri+(X.st==='a'?0:end?1:.5))/N*100);
+ const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה">${I.x}</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${step}"><i style="width:${Math.max(4,step)}%"></i></div><span class="qleft">${sum?`שלב ${X.stage+1}`:`תיק ${X.ri+1} מתוך ${N}`}</span></div>`;
  const story=`<div class="story"><b>תיק: ${esc(c.title)}</b>${esc(c.story)}</div>`;
  const known=X.st!=='a';
+ if(sum){
+  const ok=X.out.filter(o=>o.res).length,pts=X.out.reduce((s,o)=>s+o.gain,0),done=stageDone(X.stage),nx=stageNext();
+  const tiles=`<div class="tiles">${tile('#e0a800','--tk:#1c2230','נקודות',I.bolt,pts,'+')}${tile('var(--ok)','','נפתרו',I.check,ok)}${tile('var(--fire)','','בלי טעות',I.star,X.out.filter(o=>o.res===2).length)}</div>`;
+  const rows=`<section class="card" style="text-align:start;padding:8px 16px"><ul class="stl">${X.out.map(o=>`<li><span>${esc(caseOf(o.id).title)}</span>${o.res?caseTag(o.res):`<span class="cst cx">${I.x}התשובה נחשפה</span>`}</li>`).join('')}</ul></section>`;
+  el.innerHTML=(done&&ok===X.out.length?confetti():'')+top+xEnd(done?`שלב ${X.stage+1} הושלם!`:`סוף שלב ${X.stage+1}`,done?'כל שלושת התיקים נפתרו.':'תיק שהתשובה בו נחשפה נשאר פתוח, ואפשר לנסות אותו שוב.',tiles,rows,`${!done?`<button class="btn" data-act="copen" data-v="${X.stage}">נסה שוב</button>`:nx>=0?`<button class="btn" data-act="copen" data-v="${nx}">לשלב ${nx+1}</button>`:''}<button class="btn pri" data-act="quit" data-focus>לשלבים</button>`,ok>0);
+  countUp();return;
+ }
  if(end){
-  const nx=CASES.find(k=>k.id!==c.id&&!caseSt(k.id)&&(CF.c==='all'||deckSub(k.course)===CF.c));
   const body=`<div class="story" style="text-align:start"><b>השורה השגויה</b>${esc(c.lines[c.bad])}</div><div class="mi" style="border:0;text-align:start;padding:0"><div class="ma ok" style="font-size:16px"><b>התיקון:</b> ${esc(c.fix[0])}</div><p class="mx" style="font-size:15px">${esc(c.ex)}</p></div>`;
-  const pts=X.rev?'התשובה נחשפה, ולכן אין נקודות הפעם. אפשר לנסות שוב.':`${I.bolt.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} <b>+${X.gain} נקודות</b>${X.was?' · תיק שכבר נפתר':''}`;
-  el.innerHTML=(X.res===2?confetti():'')+top+xEnd(X.rev?'התיק נשאר פתוח':X.res===2?'התיק נפתר בלי טעות!':'התיק נפתר!',pts,'',body,`${X.rev?`<button class="btn" data-act="copen" data-v="${esc(c.id)}">נסה שוב</button>`:nx?`<button class="btn" data-act="copen" data-v="${esc(nx.id)}">לתיק הבא</button>`:''}<button class="btn pri" data-act="quit" data-focus>לרשימת התיקים</button>`,!X.rev);
+  const pts=X.rev?'התשובה נחשפה, ולכן אין נקודות על התיק הזה.':`${I.bolt.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} <b>+${X.gain} נקודות</b>${X.was?' · תיק שכבר נפתר':''}`;
+  el.innerHTML=(X.res===2?confetti():'')+top+xEnd(X.rev?'התיק נשאר פתוח':X.res===2?'התיק נפתר בלי טעות!':'התיק נפתר!',pts,'',body,`<button class="btn pri" data-act="cgo" data-focus>${X.ri+1<N?'לתיק הבא':'לסיכום השלב'}</button>`,!X.rev);
   return;
  }
  const lines=`<div class="opts cl">${c.lines.map((t,i)=>{let k='opt',x='';if(known){if(i===c.bad){k+=' found';x=ic(0)}else k+=' off'}else if(X.no.includes(i)){k+=' off';x=ic(1)}else if(X.sel===i)k+=' sel';return `<button class="${k}" data-act="cpick" data-v="${i}" ${known||X.no.includes(i)?'disabled':''} ${known?'':`aria-pressed="${X.sel===i}"`}><kbd>${i+1}</kbd><span>${esc(t)}</span>${x}</button>`}).join('')}</div>`;
@@ -1383,11 +1400,11 @@ document.addEventListener('click',ev=>{
   case'splay':sortPlay();break;
   case'sside':sortAnswer(Number(v));break;
   case'scont':sortCont();break;
-  case'copen':caseOpen(v);break;
+  case'copen':caseStart(Number(v));break;
+  case'cgo':caseGo();break;
   case'cpick':X.sel=Number(v);drawX();break;
   case'ccheck':caseCheck();break;
   case'cnext':caseNext();break;
-  case'cfilt':CF[b.dataset.k]=v;render();break;
   case'share':shareResult();break;
   case'bdedit':BD.edit=true;BD.draft=null;render();$('#bd-nick')?.focus();break;
   case'bdcancel':BD.edit=false;BD.draft=null;document.activeElement?.blur();render();break;
@@ -1504,7 +1521,7 @@ async function connect(){
 function start(data){
  if(data&&data.L&&data.L.queue&&data.L.queue.every(x=>LES[x[0]]&&LES[x[0]].qs[x[1]]))L=data.L;
  if(data&&data.X&&data.X.g==='sort'&&data.X.log&&data.X.q.every(i=>SCARDS[i]))X=data.X;
- if(data&&data.X&&data.X.g==='case'&&caseOf(data.X.id))X=data.X;
+ if(data&&data.X&&data.X.g==='case'&&data.X.run&&STAGES[data.X.stage]&&caseOf(data.X.id))X=data.X;
  route();
  if(L)drawL();else if(X)drawX();
  connect();
