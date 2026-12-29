@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>לומדים חשבונאות</title>
-<meta name="claude:search" content="אפליקציית לימוד חשבונאות ומיסים בעברית בסגנון משחק: מסלול משחקים מתפתל עם שאלות ידע – בחירה, נכון/לא נכון, התאמת זוגות ובניית פקודות יומן בכרטיס T, עם לבבות, נקודות, רצף ימים וחזרה מרווחת. מצב מיקוד שמכוון את המשחקים לקורס של המבחן הקרוב, מדד מוכנות למבחן וסיכום טעויות בסוף כל משחק. כוללת לוח שנה עם המבחנים והשיעורים מתחנת המידע, מערכת שעות שבועית ומחולל לו״ז לימודים עד המבחן.">
+<meta name="claude:search" content="אפליקציית לימוד חשבונאות ומיסים בעברית בסגנון משחק: מסלול משחקים מתפתל עם שאלות ידע – בחירה, נכון/לא נכון, התאמת זוגות ובניית פקודות יומן בכרטיס T, עם לבבות, נקודות, רצף ימים וחזרה מרווחת. מצב מיקוד שמכוון את המשחקים לקורס של המבחן הקרוב, מדד מוכנות למבחן, סיכום טעויות בסוף כל משחק ודירוג שבועי בין המשתתפים. כוללת לוח שנה עם המבחנים והשיעורים מתחנת המידע, מערכת שעות שבועית ומחולל לו״ז לימודים עד המבחן.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
@@ -40,7 +40,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .brand svg{width:32px;height:32px}
 .stats{display:flex;gap:8px;margin-inline-start:auto}
 .chipst{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 10px;font-weight:800;font-size:15px;box-shadow:var(--sh)}
-.chipst svg{width:20px;height:20px}
+.chipst svg{width:20px;height:20px}.chipst{white-space:nowrap}
 button.chipst{font:inherit;font-weight:800;color:inherit;cursor:pointer}.rkchip{font-size:15px}
 .tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:16px;margin-inline-start:auto}
 .tabs button{display:flex;align-items:center;gap:7px;border:0;background:none;border-radius:12px;min-height:40px;padding:6px 16px;font-weight:700;color:var(--mute)}
@@ -152,8 +152,15 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .pr{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:12px}
 /* games */
 .course{max-width:620px;margin:0 auto}
-.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gbtns .btn{padding:8px 10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gbtns .btn{flex-direction:column;gap:1px;padding:7px 4px;font-size:14px;line-height:1.25;white-space:nowrap}
+.gbtns .btn span{display:flex;align-items:center;gap:5px}.gbtns .btn svg{width:18px;height:18px}
+.gbtns .btn small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500;color:var(--mute)}
+.bdr div b{overflow-wrap:anywhere}.bdr .bdx{flex:none;text-align:center;font-weight:800;font-size:20px;line-height:1.1}.bdr .bdx small{display:block;font-weight:500}
+.bdr.t1 .rkn{background:#ffd23f;color:#1c2230}.bdr.t2 .rkn{background:#cfd6e2;color:#1c2230}.bdr.t3 .rkn{background:#e3a36b;color:#1c2230}
+.bdr.t1 .bdx,.bdr.t2 .bdx,.bdr.t3 .bdx{font-size:23px}
+.bdr.cur small{color:inherit;opacity:.8}
+.bdf{display:grid;gap:12px}.bdf p{margin:0}
 .gtop .foc{flex-direction:column;align-items:stretch}.gtop .sel{flex:none;width:100%}
 .gtop{display:grid;gap:12px;margin-bottom:10px}
 .gtop h2{font-size:24px}
@@ -265,7 +272,7 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .lf.ok h3{color:var(--okd)}.lf.ok h3 i{background:var(--ok)}
 .lf.no h3{color:var(--bad)}.lf.no h3 i{background:var(--bad)}
 .lfi .msg p{margin:6px 0 0;font-size:15px}
-.lfi .btn{min-width:150px;margin-inline-start:auto}
+.lfi .btn{min-width:150px;margin-inline-start:auto}.lfi .btn.shr{min-width:0;padding-inline:14px;margin-inline-start:0}
 .lfi .qhelp{flex-basis:100%}
 .lfi .btn.hintb{min-width:0;margin-inline-start:0;padding-inline:16px}
 .opt.elim{opacity:.35;text-decoration:line-through}
@@ -280,6 +287,7 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .tile span{display:block;background:var(--tc);color:var(--tk,#fff);font-weight:800;font-size:13px;padding:4px}
 .tile b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:28px;font-weight:800;padding:10px 4px;color:var(--tc)}
 .tile b svg{width:24px;height:24px}
+@media(max-width:400px){.hd{gap:8px}.brand{font-size:16px;gap:6px}.stats{gap:5px}.stats .chipst{padding:4px 8px;font-size:14px;gap:3px}.tiles{gap:8px}.tile b{font-size:22px;gap:4px}.tile b svg{width:20px;height:20px}}
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:21}
 .conf i{position:absolute;top:-16px;left:var(--x);width:9px;height:15px;background:var(--c);border-radius:2px;opacity:.9;animation:fall var(--d) cubic-bezier(.3,.6,.6,1) var(--dl) forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(var(--r));opacity:.85}}
@@ -462,7 +470,7 @@ const COURSE_NAMES=[...new Set(SCH.sessions.map(x=>x[3]))];
 
 /* ---------- state & storage ---------- */
 const KEY='acc-study-v1';
-let S={xp:0,done:{},streak:0,last:'',rounds:0,qs:{},exams:{},tasks:{},synced:false};
+let S={xp:0,done:{},streak:0,last:'',rounds:0,qs:{},exams:{},tasks:{},synced:false,week:{start:'',xp:0}};
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object')S={...S,...r}}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // בחירת "תרגל לפי" נשמרת במפתח נפרד, כדי לא לשנות את מבנה S
@@ -492,13 +500,55 @@ const RANKS=[
 ];
 const rankIdx=xp=>{let k=0;RANKS.forEach((r,i)=>{if(xp>=r.x)k=i});return k};
 let warned=false;
-const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{}});
-function put(path,data){
+const weekNow=()=>{const w=S.week,st=weekStart(today());return{start:st,xp:w&&w.start===st?Number(w.xp)||0:0}};
+const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{},week:weekNow()});
+// שינויים שעוד לא הגיעו לענן. נשמרים בנפרד ומתווספים לנתונים מהענן, כדי שמשחק או משימה מלפני החיבור לא יאבדו
+const PKEY='acc-study-pend';
+const PD0=()=>({xp:0,rounds:0,week:null,qs:{},done:{}});
+let PD=PD0(),PT={};
+try{const r=JSON.parse(localStorage.getItem(PKEY));if(r&&r.p){PD={...PD0(),...r.p};PT=r.t||{}}}catch(e){}
+const savePend=()=>{try{localStorage.setItem(PKEY,JSON.stringify({p:PD,t:PT}))}catch(e){}};
+// cloudP/cloudT: הענן כבר ענה פעם אחת. RO: למשתמש אין הרשאת שמירה
+let cloudP=false,cloudT=false,RO=false,OWN=false,lastR=null;
+const denied=e=>!!e&&(e.code==='invalid_argument'||e.code==='not_granted');
+function addWeek(a,b){if(!b)return a;if(!a||!a.start||b.start>a.start)return{...b};return a.start===b.start?{start:a.start,xp:a.xp+b.xp}:a}
+function applyProg(d){
+ const lq=S.qs||{},ll=S.last,ls=S.streak;
+ S.xp=(d.xp||0)+PD.xp;S.rounds=(d.rounds||0)+PD.rounds;
+ S.done={...(d.done||{})};for(const k in PD.done)S.done[k]=Math.max(S.done[k]||0,PD.done[k]);
+ S.qs=JSON.parse(JSON.stringify(d.qs||{}));for(const k in PD.qs)if(lq[k])S.qs[k]=lq[k];
+ S.streak=d.streak||0;S.last=d.last||'';
+ if(PD.xp&&ll>S.last){S.streak=S.last===addD(ll,-1)?S.streak+1:ls;S.last=ll}
+ if(d.week&&d.week.start)S.week=addWeek({start:String(d.week.start),xp:Number(d.week.xp)||0},PD.week);
+}
+function saveFail(e){
+ if(e&&e.code==='quota_exceeded')toast('אין מקום לשמור עוד – מחק משימות ישנות');
+ else if(!warned){warned=true;toast(RO?'ההתקדמות נשמרת רק במכשיר הזה':'השמירה בענן נכשלה, הנתונים נשמרו במכשיר הזה')}
+}
+function saveProg(){
+ saveLocal();savePend();
+ if(RO){saveFail();return}
+ if(!db||!cloudP)return;
+ chain=chain.then(async()=>{
+  const sent=PD;PD=PD0();savePend();
+  try{await db.doc(P.prog).set(prog())}
+  catch(e){
+   if(denied(e)&&!OWN)RO=true;
+   PD={xp:PD.xp+sent.xp,rounds:PD.rounds+sent.rounds,week:addWeek(sent.week,PD.week),qs:{...sent.qs,...PD.qs},done:{...sent.done,...PD.done}};
+   if(lastR&&!RO)applyProg(lastR);
+   saveLocal();savePend();saveFail(e);
+  }
+ });
+}
+function putTask(id,data){
  saveLocal();
- if(!db)return;
- chain=chain.then(()=>data?db.doc(path).set(data):db.doc(path).delete()).catch(e=>{
-  if(e&&e.code==='quota_exceeded')toast('אין מקום לשמור עוד – מחק משימות ישנות');
-  else if(!warned){warned=true;toast('השמירה בענן נכשלה, הנתונים נשמרו במכשיר הזה')}
+ if(!db||!cloudT||RO){PT[id]=data||0;savePend();if(RO)saveFail();return}
+ if(id in PT){delete PT[id];savePend()}
+ chain=chain.then(()=>data?db.doc(P.tasks+'/'+id).set(data):db.doc(P.tasks+'/'+id).delete()).catch(e=>{
+  if(denied(e)&&!OWN)RO=true;
+  if(!(id in PT))PT[id]=data||0;
+  if(data)S.tasks[id]=S.tasks[id]||data;
+  saveLocal();savePend();saveFail(e);render();
  });
 }
 let toastT;
@@ -570,9 +620,12 @@ function weakUnits(units,n){
 }
 // משפט מצחיק בכל פתיחה, בלי חזרות עד שכל המשפטים הוצגו (נשמר במכשיר, בנפרד מההתקדמות)
 const JOKE=(()=>{const J=window.JOKES||[];if(!J.length)return'';let seen=[];
- try{seen=JSON.parse(localStorage.getItem('acc-study-jokes')||'[]').filter(n=>n<J.length)}catch(e){}
- let left=J.map((_,i)=>i).filter(i=>!seen.includes(i));if(!left.length){seen=seen.slice(-1);left=J.map((_,i)=>i).filter(i=>!seen.includes(i))}
- const k=left[Math.floor(Math.random()*left.length)];seen.push(k);try{localStorage.setItem('acc-study-jokes',JSON.stringify(seen))}catch(e){}
+ // נשמר לפי תוכן המשפט ולא לפי מיקום, כך שאפשר להוסיף ולמחוק משפטים בלי לבלבל את הרשימה
+ const ids=J.map(hash);
+ try{const n=localStorage.getItem('acc-study-jokes2');seen=n?JSON.parse(n):JSON.parse(localStorage.getItem('acc-study-jokes')||'[]').map(x=>ids[(window.JOKES_OLD||[]).indexOf(x)])}catch(e){}
+ seen=seen.filter(x=>ids.includes(x));
+ let left=ids.filter(x=>!seen.includes(x));if(!left.length){seen=seen.slice(-1);left=ids.filter(x=>!seen.includes(x))}
+ const id=left[Math.floor(Math.random()*left.length)],k=ids.indexOf(id);seen.push(id);try{localStorage.setItem('acc-study-jokes2',JSON.stringify(seen))}catch(e){}
  return J[k]})();
 function vHome(){
  const fe=focusExam(),c=fe?fe.c:null;
@@ -626,7 +679,89 @@ function vRanks(){
  ${nx?`<div class="pbar"><i style="width:${pc}%"></i></div><p class="muted small">${I.bolt} ${fmtN(xp)} נקודות · עוד ${fmtN(nx.x-xp)} לדרגה "${esc(nx.n)}"</p>`:`<p class="muted small">הגעת לדרגה הגבוהה ביותר!</p>`}</section>
  <section class="card rkl">${rows}</section></div>`;
 }
+/* ---------- דירוג שבועי ---------- */
+const BD={rows:null,sure:false,me:'',st:'load',no:false,edit:false,draft:null,busy:false,due:false};
+const NOWRITE='כדי להופיע בדירוג צריך הרשאת עריכה מבעל האפליקציה';
+const cleanNick=t=>String(t??'').replace(/[\p{C}\p{Zl}\p{Zp}]/gu,'').replace(/\s+/g,' ').trim();
+const num0=v=>Math.min(1e9,Math.max(0,Math.floor(Number(v))||0));
+function boardRow(id,x){
+ const ws=weekStart(today()),w=String(x.weekStart||''),cur=w===ws;
+ // רצף של שורה משבוע קודם יכול להיות בתוקף רק ביום ראשון
+ const alive=cur||(w===addD(ws,-7)&&today()===ws);
+ return{id,nick:[...cleanNick(x.nick)].slice(0,16).join('')||'ללא כינוי',xp:cur?num0(x.weekXp):0,total:num0(x.totalXp),streak:alive?num0(x.streak):0};
+}
+function boardRows(){
+ const a=(BD.rows||[]).map(([id,x])=>boardRow(id,x)).sort((a,b)=>b.xp-a.xp||b.total-a.total||(a.id<b.id?-1:1));
+ a.forEach((r,i)=>{const p=a[i-1];r.pl=p&&p.xp===r.xp&&p.total===r.total?p.pl:i+1});
+ return a;
+}
+const myRaw=()=>{const r=BD.me&&(BD.rows||[]).find(([id])=>id===BD.me);return r?r[1]:null};
+const boardBody=nick=>({nick,weekStart:weekNow().start,weekXp:weekNow().xp,totalXp:S.xp||0,streak:streakNow()});
+let bchain=Promise.resolve();
+// סוף משחק: מעדכן רק שורה שכבר קיימת. אם הנתונים עוד לא נטענו, העדכון ממתין להם
+function boardPush(){
+ if(!db||!BD.me||!BD.sure||!cloudP){BD.due=true;return}
+ BD.due=false;if(!myRaw()||BD.no)return;
+ bchain=bchain.then(()=>{const r=myRaw();if(!r)return;const{nick,...d}=boardBody('');return db.doc('board/'+BD.me).update(d)}).catch(e=>{if(denied(e)&&myRaw()){BD.no=true;boardDraw()}});
+}
+function boardSet(nick){
+ if(!db||!BD.me||!BD.sure||!cloudP){toast('הדירוג עוד נטען, נסה שוב בעוד רגע');return}
+ if(BD.busy)return;BD.busy=true;const was=!!myRaw();
+ bchain=bchain.then(()=>nick===null?db.doc('board/'+BD.me).delete():db.doc('board/'+BD.me).set(boardBody(nick)))
+ .then(()=>{BD.edit=false;BD.draft=null;toast(nick===null?'יצאת מהדירוג':was?'הכינוי עודכן':'הצטרפת לדירוג!')})
+ .catch(e=>{if(denied(e))BD.no=true;else toast('לא הצלחנו לשמור כרגע, נסה שוב')})
+ .then(()=>{BD.busy=false;boardDraw(true)});
+}
+function boardList(){
+ if(!BD.rows)return `<p class="muted" style="padding:14px 0;margin:0;text-align:center">${BD.st==='load'?'טוען את הדירוג...':'הדירוג לא זמין כרגע. שאר האפליקציה עובדת כרגיל.'}</p>`;
+ const a=boardRows();
+ if(!a.length)return `<div class="empty">${mascot()}<p>עדיין אין משתתפים. הראשון שמצטרף תופס את המקום הראשון!</p></div>`;
+ return a.map(r=>`<div class="rki bdr${r.id===BD.me?' cur':''}${r.pl<=3&&r.xp>0?' t'+r.pl:''}"><span class="rkn">${r.pl}</span><div><b><bdi>${esc(r.nick)}</bdi>${r.id===BD.me?' (אני)':''}</b><small>🏅 ${esc(RANKS[rankIdx(r.total)].n)} · 🔥 ${fmtN(r.streak)}</small></div><span class="bdx">${fmtN(r.xp)}<small>נקודות</small></span></div>`).join('');
+}
+const boardPlace=()=>{const r=boardRows().find(r=>r.id===BD.me);return r?'מקום '+r.pl:'שבועי'};
+let bsig='';
+const boardSig=()=>[BD.st,BD.no,BD.sure,cloudP,!!myRaw(),myRaw()&&myRaw().nick].join('|');
+// עדכון חי מחליף רק את הרשימה, כדי לא לפגוע בשדה הכינוי בזמן הקלדה
+function boardDraw(force){
+ const l=$('#bdlist');if(l)l.innerHTML=boardList();
+ const p=$('#bdplace');if(p)p.textContent=boardPlace();
+ if(l&&(force||bsig!==boardSig()))render();
+}
+const SHI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function vBoard(){
+ bsig=boardSig();
+ const me=myRaw(),left=diff(today(),addD(weekStart(today()),7)),form=!me||BD.edit;
+ const box=BD.no&&!me?`<p>${NOWRITE}</p>`
+ :form?`<form id="bdf" class="bdf"><label for="bd-nick">${me?'כינוי חדש':'בחר כינוי'}<input class="in" id="bd-nick" autocomplete="off" maxlength="40" placeholder="2–16 תווים" value="${esc(BD.draft??(me?me.nick:''))}"></label>
+  ${me?'':'<p class="muted small">מה כולם יראו: הכינוי, נקודות השבוע, סך הנקודות והדרגה, והרצף. הטעויות והמשימות שלך לא נחשפות. ההשתתפות היא רק מבחירה, ואפשר לצאת בכל רגע.</p>'}
+  <div class="row"><button class="btn pri" ${BD.sure&&cloudP&&!BD.busy?'':'disabled'}>${me?'שמור כינוי':'הצטרף לדירוג'}</button>${me?'<button type="button" class="btn" data-act="bdcancel">ביטול</button>':''}</div></form>`
+ :`${BD.no?`<p>${NOWRITE}</p>`:''}<div class="row"><button class="btn sm" data-act="bdedit" ${BD.no?'disabled':''}>שינוי כינוי</button><button class="btn sm" data-act="bdleave" ${BD.no?'disabled':''}>יציאה מהדירוג</button></div>`;
+ return `<div class="hstack"><div class="ch" style="margin:0"><h2>דירוג שבועי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>
+ <section class="card rkb bdf"><div><small class="muted">${left===1?'מתאפס מחר':`נשארו ${left} ימים עד האיפוס`}</small><h2 style="margin-bottom:0">${fmtN(weekNow().xp)} נקודות השבוע</h2></div>${BD.st==='off'&&!BD.rows?'':box}
+ <button class="btn wide" data-act="share">${SHI} שתף תוצאה</button></section>
+ <section class="card rkl" id="bdlist" aria-label="טבלת הדירוג">${boardList()}</section></div>`;
+}
+function shareText(){const n=streakNow();return `השבוע צברתי ${fmtN(weekNow().xp)} נקודות ב"לומדים חשבונאות"!\n🏅 דרגה: ${RANKS[rankIdx(S.xp||0)].n}\n🔥 רצף: ${n===1?'יום אחד':n+' ימים'}`}
+async function shareResult(){
+ const text=shareText();
+ if(navigator.share)try{await navigator.share({text});return}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text);toast('התוצאה הועתקה, אפשר להדביק בוואטסאפ');return}catch(e){}
+ const d=$('#dlg');d.innerHTML=`<div class="form"><h3>שיתוף תוצאה</h3><label>סמן והעתק את הטקסט<textarea class="in" readonly>${esc(text)}</textarea></label><button class="btn pri" data-act="close">סגור</button></div>`;d.showModal();d.querySelector('textarea').select();
+}
+function boardConnect(d,id){
+ if(!id){BD.st='off';boardDraw(true);return}
+ BD.me=id;
+ const t=setTimeout(()=>{if(!BD.rows){BD.st='slow';boardDraw()}},10000);
+ d.collection('board').onSnapshot(s=>{
+  if(s.metadata.fromCache&&s.empty)return;
+  clearTimeout(t);BD.st='ok';BD.rows=s.docs.map(x=>[x.id,x.data()||{}]);
+  if(!s.metadata.fromCache)BD.sure=true;
+  if(BD.due)boardPush();
+  boardDraw();
+ },()=>{clearTimeout(t);BD.st='off';BD.sure=false;boardDraw()});
+}
 function vGames(){
+ if(GV==='board')return vBoard();
  if(GV==='progress')return vProgress();
  if(GV==='ranks')return vRanks();
  const R=S.rounds||0;
@@ -636,7 +771,7 @@ function vGames(){
  if(GV==='focus')return `<div class="hstack"><div class="ch" style="margin:0"><h2>תרגל לפי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div><section class="card gtop"><h2>המשחק הבא: משחק ${R+1} · ${esc(np.label)}</h2>
   <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${SUBJ[subOf(c)]} (${esc(shortName(c))})</option>`).join('')}</optgroup>${['acc','tax'].map(sb=>{const ts=Object.entries(TOPICS).filter(([k,x])=>subOf(x.c)===sb);return ts.length?`<optgroup label="נושאים ב${SUBJ[sb]}">${ts.map(([k,x])=>`<option value="t:${esc(k)}" ${FOC==='t:'+k?'selected':''}>${esc(x.t)}</option>`).join('')}</optgroup>`:''}).join('')}</select></div>
   <div class="fstat ${fs.cls}">${I.target}<div>${fs.html}</div></div></section>`+'</div>';
- let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress">${I.target} התקדמות</button><button class="btn" data-act="gview" data-v="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> תרגל לפי: ${esc(focLbl)}</button></div>`;
+ let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress"><span>${I.target}התקדמות</span><small>${(()=>{const a=POOL.acc.concat(POOL.tax);return Math.round(mastered(a)/a.length*100)})()}% שליטה</small></button><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="focus"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>תרגל לפי</span><small>${esc(focLbl)}</small></button></div>`;
  const from=1,to=Math.max(100,R+8),GAP=R>=from?46:0,ROWH=118,W=280,cx=n=>W/2+OFFS[n%8];
  const pts=[];let st='';
  for(let n=from;n<=to;n++){
@@ -760,8 +895,8 @@ function generate(){
  let r=0;slots.forEach((d,s)=>{if(!used.has(s)){const t=lines[r++%lines.length];out.push({date:d,title:'חזרה ותרגול: '+t,lessonId:lid(t)})}});
  if(rev===2){out.push({date:revD[0],title:'חזרה כללית על כל החומר',lessonId:''});out.push({date:revD[1],title:'מבחן לדוגמה בתנאי זמן + מעבר על טעויות',lessonId:''})}
  else if(rev===1)out.push({date:revD[0],title:'חזרה כללית ומבחן לדוגמה',lessonId:''});
- for(const [id,t] of Object.entries(S.tasks))if(t.examId===G.exam&&!t.done){delete S.tasks[id];put(P.tasks+'/'+id,null)}
- out.forEach((t,i)=>{const id=uid()+i;const x={...t,examId:G.exam,done:false,ord:i};S.tasks[id]=x;put(P.tasks+'/'+id,x)});
+ for(const [id,t] of Object.entries(S.tasks))if(t.examId===G.exam&&!t.done){delete S.tasks[id];putTask(id,null)}
+ out.forEach((t,i)=>{const id=uid()+i;const x={...t,examId:G.exam,done:false,ord:i};S.tasks[id]=x;putTask(id,x)});
  render();toast(`נוצרו ${out.length} משימות עד ${short(e.date)}`);
 }
 
@@ -856,7 +991,7 @@ function drawL(){
   const win=L.state==='end';
   const head=win?(L.miss===0?'מושלם! בלי אף טעות':(L.mode==='lesson'?'סיימת את השיעור!':'סיימת את '+esc(L.title)+'!')):'נגמרו הלבבות';
   const tiles=win?`<div class="tiles"><div class="tile" style="--tc:#e0a800;--tk:#1c2230" data-count="${L.gain}" data-pre="+"><span>נקודות</span><b>${I.bolt}<em>+0</em></b></div><div class="tile" style="--tc:var(--ok)" data-count="${L.acc}" data-suf="%"><span>דיוק</span><b>${I.target}<em>0%</em></b></div><div class="tile" style="--tc:var(--fire)" data-count="${streakNow()}"><span>רצף</span><b>${I.flame}<em>0</em></b></div></div>`:'';
-  el.innerHTML=(win?confetti():'')+top+`<div class="lb"><div class="lbi end${win?' win':''}">${mascot(win?'happy':'sad')}<h2>${head}</h2><p class="muted">${win?(L.mode==='lesson'?esc(L.title):'כל הכבוד, ממשיכים לשלב הבא'):'לא נורא. עבור על הטעויות ונסה שוב.'}</p>${L.rankUp?`<div class="rkup">🏅 עלית דרגה! עכשיו אתה <b>${esc(L.rankUp)}</b></div>`:''}${tiles}${mistakes()}</div></div><div class="lf"><div class="lfi">${win?'':`<button class="btn" data-act="retry">נסה שוב</button>`}<button class="btn pri" data-act="quit">${win?'המשך':'חזרה למסלול'}</button></div></div>`;
+  el.innerHTML=(win?confetti():'')+top+`<div class="lb"><div class="lbi end${win?' win':''}">${mascot(win?'happy':'sad')}<h2>${head}</h2><p class="muted">${win?(L.mode==='lesson'?esc(L.title):'כל הכבוד, ממשיכים לשלב הבא'):'לא נורא. עבור על הטעויות ונסה שוב.'}</p>${L.rankUp?`<div class="rkup">🏅 עלית דרגה! עכשיו אתה <b>${esc(L.rankUp)}</b></div>`:''}${tiles}${mistakes()}</div></div><div class="lf"><div class="lfi">${win?'':`<button class="btn" data-act="retry">נסה שוב</button>`}${win?`<button class="btn shr" data-act="share">${SHI} שתף תוצאה</button>`:''}<button class="btn pri" data-act="quit">${win?'המשך':'חזרה למסלול'}</button></div></div>`;
   el.querySelector('.lf .btn.pri').focus();
   if(win)countUp();
   return;
@@ -906,7 +1041,7 @@ function check(){
 function grade(ok){
  const it=L.queue[L.pos],key=it.join(':');
  L.state='fb';L.ok=ok;
- const q=Q(it),st={s:0,w:0,c:0,...(S.qs[q._k]||{})};st.s++;if(ok)st.c++;else{st.w++;st.c=0}S.qs[q._k]=st;
+ const q=Q(it),st={s:0,w:0,c:0,...(S.qs[q._k]||{})};st.s++;if(ok)st.c++;else{st.w++;st.c=0}S.qs[q._k]=st;PD.qs[q._k]=1;
  if(ok){if(!L.re[key])L.first++}
  else{
   L.hearts--;L.miss++;L.justLost=true;
@@ -916,7 +1051,7 @@ function grade(ok){
  drawL();
 }
 function next(){
- if(L.hearts<=0){L.state='fail';put(P.prog,prog());drawL();return}
+ if(L.hearts<=0){L.state='fail';saveProg();drawL();return}
  L.pos++;L.sheen=true;
  if(L.pos>=L.queue.length){finish();return}
  prep();drawL();
@@ -925,17 +1060,18 @@ function finish(){
  const uniq=new Set(L.queue.map(x=>x.join(':'))).size;
  L.acc=Math.round(L.first/uniq*100);
  L.gain=10+L.hearts*2;
+ const wk0=weekNow();S.week={start:wk0.start,xp:wk0.xp+L.gain};PD.week=addWeek(PD.week,{start:wk0.start,xp:L.gain});PD.xp+=L.gain;
  const rk0=rankIdx(S.xp||0);S.xp+=L.gain;L.rankUp=rankIdx(S.xp)>rk0?RANKS[rankIdx(S.xp)].n:'';bump();
- if(L.mode==='round')S.rounds=(S.rounds||0)+1;
+ if(L.mode==='round'){S.rounds=(S.rounds||0)+1;PD.rounds++}
  if(L.lid){
-  S.done[L.lid]=Math.max(S.done[L.lid]||0,L.acc);
+  S.done[L.lid]=PD.done[L.lid]=Math.max(S.done[L.lid]||0,L.acc);
   const t=tasksSorted().find(t=>t.lessonId===L.lid&&!t.done&&t.date<=today());
-  if(t){S.tasks[t.id]={...S.tasks[t.id],done:true};put(P.tasks+'/'+t.id,S.tasks[t.id])}
+  if(t){S.tasks[t.id]={...S.tasks[t.id],done:true};putTask(t.id,S.tasks[t.id])}
  }
- put(P.prog,prog());
+ saveProg();boardPush();
  L.state='end';drawL();render();
 }
-function quit(){if(L&&L.state!=='end'&&L.pos>0)put(P.prog,prog());L=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render()}
+function quit(){if(L&&L.state!=='end'&&L.pos>0)saveProg();L=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render()}
 
 /* ---------- events ---------- */
 document.addEventListener('click',ev=>{
@@ -943,7 +1079,7 @@ document.addEventListener('click',ev=>{
  if(g){if(location.hash==='#'+g.dataset.go)route();else location.hash='#'+g.dataset.go;return}
  const b=ev.target.closest('[data-act]');if(!b)return;
  const act=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
- if(act==='tick'){const t=S.tasks[id];if(t){S.tasks[id]={...t,done:b.checked};put(P.tasks+'/'+id,S.tasks[id]);render()}return}
+ if(act==='tick'){const t=S.tasks[id];if(t){S.tasks[id]={...t,done:b.checked};putTask(id,S.tasks[id]);render()}return}
  ev.preventDefault();
  switch(act){
   case'les':startLesson(id);break;
@@ -951,6 +1087,10 @@ document.addEventListener('click',ev=>{
   case'unit':startUnit(v);break;
   case'course':startCourse(v);break;
   case'gview':GV=v;render();window.scrollTo(0,0);break;
+  case'share':shareResult();break;
+  case'bdedit':BD.edit=true;BD.draft=null;render();$('#bd-nick')?.focus();break;
+  case'bdcancel':BD.edit=false;BD.draft=null;document.activeElement?.blur();render();break;
+  case'bdleave':boardSet(null);break;
   case'ranks':if(view==='games'){GV='ranks';render();window.scrollTo(0,0)}else location.hash='ranks';break;
   case'weak':startWeak(v);break;
   case'quit':quit();break;
@@ -976,7 +1116,7 @@ document.addEventListener('click',ev=>{
   case'wtoday':wk=weekStart(today());render();break;
   case'close':$('#dlg').close();break;
   case'planfor':G.exam=id;CM='plan';if(view==='calendar')render();else location.hash='#calendar';break;
-  case'deltask':delete S.tasks[id];put(P.tasks+'/'+id,null);render();break;
+  case'deltask':delete S.tasks[id];putTask(id,null);render();break;
   case'mprev':cm.m--;if(cm.m<0){cm.m=11;cm.y--}render();break;
   case'mnext':cm.m++;if(cm.m>11){cm.m=0;cm.y++}render();break;
   case'mtoday':{const d=new Date();cm={y:d.getFullYear(),m:d.getMonth()};render();break}
@@ -986,6 +1126,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('input',ev=>{
  const t=ev.target;
  if(t.id==='numi'&&L){L.ans=t.value;const c=$('#checkb');if(c)c.disabled=!ready()}
+ else if(t.id==='bd-nick')BD.draft=t.value;
  else if(t.id==='g-topics')G.topics=t.value;
  else if(t.id==='g-start')G.start=t.value;
 });
@@ -999,12 +1140,13 @@ document.addEventListener('change',ev=>{
 });
 document.addEventListener('submit',ev=>{
  if(ev.target.id==='gf'){ev.preventDefault();G.topics=$('#g-topics').value;G.start=$('#g-start').value||today();document.activeElement?.blur();generate()}
- else if(ev.target.id==='af'){ev.preventDefault();const title=$('#a-title').value.trim(),date=$('#a-date').value;if(!title||!date)return;const id=uid();S.tasks[id]={date,title,examId:'',lessonId:'',done:false,ord:0};put(P.tasks+'/'+id,S.tasks[id]);document.activeElement?.blur();render();toast('המשימה נוספה')}
+ else if(ev.target.id==='bdf'){ev.preventDefault();const n=cleanNick($('#bd-nick').value),k=[...n].length;if(k<2||k>16){toast('הכינוי צריך להיות באורך 2–16 תווים');return}document.activeElement?.blur();boardSet(n)}
+ else if(ev.target.id==='af'){ev.preventDefault();const title=$('#a-title').value.trim(),date=$('#a-date').value;if(!title||!date)return;const id=uid();S.tasks[id]={date,title,examId:'',lessonId:'',done:false,ord:0};putTask(id,S.tasks[id]);document.activeElement?.blur();render();toast('המשימה נוספה')}
 });
 document.addEventListener('keydown',ev=>{
  if(!L||$('#les').hidden)return;
  if(ev.key==='Escape'){quit();return}
- if(ev.target.tagName==='SUMMARY')return;
+ if(ev.target.tagName==='SUMMARY'||$('#dlg').open||(ev.key==='Enter'&&ev.target.closest('[data-act=share]')))return;
  const q=L.state==='q'?Q(L.queue[L.pos]):null;
  if(ev.key==='Enter'){ev.preventDefault();if(L.state==='q')check();else if(L.state==='fb')next();else quit();return}
  if(q&&q.t==='mc'&&/^[1-9]$/.test(ev.key)){const n=Number(ev.key)-1;if(L.ord[n]!=null){L.ans=L.ord[n];drawL()}}
@@ -1016,25 +1158,37 @@ window.addEventListener('hashchange',route);
 async function connect(){
  let d=null,u=null;
  try{[d,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')])}catch(e){}
- if(!d||!u)return;
+ if(!d||!u){BD.st='off';boardDraw(true);return}
  let own=false,id='';
- try{own=!!(await u.isOwner());if(!own)id=await u.id()}catch(e){return}
- if(!own){if(!id)return;P.prog='data/users/'+id+'/progress';P.tasks='data/users/'+id+'/lists/tasks'}
- db=d;
+ try{own=!!(await u.isOwner())}catch(e){BD.st='off';boardDraw(true);return}
+ // לבעלים המזהה נחוץ רק לדירוג; ההתקדמות והמשימות שלו נשארות בנתיבים המקוריים
+ try{id=await u.id()||''}catch(e){}
+ if(!own){if(!id){BD.st='off';boardDraw(true);return}P.prog='data/users/'+id+'/progress';P.tasks='data/users/'+id+'/lists/tasks';
+  try{if(await u.can('data.write')===false){RO=true;BD.no=true}}catch(e){}}
+ OWN=own;db=d;
  const err=()=>{};
  db.doc(P.prog).onSnapshot(s=>{
-  if(s.exists){const d=s.data();S.xp=d.xp||0;S.done={...(d.done||{})};S.streak=d.streak||0;S.last=d.last||'';S.rounds=d.rounds||0;S.qs=JSON.parse(JSON.stringify(d.qs||{}))}
-  else if(!s.metadata.fromCache&&!S.synced&&(S.xp||S.rounds))put(P.prog,prog());
+  const sure=!s.metadata.fromCache,first=sure&&!cloudP;
+  // בלי הרשאת שמירה העותק במכשיר הוא העדכני; הענן משמש רק אם המכשיר ריק
+  if(s.exists&&!(RO&&(S.xp||S.rounds))){if(sure&&!s.metadata.hasPendingWrites)lastR=s.data();applyProg(s.data())}
+  if(sure)cloudP=true;
+  if(first&&!RO){const has=PD.xp||PD.rounds||Object.keys(PD.qs).length;if(has||(!s.exists&&!S.synced&&(S.xp||S.rounds)))saveProg()}
   saveLocal();render();
+  if(BD.due)boardPush();
  },err);
- const sync=(col,key)=>db.collection(col).onSnapshot(s=>{
+ db.collection(P.tasks).onSnapshot(s=>{
   if(s.metadata.fromCache&&s.empty)return;
-  const o={};s.docs.forEach(d=>{o[d.id]={...d.data()}});
-  if(!s.metadata.fromCache&&!S.synced)for(const id in S[key])if(!o[id]){o[id]=S[key][id];put(col+'/'+id,o[id])}
-  S[key]=o;if(!s.metadata.fromCache&&key==='tasks')S.synced=true;
+  if(RO&&Object.keys(S.tasks).length)return;
+  const o={},sure=!s.metadata.fromCache;s.docs.forEach(d=>{o[d.id]={...d.data()}});
+  const old=S.tasks,up={};
+  if(sure&&!S.synced)for(const id in old)if(!o[id])up[id]=old[id];
+  for(const id in PT){if(PT[id])o[id]=PT[id];else delete o[id];if(sure&&!cloudT)up[id]=PT[id]}
+  for(const id in up)if(up[id])o[id]=up[id];
+  S.tasks=o;
+  if(sure&&!cloudT){cloudT=true;if(!RO){S.synced=true;PT={};savePend();for(const id in up)putTask(id,up[id]||null)}}
   saveLocal();render();
  },err);
- sync(P.tasks,'tasks');
+ boardConnect(d,id);
 }
 
 function start(data){
