@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>לומדים חשבונאות</title>
-<meta name="claude:search" content="אפליקציית לימוד חשבונאות ומיסים בעברית בסגנון משחק: מסלול משחקים מתפתל עם שאלות ידע – בחירה, נכון/לא נכון, התאמת זוגות ובניית פקודות יומן בכרטיס T, עם לבבות, נקודות, רצף ימים וחזרה מרווחת. מצב מיקוד שמכוון את המשחקים לקורס של המבחן הקרוב, מדד מוכנות למבחן, סיכום טעויות בסוף כל משחק ודירוג שבועי בין המשתתפים. כוללת לוח שנה עם המבחנים והשיעורים מתחנת המידע, מערכת שעות שבועית ומחולל לו״ז לימודים עד המבחן.">
+<meta name="claude:search" content="אפליקציית לימוד חשבונאות ומיסים בעברית בסגנון משחק: מסלול משחקים מתפתל עם שאלות ידע – בחירה, נכון/לא נכון, התאמת זוגות ובניית פקודות יומן בכרטיס T, עם לבבות, נקודות, רצף ימים וחזרה מרווחת. מצב מיקוד שמכוון את המשחקים לקורס של המבחן הקרוב, מדד מוכנות למבחן, סיכום טעויות בסוף כל משחק ודירוג כללי בין המשתתפים. כוללת לוח שנה עם המבחנים והשיעורים מתחנת המידע, מערכת שעות שבועית ומחולל לו״ז לימודים עד המבחן.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
@@ -156,7 +156,7 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .gbtns .btn{flex-direction:column;gap:1px;padding:7px 4px;font-size:14px;line-height:1.25;white-space:nowrap}
 .gbtns .btn span{display:flex;align-items:center;gap:5px}.gbtns .btn svg{width:18px;height:18px}
 .gbtns .btn small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500;color:var(--mute)}
-.bdr div b{overflow-wrap:anywhere}.bdr .bdk{font-weight:700;font-size:15px;color:light-dark(#8a6800,#ffd84d)}.bdr .bdx{flex:none;text-align:center;font-weight:800;font-size:20px;line-height:1.1}.bdr .bdx small{display:block;font-weight:500}
+.bdr div b{overflow-wrap:anywhere}.bdk{font-weight:700;font-size:15px;color:light-dark(#8a6800,#ffd84d)}.bdr .bdx{flex:none;text-align:center;font-weight:800;font-size:20px;line-height:1.1}.bdr .bdx small{display:block;font-weight:500}
 .bdr.t1 .rkn{background:#ffd23f;color:#1c2230}.bdr.t2 .rkn{background:#cfd6e2;color:#1c2230}.bdr.t3 .rkn{background:#e3a36b;color:#1c2230}
 .bdr.t1 .bdx,.bdr.t2 .bdx,.bdr.t3 .bdx{font-size:23px}
 .bdr.cur small{color:inherit;opacity:.8}
@@ -470,7 +470,7 @@ const COURSE_NAMES=[...new Set(SCH.sessions.map(x=>x[3]))];
 
 /* ---------- state & storage ---------- */
 const KEY='acc-study-v1';
-let S={xp:0,done:{},streak:0,last:'',rounds:0,qs:{},exams:{},tasks:{},synced:false,week:{start:'',xp:0}};
+let S={xp:0,done:{},streak:0,last:'',rounds:0,qs:{},exams:{},tasks:{},synced:false};
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object')S={...S,...r}}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // בחירת "תרגל לפי" נשמרת במפתח נפרד, כדי לא לשנות את מבנה S
@@ -500,18 +500,16 @@ const RANKS=[
 ];
 const rankIdx=xp=>{let k=0;RANKS.forEach((r,i)=>{if(xp>=r.x)k=i});return k};
 let warned=false;
-const weekNow=()=>{const w=S.week,st=weekStart(today());return{start:st,xp:w&&w.start===st?Number(w.xp)||0:0}};
-const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{},week:weekNow()});
+const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{}});
 // שינויים שעוד לא הגיעו לענן. נשמרים בנפרד ומתווספים לנתונים מהענן, כדי שמשחק או משימה מלפני החיבור לא יאבדו
 const PKEY='acc-study-pend';
-const PD0=()=>({xp:0,rounds:0,week:null,qs:{},done:{}});
+const PD0=()=>({xp:0,rounds:0,qs:{},done:{}});
 let PD=PD0(),PT={};
 try{const r=JSON.parse(localStorage.getItem(PKEY));if(r&&r.p){PD={...PD0(),...r.p};PT=r.t||{}}}catch(e){}
 const savePend=()=>{try{localStorage.setItem(PKEY,JSON.stringify({p:PD,t:PT}))}catch(e){}};
 // cloudP/cloudT: הענן כבר ענה פעם אחת. RO: למשתמש אין הרשאת שמירה
 let cloudP=false,cloudT=false,RO=false,OWN=false,lastR=null;
 const denied=e=>!!e&&(e.code==='invalid_argument'||e.code==='not_granted');
-function addWeek(a,b){if(!b)return a;if(!a||!a.start||b.start>a.start)return{...b};return a.start===b.start?{start:a.start,xp:a.xp+b.xp}:a}
 function applyProg(d){
  const lq=S.qs||{},ll=S.last,ls=S.streak;
  S.xp=(d.xp||0)+PD.xp;S.rounds=(d.rounds||0)+PD.rounds;
@@ -519,7 +517,6 @@ function applyProg(d){
  S.qs=JSON.parse(JSON.stringify(d.qs||{}));for(const k in PD.qs)if(lq[k])S.qs[k]=lq[k];
  S.streak=d.streak||0;S.last=d.last||'';
  if(PD.xp&&ll>S.last){S.streak=S.last===addD(ll,-1)?S.streak+1:ls;S.last=ll}
- if(d.week&&d.week.start)S.week=addWeek({start:String(d.week.start),xp:Number(d.week.xp)||0},PD.week);
 }
 function saveFail(e){
  if(e&&e.code==='quota_exceeded')toast('אין מקום לשמור עוד – מחק משימות ישנות');
@@ -534,7 +531,7 @@ function saveProg(){
   try{await db.doc(P.prog).set(prog())}
   catch(e){
    if(denied(e)&&!OWN)RO=true;
-   PD={xp:PD.xp+sent.xp,rounds:PD.rounds+sent.rounds,week:addWeek(sent.week,PD.week),qs:{...sent.qs,...PD.qs},done:{...sent.done,...PD.done}};
+   PD={xp:PD.xp+sent.xp,rounds:PD.rounds+sent.rounds,qs:{...sent.qs,...PD.qs},done:{...sent.done,...PD.done}};
    if(lastR&&!RO)applyProg(lastR);
    saveLocal();savePend();saveFail(e);
   }
@@ -679,24 +676,22 @@ function vRanks(){
  ${nx?`<div class="pbar"><i style="width:${pc}%"></i></div><p class="muted small">${I.bolt} ${fmtN(xp)} נקודות · עוד ${fmtN(nx.x-xp)} לדרגה "${esc(nx.n)}"</p>`:`<p class="muted small">הגעת לדרגה הגבוהה ביותר!</p>`}</section>
  <section class="card rkl">${rows}</section></div>`;
 }
-/* ---------- דירוג שבועי ---------- */
+/* ---------- דירוג כללי לפי סך הנקודות ---------- */
 const BD={rows:null,sure:false,me:'',st:'load',no:false,edit:false,draft:null,busy:false,due:false};
 const NOWRITE='כדי להופיע בדירוג צריך הרשאת עריכה מבעל האפליקציה';
 const cleanNick=t=>String(t??'').replace(/[\p{C}\p{Zl}\p{Zp}]/gu,'').replace(/\s+/g,' ').trim();
 const num0=v=>Math.min(1e9,Math.max(0,Math.floor(Number(v))||0));
 function boardRow(id,x){
- const ws=weekStart(today()),w=String(x.weekStart||''),cur=w===ws;
- // רצף של שורה משבוע קודם יכול להיות בתוקף רק ביום ראשון
- const alive=cur||(w===addD(ws,-7)&&today()===ws);
- return{id,nick:[...cleanNick(x.nick)].slice(0,16).join('')||'ללא כינוי',xp:cur?num0(x.weekXp):0,total:num0(x.totalXp),streak:alive?num0(x.streak):0};
+ const l=String(x.last||''),alive=!l||l>=addD(today(),-1);
+ return{id,nick:[...cleanNick(x.nick)].slice(0,16).join('')||'ללא כינוי',total:num0(x.totalXp),streak:alive?num0(x.streak):0};
 }
 function boardRows(){
- const a=(BD.rows||[]).map(([id,x])=>boardRow(id,x)).sort((a,b)=>b.xp-a.xp||b.total-a.total||(a.id<b.id?-1:1));
- a.forEach((r,i)=>{const p=a[i-1];r.pl=p&&p.xp===r.xp&&p.total===r.total?p.pl:i+1});
+ const a=(BD.rows||[]).map(([id,x])=>boardRow(id,x)).sort((a,b)=>b.total-a.total||b.streak-a.streak||(a.id<b.id?-1:1));
+ a.forEach((r,i)=>{const p=a[i-1];r.pl=p&&p.total===r.total&&p.streak===r.streak?p.pl:i+1});
  return a;
 }
 const myRaw=()=>{const r=BD.me&&(BD.rows||[]).find(([id])=>id===BD.me);return r?r[1]:null};
-const boardBody=nick=>({nick,weekStart:weekNow().start,weekXp:weekNow().xp,totalXp:S.xp||0,streak:streakNow()});
+const boardBody=nick=>({nick,totalXp:S.xp||0,streak:streakNow(),last:S.last||''});
 let bchain=Promise.resolve();
 // סוף משחק: מעדכן רק שורה שכבר קיימת. אם הנתונים עוד לא נטענו, העדכון ממתין להם
 function boardPush(){
@@ -707,8 +702,8 @@ function boardPush(){
 function boardSet(nick){
  if(!db||!BD.me||!BD.sure||!cloudP){toast('הדירוג עוד נטען, נסה שוב בעוד רגע');return}
  if(BD.busy)return;BD.busy=true;const was=!!myRaw();
- bchain=bchain.then(()=>nick===null?db.doc('board/'+BD.me).delete():db.doc('board/'+BD.me).set(boardBody(nick)))
- .then(()=>{BD.edit=false;BD.draft=null;toast(nick===null?'יצאת מהדירוג':was?'הכינוי עודכן':'הצטרפת לדירוג!')})
+ bchain=bchain.then(()=>db.doc('board/'+BD.me).set(boardBody(nick)))
+ .then(()=>{BD.edit=false;BD.draft=null;toast(was?'הכינוי עודכן':'הצטרפת לדירוג!')})
  .catch(e=>{if(denied(e))BD.no=true;else toast('לא הצלחנו לשמור כרגע, נסה שוב')})
  .then(()=>{BD.busy=false;boardDraw(true)});
 }
@@ -716,32 +711,33 @@ function boardList(){
  if(!BD.rows)return `<p class="muted" style="padding:14px 0;margin:0;text-align:center">${BD.st==='load'?'טוען את הדירוג...':'הדירוג לא זמין כרגע. שאר האפליקציה עובדת כרגיל.'}</p>`;
  const a=boardRows();
  if(!a.length)return `<div class="empty">${mascot()}<p>עדיין אין משתתפים. הראשון שמצטרף תופס את המקום הראשון!</p></div>`;
- return a.map(r=>`<div class="rki bdr${r.id===BD.me?' cur':''}${r.pl<=3&&r.xp>0?' t'+r.pl:''}"><span class="rkn">${r.pl}</span><div><b><bdi>${esc(r.nick)}</bdi>${r.id===BD.me?' (אני)':''}</b><span class="bdk">🏅 ${esc(RANKS[rankIdx(r.total)].n)}</span><small>${fmtN(r.total)} נקודות בסך הכול · 🔥 ${fmtN(r.streak)}</small></div><span class="bdx">${fmtN(r.xp)}<small>השבוע</small></span></div>`).join('');
+ return a.map(r=>`<div class="rki bdr${r.id===BD.me?' cur':''}${r.pl<=3&&r.total>0?' t'+r.pl:''}"><span class="rkn">${r.pl}</span><div><b><bdi>${esc(r.nick)}</bdi>${r.id===BD.me?' (אני)':''}</b><span class="bdk">🏅 ${esc(RANKS[rankIdx(r.total)].n)}</span><small>🔥 רצף: ${fmtN(r.streak)}</small></div><span class="bdx">${fmtN(r.total)}<small>נקודות</small></span></div>`).join('');
 }
-const boardPlace=()=>{const r=boardRows().find(r=>r.id===BD.me);return r?'מקום '+r.pl:'שבועי'};
+const boardPlace=()=>{const r=boardRows().find(r=>r.id===BD.me);return r?'מקום '+r.pl:'כללי'};
+const boardPlaceTxt=()=>{const a=boardRows(),r=a.find(r=>r.id===BD.me);return r?`מקום ${r.pl} מתוך ${a.length}`:'עדיין לא בדירוג'};
 let bsig='';
 const boardSig=()=>[BD.st,BD.no,BD.sure,cloudP,!!myRaw(),myRaw()&&myRaw().nick].join('|');
 // עדכון חי מחליף רק את הרשימה, כדי לא לפגוע בשדה הכינוי בזמן הקלדה
 function boardDraw(force){
  const l=$('#bdlist');if(l)l.innerHTML=boardList();
+ const t=$('#bdtop');if(t)t.textContent=boardPlaceTxt();
  const p=$('#bdplace');if(p)p.textContent=boardPlace();
  if(l&&(force||bsig!==boardSig()))render();
 }
 const SHI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function vBoard(){
  bsig=boardSig();
- const me=myRaw(),left=diff(today(),addD(weekStart(today()),7)),form=!me||BD.edit;
- const box=BD.no&&!me?`<p>${NOWRITE}</p>`
- :form?`<form id="bdf" class="bdf"><label for="bd-nick">${me?'כינוי חדש':'בחר כינוי'}<input class="in" id="bd-nick" autocomplete="off" maxlength="40" placeholder="2–16 תווים" value="${esc(BD.draft??(me?me.nick:''))}"></label>
-  ${me?'':'<p class="muted small">מה כולם יראו: הכינוי, נקודות השבוע, סך הנקודות והדרגה, והרצף. הטעויות והמשימות שלך לא נחשפות. ההשתתפות היא רק מבחירה, ואפשר לצאת בכל רגע.</p>'}
-  <div class="row"><button class="btn pri" ${BD.sure&&cloudP&&!BD.busy?'':'disabled'}>${me?'שמור כינוי':'הצטרף לדירוג'}</button>${me?'<button type="button" class="btn" data-act="bdcancel">ביטול</button>':''}</div></form>`
- :`${BD.no?`<p>${NOWRITE}</p>`:''}<div class="row"><button class="btn sm" data-act="bdedit" ${BD.no?'disabled':''}>שינוי כינוי</button><button class="btn sm" data-act="bdleave" ${BD.no?'disabled':''}>יציאה מהדירוג</button></div>`;
- return `<div class="hstack"><div class="ch" style="margin:0"><h2>דירוג שבועי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>
- <section class="card rkb bdf"><div><small class="muted">${left===1?'מתאפס מחר':`נשארו ${left} ימים עד האיפוס`}</small><h2 style="margin-bottom:0">${fmtN(weekNow().xp)} נקודות השבוע</h2></div>${BD.st==='off'&&!BD.rows?'':box}
- <button class="btn wide" data-act="share">${SHI} שתף תוצאה</button></section>
- <section class="card rkl" id="bdlist" aria-label="טבלת הדירוג">${boardList()}</section></div>`;
+ const me=myRaw(),off=BD.st==='off'&&!BD.rows;
+ const form=`<form id="bdf" class="bdf"><label for="bd-nick">${me?'כינוי חדש':'בחר כינוי'}<input class="in" id="bd-nick" autocomplete="off" maxlength="40" placeholder="2–16 תווים" value="${esc(BD.draft??(me?me.nick:''))}"></label>
+  ${me?'':'<p class="muted small">מה כולם יראו: הכינוי, סך הנקודות, הדרגה והרצף. נשמר גם תאריך המשחק האחרון, כדי לדעת אם הרצף עדיין בתוקף. הטעויות והמשימות שלך לא נחשפות. ההצטרפות היא רק מבחירה, ואחריה אפשר לשנות כינוי אבל לא לצאת מהדירוג.</p>'}
+  <div class="row"><button class="btn pri" ${BD.sure&&cloudP&&!BD.busy?'':'disabled'}>${me?'שמור כינוי':'הצטרף לדירוג'}</button>${me?'<button type="button" class="btn" data-act="bdcancel">ביטול</button>':''}</div></form>`;
+ const note=BD.no?`<p>${NOWRITE}</p>`:'';
+ return `<div class="hstack"><div class="ch" style="margin:0"><h2>דירוג</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>
+ <section class="card rkb bdf"><div><small class="muted" id="bdtop">${boardPlaceTxt()}</small><h2 style="margin-bottom:0">${fmtN(S.xp||0)} נקודות</h2><span class="bdk">🏅 ${esc(RANKS[rankIdx(S.xp||0)].n)}</span></div>${me||off?'':note||form}</section>
+ <section class="card rkl" id="bdlist" aria-label="טבלת הדירוג">${boardList()}</section>
+ <section class="card bdf">${me?note||(BD.edit?form:'<button class="btn wide" data-act="bdedit">שינוי כינוי</button>'):''}<button class="btn wide" data-act="share">${SHI} שתף תוצאה</button></section></div>`;
 }
-function shareText(){const n=streakNow();return `השבוע צברתי ${fmtN(weekNow().xp)} נקודות ב"לומדים חשבונאות"!\n🏅 דרגה: ${RANKS[rankIdx(S.xp||0)].n}\n🔥 רצף: ${n===1?'יום אחד':n+' ימים'}`}
+function shareText(){const n=streakNow();return `צברתי ${fmtN(S.xp||0)} נקודות ב"לומדים חשבונאות"!\n🏅 דרגה: ${RANKS[rankIdx(S.xp||0)].n}\n🔥 רצף: ${n===1?'יום אחד':n+' ימים'}`}
 async function shareResult(){
  const text=shareText();
  if(navigator.share)try{await navigator.share({text});return}catch(e){if(e&&e.name==='AbortError')return}
@@ -1060,7 +1056,7 @@ function finish(){
  const uniq=new Set(L.queue.map(x=>x.join(':'))).size;
  L.acc=Math.round(L.first/uniq*100);
  L.gain=10+L.hearts*2;
- const wk0=weekNow();S.week={start:wk0.start,xp:wk0.xp+L.gain};PD.week=addWeek(PD.week,{start:wk0.start,xp:L.gain});PD.xp+=L.gain;
+ PD.xp+=L.gain;
  const rk0=rankIdx(S.xp||0);S.xp+=L.gain;L.rankUp=rankIdx(S.xp)>rk0?RANKS[rankIdx(S.xp)].n:'';bump();
  if(L.mode==='round'){S.rounds=(S.rounds||0)+1;PD.rounds++}
  if(L.lid){
@@ -1090,7 +1086,6 @@ document.addEventListener('click',ev=>{
   case'share':shareResult();break;
   case'bdedit':BD.edit=true;BD.draft=null;render();$('#bd-nick')?.focus();break;
   case'bdcancel':BD.edit=false;BD.draft=null;document.activeElement?.blur();render();break;
-  case'bdleave':boardSet(null);break;
   case'ranks':if(view==='games'){GV='ranks';render();window.scrollTo(0,0)}else location.hash='ranks';break;
   case'weak':startWeak(v);break;
   case'quit':quit();break;
