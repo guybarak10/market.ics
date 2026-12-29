@@ -663,7 +663,7 @@ function vHome(){
    return `<details class="sp s-${k}"><summary><div class="pr"><b>${SUBJ[k]}</b><div class="bar"><i style="width:${t?Math.max(2,mm/t*100):0}%"></i></div><span class="muted">${t?`${mm}/${t}`:'אין חומר'}</span></div></summary>${us.map(([uk,x])=>{const pl=POOLU[uk]||[],um=mastered(pl),r=pl.length?um/pl.length:0;return `<div class="wu"><div class="wt">${esc(x.u.title)}<div class="bar"><i style="width:${Math.max(3,r*100)}%"></i></div></div><span class="pc">${Math.round(r*100)}%</span><button class="btn sm" data-act="unit" data-v="${esc(uk)}">תרגל</button></div>`}).join('')}</details>`}).join('')}</section>`;
  const all=tasksSorted(),dn=all.filter(t=>t.done).length,allQ=POOL.acc.concat(POOL.tax),mq=mastered(allQ),mp=allQ.length?Math.round(mq/allQ.length*100):0;
  const genC=`<section class="card s-acc"><h3>ההתקדמות הכללית</h3><div class="kv"><div><b>${I.flame.replace('<svg','<svg style="width:22px;height:22px;vertical-align:-3px"')} ${streakNow()}</b>ימים ברצף</div><div><b>${mp}%</b>שליטה בחומר</div></div></section>`;
- return h+`<div class="hstack"><p class="joke"><i aria-hidden="true">😄</i><span>${esc(JOKE)}</span></p>${cd}${todayC}${genC}</div>`;
+ return h+`<div class="hstack"><p class="joke"><i aria-hidden="true">😄</i><span>${esc(JOKE).replace(/^([^:]{2,30}): /,'<b>$1:</b> ')}</span></p>${cd}${todayC}${genC}</div>`;
 }
 const OFFS=[0,62,88,62,0,-62,-88,-62];
 let GV='path';
