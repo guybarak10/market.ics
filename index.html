@@ -166,7 +166,7 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .lt .bar.tb i{transition:none}
 .sinfo{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;color:var(--mute);margin-bottom:12px}
 p.sask{font-size:19px;margin:0 0 14px}
-.sdeck{position:relative;min-height:250px;display:grid;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sdeck{position:relative;min-height:225px;display:grid;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .scard{position:relative;background:var(--card);border:2px solid var(--line2);border-radius:22px;box-shadow:var(--sh2);padding:44px 20px 24px;display:grid;place-items:center;text-align:center;font-size:21px;font-weight:700;line-height:1.4;cursor:grab;transition:transform .2s,opacity .2s}
 .scard.drag{transition:none;cursor:grabbing}
 .scard.out0{transform:translateX(120%) rotate(14deg);opacity:0}.scard.out1{transform:translateX(-120%) rotate(-14deg);opacity:0}
@@ -178,6 +178,13 @@ p.sask{font-size:19px;margin:0 0 14px}
 .sbtns .btn svg{width:20px;height:20px}
 .sready{text-align:center;display:grid;gap:14px;justify-items:center;padding-top:4vh}
 .sready>svg{width:110px;height:110px}.sready.slead{padding-top:0;gap:10px}.sready.slead>svg{width:72px;height:72px}.sready h2{font-size:28px}.sready p{margin:0}
+/* לבבות המיון: לב שאבד נופל, נוטה הצידה והופך לאפור */
+.shp{--hoff:light-dark(#b4bac5,#505765);display:flex;justify-content:center;gap:20px;margin:22px 0 16px}
+.shp i{display:block;width:70px;height:70px;color:var(--bad)}.shp svg{width:100%;height:100%;display:block}
+.shp i.off{color:var(--hoff);transform:translateY(12px) rotate(-16deg)}
+.shp i.now{animation:hfall .9s cubic-bezier(.4,0,.6,1)}
+@keyframes hfall{0%{color:var(--bad);transform:none}20%{color:var(--bad);transform:scale(1.2)}60%{color:var(--bad);transform:translateY(34px) rotate(-30deg)}80%{color:var(--hoff);transform:translateY(4px) rotate(-10deg)}100%{color:var(--hoff);transform:translateY(12px) rotate(-16deg)}}
+@media(max-height:700px){.sdeck{min-height:190px}.scard{font-size:19px;padding:38px 16px 18px}.shp{margin:16px 0 14px}.shp i{width:50px;height:50px}}
 /* הבלש */
 .lfi .msg.tryc{flex:1 1 90px}
 .filt{display:grid;gap:8px}.filt .seg button{min-height:44px;padding:4px 6px;font-size:14px}
@@ -762,7 +769,7 @@ function vHub(){
  <div class="pbar"><i style="width:${pc}%"></i></div><p class="muted small" style="margin:0">${nx?`${fmtN(xp)} נקודות · עוד ${fmtN(nx.x-xp)} לדרגה "${esc(nx.n)}"`:`${fmtN(xp)} נקודות · הגעת לדרגה הגבוהה ביותר!`}</p>
  <div class="hrow"><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="ranks"><span>🏅 דרגות</span><small>הסולם המלא</small></button></div></section>
  ${gcard('path','var(--acc)','המסלול','שאלות מכל החומר, משחק אחרי משחק.',hasQ?`המשחק הנוכחי: ${n} · ${esc(roundPlan(n).label)}`:'עדיין אין חומר',hasQ)}
- ${DECKS.length?gcard('sort','#ffb000','מיון מהיר','90 שניות, מצבים מכל הנושאים. מחליקים כל אחד לצד הנכון.',sortStat(),true,'sstart'):''}
+ ${DECKS.length?gcard('sort','#ffb000','מיון מהיר','90 שניות ו-3 לבבות. מחליקים כל מצב לצד הנכון.',sortStat(),true,'sstart'):''}
  ${CASES.length?gcard('cases','var(--tax)','הבלש','מוצאים את השורה השגויה בפתרון של המתמחה, ומתקנים.',`${CASES.filter(c=>caseSt(c.id)).length} מתוך ${CASES.length} תיקים נפתרו`):''}
  </div>`;
 }
@@ -1180,12 +1187,12 @@ function finish(){
  });
  L.state='end';drawL();render();
 }
-function quit(){if(X){xClock(false);X=null;dr=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render();return}if(L&&L.state!=='end'&&L.pos>0)saveProg();L=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render()}
+function quit(){if(X&&X.g==='sort'&&X.st==='wrong'&&X.bad>=SORTHP){sortEnd();return}if(X){xClock(false);X=null;dr=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render();return}if(L&&L.state!=='end'&&L.pos>0)saveProg();L=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render()}
 
 /* ---------- מיון מהיר ---------- */
 // X הוא המשחק הפתוח מבין המשחקים החדשים. הוא מוצג באותו מסך מלא של המסלול (#les)
 let X=null,xTimer=0,xLast=0;
-const SORTMS=90000,ARR=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
+const SORTMS=90000,SORTHP=3,ARR=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
 // כל הכרטיסים מכל הנושאים יחד. SQ – הכרטיסים שעוד לא הוצגו, כדי שגם במשחק הבא לא יחזרו עד שהכול נגמר
 const SCARDS=DECKS.flatMap(d=>d.cards.map(c=>({...c,d})));
 let SQ=[];
@@ -1224,6 +1231,9 @@ function sortPlay(){if(!X||X.g!=='sort')return;X.st='play';X.lock=false;drawX();
 function sortPause(){if(X&&X.g==='sort'&&X.st==='play'){xTick();if(X.st==='play'){xClock(false);X.st='pause';drawX()}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sortPause()});
 window.addEventListener('pagehide',sortPause);
+const sortHearts=now=>`<div class="shp" role="img" aria-label="נשארו ${SORTHP-X.bad} לבבות מתוך ${SORTHP}">${Array.from({length:SORTHP},(_,k)=>{const off=k>=SORTHP-X.bad;return `<i class="${off?'off':''}${now&&k===SORTHP-X.bad?' now':''}">${I.heart}</i>`}).join('')}</div>`;
+// אחרי הסבר של טעות: ממשיכים, או מסיימים אם זו הייתה הטעות השלישית
+function sortCont(){if(!X||X.st!=='wrong')return;if(X.bad>=SORTHP){sortEnd();return}sortNext();sortPlay()}
 function sortNext(){const last=X.q.shift();if(!X.q.length)X.q=sortDeal(last);SQ=X.q.slice()}
 function sortAnswer(side){
  if(!X||X.g!=='sort'||X.st!=='play'||X.lock)return;
@@ -1239,6 +1249,7 @@ function sortAnswer(side){
 }
 function sortEnd(){
  if(!X||X.st==='end')return;
+ if(X.bad>=SORTHP)sortNext();
  X.st='end';X.lock=false;X.gain=Math.max(0,Math.min(20,X.ok-X.bad));X.prev=sortBest();X.rec=X.ok>X.prev;
  if(X.ok+X.bad)X.rankUp=endGame(X.gain,X.ok>=5,()=>{S.sort=maxMerge(S.sort,{[X.id]:X.ok})});
  drawX();
@@ -1262,7 +1273,7 @@ function drawSort(el){
  const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה">${I.x}</button><div class="bar tb" aria-hidden="true"><i id="sbar" style="width:${X.left/SORTMS*100}%"></i></div><span class="stime${s<=10?' low':''}" id="stime" role="timer" aria-live="off">${s}</span></div>`;
  if(X.st==='ready'||X.st==='pause'){
   const r=X.st==='ready';
-  el.innerHTML=top+`<div class="lb"><div class="lbi sready${r?' slead':''}">${GI.sort}<h2>${r?'מיון מהיר':'המשחק בהפסקה'}</h2><p>${r?'90 שניות של מצבים מכל הנושאים. השאלה והכפתורים מתחלפים בכל כרטיס.':'השעון עצור. ממשיכים מאותה נקודה.'}</p>${r?`<section class="card rkl" style="width:100%;text-align:start"><h3 style="margin:8px 0 2px">השיאים של כולם</h3><div id="sblist">${sortList()}</div></section><p class="muted small">${sortNote()}</p>`:''}<p class="muted small">מחליקים את הכרטיס ימינה או שמאלה, או לוחצים על הכפתורים. במחשב אפשר גם בחצי המקלדת.</p></div></div><div class="lf"><div class="lfi"><button class="btn pri wide" data-act="splay" data-focus>${r?'התחל':'המשך'}</button></div></div>`;
+  el.innerHTML=top+`<div class="lb"><div class="lbi sready${r?' slead':''}">${GI.sort}<h2>${r?'מיון מהיר':'המשחק בהפסקה'}</h2><p>${r?'90 שניות של מצבים מכל הנושאים. השאלה והכפתורים מתחלפים בכל כרטיס. יש 3 לבבות, וכל טעות מורידה לב. אחרי 3 טעויות המשחק נגמר, כמו כשנגמר הזמן.':'השעון עצור. ממשיכים מאותה נקודה.'}</p>${r?`<section class="card rkl" style="width:100%;text-align:start"><h3 style="margin:8px 0 2px">השיאים של כולם</h3><div id="sblist">${sortList()}</div></section><p class="muted small">${sortNote()}</p>`:''}<p class="muted small">מחליקים את הכרטיס ימינה או שמאלה, או לוחצים על הכפתורים. במחשב אפשר גם בחצי המקלדת.</p></div></div><div class="lf"><div class="lfi"><button class="btn pri wide" data-act="splay" data-focus>${r?'התחל':'המשך'}</button></div></div>`;
   return;
  }
  if(X.st==='end'){
@@ -1270,13 +1281,15 @@ function drawSort(el){
   const tiles=`<div class="tiles">${tile('var(--ok)','','נכונים',I.check,X.ok)}${tile('var(--sc)','--tk:var(--onsc)','דיוק',I.target,acc,'','%')}${tile('var(--fire)','','רצף הכי ארוך',I.star,X.best)}</div><p><b>${I.bolt.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} ${X.gain?'+'+X.gain+' נקודות':'בלי נקודות הפעם'}</b> · ${X.rec?'שיא אישי חדש!':`שיא אישי: ${Math.max(X.prev,X.ok)}`}</p>${X.ok<5?'<p class="muted small">כדי לשמור על הרצף היומי צריך לפחות 5 תשובות נכונות.</p>':''}`;
   const item=([i,ok])=>{const k=SCARDS[i],g=ok?k.a:1-k.a;return `<div class="mi"><p class="mx" style="margin:0">${esc(k.d.ask)}</p><p class="mq">${esc(k.s)}</p>${ok?'':`<div class="ma no">${LI(0)} <b>עניתי:</b> ${esc(k.d.cats[g])}</div>`}<div class="ma ok">${LI(1)} <b>${ok?'עניתי נכון:':'התשובה הנכונה:'}</b> ${esc(k.d.cats[k.a])}</div><p class="mx">${esc(k.ex)}</p></div>`};
   const mist=xMist(X.log.filter(x=>!x[1]).map(item))+(X.log.length?`<details class="mist all"><summary><i>${X.log.length}</i>כל השאלות שענית עליהן<span class="tg"></span></summary>${X.log.map(item).join('')}</details>`:'');
-  el.innerHTML=(X.rec&&X.ok>4?confetti():'')+top+xEnd(X.rec?'שיא חדש!':'נגמר הזמן!','מיון מהיר',tiles,mist,`<button class="btn" data-act="sstart">שוב</button><button class="btn pri" data-act="quit" data-focus>סיום</button>`,X.ok>=5);
+  el.innerHTML=(X.rec&&X.ok>4?confetti():'')+top+xEnd(X.rec?'שיא חדש!':X.bad>=SORTHP?'נגמרו הלבבות!':'נגמר הזמן!',X.rec&&X.bad>=SORTHP?'המשחק נגמר אחרי 3 טעויות':'מיון מהיר',tiles,mist,`<button class="btn" data-act="sstart">שוב</button><button class="btn pri" data-act="quit" data-focus>סיום</button>`,X.ok>=5);
   countUp();return;
  }
  const w=X.st==='wrong';
- const foot=w?`<div class="lf fb no"><div class="lfi"><div class="msg"><h3><i>${I.x}</i>התשובה: ${esc(d.cats[c.a])}</h3><p>${esc(c.ex)}</p></div><button class="btn badb" data-act="scont" data-focus>המשך</button></div></div>`
+ const foot=w?`<div class="lf fb no"><div class="lfi"><div class="msg"><h3><i>${I.x}</i>התשובה: ${esc(d.cats[c.a])}</h3><p>${esc(c.ex)}</p>${X.bad>=SORTHP?'<p><b>נגמרו הלבבות.</b></p>':''}</div><button class="btn badb" data-act="scont" data-focus>${X.bad>=SORTHP?'לסיכום':'המשך'}</button></div></div>`
  :`<div class="lf"><div class="lfi"><div class="sbtns"><button class="btn sc" data-act="sside" data-v="0">${ARR[0]}${esc(d.cats[0])}</button><button class="btn sc" data-act="sside" data-v="1">${esc(d.cats[1])}${ARR[1]}</button></div></div></div>`;
- el.innerHTML=top+`<div class="lb"><div class="lbi"><div class="sinfo"><span>${I.check.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-4px;color:var(--ok)"')} ${X.ok} נכונים</span><span>רצף: ${X.run}</span></div><div class="qk"><span class="tagc">${SUBJ[deckSub(d.course)]}</span></div><p class="qq sask">${esc(d.ask)}</p><div class="sdeck" id="sdeck"><div class="scard${w?' bad shake':''}" id="scard"><span class="stag t0">${esc(d.cats[0])}</span><span class="stag t1">${esc(d.cats[1])}</span><span>${esc(c.s)}</span></div></div></div></div>`+foot;
+ el.innerHTML=top+`<div class="lb"><div class="lbi"><div class="sinfo"><span>${I.check.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-4px;color:var(--ok)"')} ${X.ok} נכונים</span><span>רצף: ${X.run}</span></div><div class="qk"><span class="tagc">${SUBJ[deckSub(d.course)]}</span></div><p class="qq sask">${esc(d.ask)}</p><div class="sdeck" id="sdeck"><div class="scard${w?' bad shake':''}" id="scard"><span class="stag t0">${esc(d.cats[0])}</span><span class="stag t1">${esc(d.cats[1])}</span><span>${esc(c.s)}</span></div></div>${sortHearts(w)}</div></div>`+foot;
+ // כשההסבר ארוך, גוללים כך שהלב שנפל ייראה
+ if(w){const lb=el.querySelector('.lb');lb.scrollTop=lb.scrollHeight}
 }
 /* ---------- הבלש ---------- */
 // S.cases: 1 – נפתר, 2 – נפתר בלי טעות
@@ -1369,7 +1382,7 @@ document.addEventListener('click',ev=>{
   case'sstart':sortStart();break;
   case'splay':sortPlay();break;
   case'sside':sortAnswer(Number(v));break;
-  case'scont':sortNext();sortPlay();break;
+  case'scont':sortCont();break;
   case'copen':caseOpen(v);break;
   case'cpick':X.sel=Number(v);drawX();break;
   case'ccheck':caseCheck();break;
