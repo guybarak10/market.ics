@@ -1069,7 +1069,7 @@ function next(){
 function finish(){
  const uniq=new Set(L.queue.map(x=>x.join(':'))).size;
  L.acc=Math.round(L.first/uniq*100);
- L.gain=10+L.hearts*2;
+ L.gain=10+L.hearts*3;
  PD.xp+=L.gain;
  const rk0=rankIdx(S.xp||0);S.xp+=L.gain;L.rankUp=rankIdx(S.xp)>rk0?RANKS[rankIdx(S.xp)].n:'';bump();
  if(L.mode==='round'){S.rounds=(S.rounds||0)+1;PD.rounds++}
