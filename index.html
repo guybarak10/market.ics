@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>לומדים חשבונאות</title>
-<meta name="claude:search" content="אפליקציית לימוד חשבונאות ומיסים בעברית בסגנון משחק: מסלול משחקים מתפתל עם שאלות ידע – בחירה, נכון/לא נכון, התאמת זוגות ובניית פקודות יומן בכרטיס T, עם לבבות, נקודות, רצף ימים וחזרה מרווחת. מצב מיקוד שמכוון את המשחקים לקורס של המבחן הקרוב, מדד מוכנות למבחן, סיכום טעויות בסוף כל משחק ודירוג כללי בין המשתתפים. כוללת לוח שנה עם המבחנים והשיעורים מתחנת המידע, מערכת שעות שבועית ומחולל לו״ז לימודים עד המבחן.">
+<meta name="claude:search" content="אפליקציית לימוד חשבונאות ומיסים בעברית בסגנון משחק: מסלול משחקים מתפתל עם שאלות ידע – בחירה, נכון/לא נכון, התאמת זוגות ובניית פקודות יומן בכרטיס T, עם לבבות, נקודות, רצף ימים וחזרה מרווחת. מצב מיקוד שמכוון את המשחקים לקורס של המבחן הקרוב, מדד מוכנות למבחן, סיכום טעויות בסוף כל משחק ודירוג כללי בין המשתתפים. כוללת לוח שנה עם המבחנים והשיעורים מתחנת המידע.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
@@ -152,7 +152,57 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .pr{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:12px}
 /* games */
 .course{max-width:620px;margin:0 auto}
-.gbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gbtns{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.gbtns .btn:not(.back) svg{display:none}}
+.gbtns .btn.back{padding:0;justify-content:center}.gbtns .btn.back svg{width:22px;height:22px}
+/* רשימות של חפיסות ותיקים */
+.glist{display:grid;gap:12px}
+.gitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;border-inline-start:6px solid var(--sc)}
+.gitem h3{font-size:18px;margin:0}.gitem p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.gitem .btn{min-height:46px}
+/* מיון מהיר */
+.stime{flex:none;min-width:52px;text-align:center;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.stime.low{color:var(--bad)}
+.lt .bar.tb i{transition:none}
+.sinfo{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;color:var(--mute);margin-bottom:12px}
+p.sask{font-size:19px;margin:0 0 14px}
+.sdeck{position:relative;min-height:225px;display:grid;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scard{position:relative;background:var(--card);border:2px solid var(--line2);border-radius:22px;box-shadow:var(--sh2);padding:44px 20px 24px;display:grid;place-items:center;text-align:center;font-size:21px;font-weight:700;line-height:1.4;cursor:grab;transition:transform .2s,opacity .2s}
+.scard.drag{transition:none;cursor:grabbing}
+.scard.out0{transform:translateX(120%) rotate(14deg);opacity:0}.scard.out1{transform:translateX(-120%) rotate(-14deg);opacity:0}
+.scard.bad{border-color:var(--bad)}
+.stag{position:absolute;top:12px;font-size:15px;font-weight:800;border-radius:999px;padding:3px 12px;background:var(--scl);color:var(--sc);opacity:0}
+.stag.t0{right:14px}.stag.t1{left:14px}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.lfi .sbtns .btn{min-width:0;margin:0;min-height:68px;font-size:18px;padding:6px 8px;line-height:1.2}
+.sbtns .btn svg{width:20px;height:20px}
+.sready{text-align:center;display:grid;gap:14px;justify-items:center;padding-top:4vh}
+.sready>svg{width:110px;height:110px}.sready.slead{padding-top:0;gap:10px}.sready.slead>svg{width:72px;height:72px}.sready h2{font-size:28px}.sready p{margin:0}
+/* לבבות המיון: לב שאבד נופל, נוטה הצידה והופך לאפור */
+.shp{--hoff:light-dark(#b4bac5,#505765);display:flex;justify-content:center;gap:20px;margin:22px 0 16px}
+.shp i{display:block;width:70px;height:70px;color:var(--bad)}.shp svg{width:100%;height:100%;display:block}
+.shp i.off{color:var(--hoff);transform:translateY(12px) rotate(-16deg)}
+.shp i.now{animation:hfall .9s cubic-bezier(.4,0,.6,1)}
+@keyframes hfall{0%{color:var(--bad);transform:none}20%{color:var(--bad);transform:scale(1.2)}60%{color:var(--bad);transform:translateY(34px) rotate(-30deg)}80%{color:var(--hoff);transform:translateY(4px) rotate(-10deg)}100%{color:var(--hoff);transform:translateY(12px) rotate(-16deg)}}
+@media(max-height:700px){.sdeck{min-height:190px}.scard{font-size:19px;padding:38px 16px 18px}.shp{margin:16px 0 14px}.shp i{width:50px;height:50px}}
+/* הבלש */
+.lfi .msg.tryc{flex:1 1 90px}
+.filt{display:grid;gap:8px}.filt .seg button{min-height:44px;padding:4px 3px;font-size:14px;white-space:nowrap}
+.lvl{letter-spacing:2px}.cst{display:inline-flex;align-items:center;gap:4px;font-weight:700}.cst svg{width:16px;height:16px}
+.cst.cx{color:var(--bad)}.cst.c1{color:var(--ok)}.cst.c2{color:light-dark(#8a6800,#ffd84d)}
+.story{background:var(--paper);border:2px solid var(--line2);border-radius:18px;padding:14px 16px;margin:0 0 16px;font-size:17px}
+.story.wl{border-color:var(--ok);background:var(--okbg)}
+.story b{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.opts.cl .opt{font-size:16px;min-height:56px}
+.opt.found{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}.opt.found .ic{background:var(--bad)}
+.opt.off{opacity:.55}.opt.off .ic{background:var(--mute)}
+/* מסך בחירת המשחק */
+.hrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hrow .btn{flex-direction:column;gap:1px;padding:7px 6px;line-height:1.25}.hrow .btn span{display:flex;align-items:center;gap:6px}.hrow .btn small{font-size:12px;font-weight:500;color:var(--mute)}.hrow .btn svg{width:18px;height:18px}
+.gcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 14px;align-items:center;border-top:6px solid var(--gc)}
+.gcard>svg{width:84px;height:84px;grid-row:span 2}
+.gcard h3{font-size:22px;margin:0}.gcard p{margin:0;font-size:15px;color:var(--mute)}
+.gcard .gst{font-weight:700;font-size:15px}.gcard .btn{grid-column:1/-1;margin-top:8px}
 /* הכפתורים נשארים צמודים מתחת לכותרת בזמן הגלילה */
 .course>.gbtns{position:sticky;top:var(--hh,56px);z-index:9;background:var(--bg);margin:-12px -16px 0;padding:12px 16px 14px}
 .tocur{position:fixed;inset-inline:0;bottom:calc(86px + env(safe-area-inset-bottom));margin-inline:auto;width:max-content;z-index:12;border-radius:999px;padding-inline:22px}
@@ -301,6 +351,7 @@ main.wrap{padding-top:12px;padding-bottom:64px}
 .mist summary .tg{margin-inline-start:auto;color:var(--acc);font-weight:700;font-size:15px}
 .mist summary .tg::before{content:"הצג"}
 .mist[open] summary .tg::before{content:"הסתר"}
+.mist.all summary i{background:var(--scl)!important;color:var(--sc)!important;font-size:14px;font-weight:800}
 .mist summary i{width:28px;height:28px;border-radius:50%;background:var(--badbg);color:var(--bad);display:grid;place-items:center;font-style:normal}
 .mi{border-top:1px solid var(--line);padding:14px 18px}
 .mi .mq{font-weight:700;margin:0 0 8px}
@@ -369,26 +420,6 @@ textarea.in{min-height:150px;line-height:1.5}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row>label{flex:1 1 140px}
 .fa{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-/* plan */
-.gen{display:grid;gap:14px;align-content:start}
-.wds{display:flex;gap:6px;flex-wrap:wrap}
-.wds label{display:block}
-.wds input{position:absolute;opacity:0}
-.wds span{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--line2);border-radius:12px;font-weight:700;background:var(--card);cursor:pointer;box-shadow:0 3px 0 var(--line2)}
-.wds input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 60%,#000)}
-.wds input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
-.prog{display:grid;gap:4px;margin-bottom:10px}
-.grp{margin-top:14px}
-.grp h3{font-size:16px;margin:0 0 2px;display:flex;gap:8px;align-items:center}
-.grp h3 small{font-weight:500;color:var(--mute);font-size:14px}
-.grp.late h3{color:var(--bad)}
-.grp.today h3::before{content:"";width:10px;height:10px;background:var(--y);border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--yd)}
-.task{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-.task .tt{flex:1}
-.task .tg{font-size:13px;color:var(--mute);display:block}
-.task.d .tt>span{text-decoration:line-through;color:var(--mute)}
-.del{border:0;background:none;width:40px;height:40px;color:var(--mute);display:grid;place-items:center;flex:none;border-radius:10px}
-.del svg{width:18px;height:18px}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:500;z-index:30;max-width:calc(100% - 32px);box-shadow:var(--sh2)}
 @media all{#toast{bottom:calc(96px + env(safe-area-inset-bottom))}}
 #toast[hidden]{display:none}
@@ -415,6 +446,8 @@ textarea.in{min-height:150px;line-height:1.5}
 <script src="schedule.js"></script>
 <script src="jokes.js"></script>
 <script src="hints.js"></script>
+<script src="sort.js"></script>
+<script src="detective.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -504,10 +537,10 @@ const RANKS=[
 ];
 const rankIdx=xp=>{let k=0;RANKS.forEach((r,i)=>{if(xp>=r.x)k=i});return k};
 let warned=false;
-const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{},...(S.retro?{retro:1}:{})});
+const prog=()=>({xp:S.xp,done:S.done,streak:S.streak,last:S.last,rounds:S.rounds||0,qs:S.qs||{},sort:S.sort||{},cases:S.cases||{},...(S.cr?{cr:S.cr}:{}),...(S.sr?{sr:S.sr}:{}),...(S.retro?{retro:1}:{})});
 // שינויים שעוד לא הגיעו לענן. נשמרים בנפרד ומתווספים לנתונים מהענן, כדי שמשחק או משימה מלפני החיבור לא יאבדו
 const PKEY='acc-study-pend';
-const PD0=()=>({xp:0,rounds:0,qs:{},done:{}});
+const PD0=()=>({xp:0,rounds:0,qs:{},done:{},extra:0});
 let PD=PD0(),PT={};
 try{const r=JSON.parse(localStorage.getItem(PKEY));if(r&&r.p){PD={...PD0(),...r.p};PT=r.t||{}}}catch(e){}
 const savePend=()=>{try{localStorage.setItem(PKEY,JSON.stringify({p:PD,t:PT}))}catch(e){}};
@@ -528,14 +561,24 @@ function applyRetro(){
  if(b)toast(`הנקודות ממשחקים קודמים עודכנו: +${fmtN(b)}`);
  return true;
 }
+// שיאים ותיקים שנפתרו רק עולים, ולכן במיזוג לוקחים תמיד את הגבוה
+const maxMerge=(a,b)=>{const o={...(a||{})};for(const k in b||{})o[k]=Math.max(Number(o[k])||0,Number(b[k])||0);return o};
 function applyProg(d){
  if(d.retro)S.retro=1;
+ // sr – מספר האיפוס של השיא במיון מהיר, באותו אופן כמו cr של התיקים
+ const rs=Number(d.sr)||0,ls0=Number(S.sr)||0;
+ if(rs>ls0){S.sr=rs;S.sort=maxMerge(d.sort,{})}
+ else if(rs===ls0)S.sort=maxMerge(d.sort,S.sort);
+ // cr – מספר האיפוס של התיקים. איפוס חדש יותר מוחק את התיקים הישנים במכשיר, במקום למזג אותם בחזרה
+ const rc=Number(d.cr)||0,lc=Number(S.cr)||0;
+ if(rc>lc){S.cases={...(d.cases||{})};S.cr=rc;CTRY={};try{localStorage.removeItem(CKEY)}catch(e){}}
+ else if(rc===lc)S.cases=maxMerge(d.cases,S.cases);
  const lq=S.qs||{},ll=S.last,ls=S.streak;
  S.xp=(d.xp||0)+PD.xp;S.rounds=(d.rounds||0)+PD.rounds;
  S.done={...(d.done||{})};for(const k in PD.done)S.done[k]=Math.max(S.done[k]||0,PD.done[k]);
  S.qs=JSON.parse(JSON.stringify(d.qs||{}));for(const k in PD.qs)if(lq[k])S.qs[k]=lq[k];
  S.streak=d.streak||0;S.last=d.last||'';
- if(PD.xp&&ll>S.last){S.streak=S.last===addD(ll,-1)?S.streak+1:ls;S.last=ll}
+ if((PD.xp||PD.extra)&&ll>S.last){S.streak=S.last===addD(ll,-1)?S.streak+1:ls;S.last=ll}
 }
 function saveFail(e){
  if(e&&e.code==='quota_exceeded')toast('אין מקום לשמור עוד – מחק משימות ישנות');
@@ -550,12 +593,13 @@ function saveProg(){
   try{await db.doc(P.prog).set(prog())}
   catch(e){
    if(denied(e)&&!OWN)RO=true;
-   PD={xp:PD.xp+sent.xp,rounds:PD.rounds+sent.rounds,qs:{...sent.qs,...PD.qs},done:{...sent.done,...PD.done}};
+   PD={xp:PD.xp+sent.xp,rounds:PD.rounds+sent.rounds,qs:{...sent.qs,...PD.qs},done:{...sent.done,...PD.done},extra:PD.extra||sent.extra};
    if(lastR&&!RO)applyProg(lastR);
    saveLocal();savePend();saveFail(e);
   }
  });
 }
+// הלו״ז הוסר מהתצוגה. משימות שכבר נשמרו נשארות בחשבון ולא נמחקות
 function putTask(id,data){
  saveLocal();
  if(!db||!cloudT||RO){PT[id]=data||0;savePend();if(RO)saveFail();return}
@@ -634,10 +678,6 @@ window.addEventListener('scroll',curBtn,{passive:true});
 {const hd=document.querySelector('header'),f=()=>{document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');curBtn()};window.addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(hd);f()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!busy())render()},0));
 
-function taskRow(t,cls='task'){
- const e=EX()[t.examId];
- return `<div class="${cls}${t.done?' d':''}"><input class="rc" type="checkbox" id="tk-${esc(t.id)}" data-act="tick" data-id="${esc(t.id)}" ${t.done?'checked':''} aria-label="בוצע"><label class="tt" for="tk-${esc(t.id)}" style="display:block;cursor:pointer"><span>${esc(t.title)}</span>${e?`<small class="tg">${esc(e.course)}</small>`:''}</label>${t.lessonId&&LES[t.lessonId]?`<button class="btn sm" data-act="les" data-id="${esc(t.lessonId)}">תרגל</button>`:''}${cls==='task'?`<button class="del" data-act="deltask" data-id="${esc(t.id)}" aria-label="מחק משימה">${I.x}</button>`:''}</div>`;
-}
 function ring(p){const r=62,c=2*Math.PI*r;return `<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--scl)" stroke-width="16"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--sc)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" style="transition:stroke-dashoffset .8s"/></svg>`}
 function greet(){const h=new Date().getHours();return h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'}
 function weakUnits(units,n){
@@ -668,20 +708,19 @@ function vHome(){
  const up=upcoming(),nx=up[0];
  const cd=nx?(()=>{const n=diff(today(),nx.date);return `<section class="cdown" aria-label="המבחן הקרוב"><div class="cdn"><b>${n}</b><span>${n===1?'יום':'ימים'}</span></div><div class="cdi"><h2>${n===0?'היום המבחן ב'+esc(nx.course):'עד המבחן ב'+esc(nx.course)}</h2><div class="meta">${nice(nx.date)}${nx.time?' · '+esc(nx.time):''}${nx.kind?' · '+esc(nx.kind):''}</div><button class="link" data-go="calendar">ללוח המבחנים</button></div></section>`})()
   :`<section class="cdown"><div class="cdi"><h2>אין מבחנים קרובים</h2><div class="meta">המבחנים מתעדכנים אוטומטית מתחנת המידע.</div><button class="link" data-go="calendar">ללוח השנה</button></div></section>`;
- const tt0=tasksSorted().filter(t=>t.date===today()),tt=tt0.filter(t=>!t.done);
  const ss=SES[today()]||[],hs=HOL[today()]||[];
  const todayC=`<section class="card"><h3>היום</h3>${hs.map(x=>`<div class="hol${x.off?' off':''}" style="margin-bottom:8px">${esc(x.title)}</div>`).join('')}
   ${ss.length?`<div class="sub">שיעורים</div><div class="list">${ss.map(x=>`<div class="li"><span class="tm">${esc(x.st)}<small>${esc(x.en)}</small></span><div class="tt"><span>${esc(x.c)}${x.ty==='תרגיל'?' · תרגיל':''}</span><small>${esc(x.rm)}</small></div></div>`).join('')}</div>`:''}
-  <div class="sub">משימות לימוד</div>${tt.length?`<div class="list">${tt.slice(0,5).map(t=>taskRow(t,'li')).join('')}</div>${tt.length>5?`<button class="link" data-go="plan">ועוד ${tt.length-5}</button>`:''}`:(tt0.length?`<p class="muted small" style="margin:4px 0 0">סיימת את כל המשימות של היום. כל הכבוד!</p>`:`<p class="muted small" style="margin:4px 0 10px">אין משימות להיום.</p><button class="btn sm" data-go="plan">לבניית לו״ז</button>`)}</section>`;
+  ${ss.length||hs.length?'':'<p class="muted" style="margin:0">אין שיעורים היום.</p>'}</section>`;
  const progC=`<section class="card"><div class="kv"><div><b>${S.rounds||0}</b>משחקים</div><div><b>${fmtN(S.xp)}</b>נקודות</div><div><b>${streakNow()}</b>ימי רצף</div></div>
   ${['acc','tax'].map(k=>{const t=POOL[k].length,mm=mastered(POOL[k]);const us=Object.entries(UNITS).filter(([uk,x])=>subOf(x.c)===k);
    return `<details class="sp s-${k}"><summary><div class="pr"><b>${SUBJ[k]}</b><div class="bar"><i style="width:${t?Math.max(2,mm/t*100):0}%"></i></div><span class="muted">${t?`${mm}/${t}`:'אין חומר'}</span></div></summary>${us.map(([uk,x])=>{const pl=POOLU[uk]||[],um=mastered(pl),r=pl.length?um/pl.length:0;return `<div class="wu"><div class="wt">${esc(x.u.title)}<div class="bar"><i style="width:${Math.max(3,r*100)}%"></i></div></div><span class="pc">${Math.round(r*100)}%</span><button class="btn sm" data-act="unit" data-v="${esc(uk)}">תרגל</button></div>`}).join('')}</details>`}).join('')}</section>`;
- const all=tasksSorted(),dn=all.filter(t=>t.done).length,allQ=POOL.acc.concat(POOL.tax),mq=mastered(allQ),mp=allQ.length?Math.round(mq/allQ.length*100):0;
+ const allQ=POOL.acc.concat(POOL.tax),mq=mastered(allQ),mp=allQ.length?Math.round(mq/allQ.length*100):0;
  const genC=`<section class="card s-acc"><h3>ההתקדמות הכללית</h3><div class="kv"><div><b>${I.flame.replace('<svg','<svg style="width:22px;height:22px;vertical-align:-3px"')} ${streakNow()}</b>ימים ברצף</div><div><b>${mp}%</b>שליטה בחומר</div></div></section>`;
  return h+`<div class="hstack"><p class="joke"><i aria-hidden="true">😄</i><span>${esc(JOKE).replace(/^([^:.,?!&]{2,30}): /,'<b>$1:</b> ')}</span></p>${cd}${todayC}${genC}</div>`;
 }
 const OFFS=[0,62,88,62,0,-62,-88,-62];
-let GV='path';
+let GV='hub',GVB='hub';
 function courseCard(c){
  const pool=POOLC[c.id]||[],m=mastered(pool),pc=pool.length?Math.round(m/pool.length*100):0,cls='s-'+subOf(c);
  const ex=upcoming().find(e=>courseFor(e.course)===c),days=ex?diff(today(),ex.date):null;
@@ -695,11 +734,34 @@ function vProgress(){
  const cs=C.filter(c=>POOLC[c.id]).sort((a,b)=>(subOf(a)==='acc'?0:1)-(subOf(b)==='acc'?0:1));
  return `<div class="hstack"><div class="ch" style="margin:0"><h2>ההתקדמות שלי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>${st}${cs.map(courseCard).join('')}</div>`;
 }
+const backBtn=()=>`<button class="btn sm" data-act="gview" data-v="${GVB}">${GVB==='path'?'חזרה למסלול':'חזרה למשחקים'}</button>`;
+const BACKI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* ---------- מסך בחירת המשחק ---------- */
+const DECKS=window.SORT||[],CASES=window.CASES||[];
+const GI={
+ path:'<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M22 70C70 66 66 46 40 44S20 24 60 16" fill="none" stroke="var(--line2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/><circle cx="22" cy="68" r="11" fill="var(--acc)"/><path d="m17 68 4 4 7-8" fill="none" stroke="var(--onsc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="44" r="11" fill="var(--tax)"/><path d="m37 44 4 4 7-8" fill="none" stroke="var(--onsc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="18" r="14" fill="#ffe600" stroke="#d4bd00" stroke-width="2"/><path d="m62 10 2.4 5 5.5.7-4 3.8 1 5.4-4.9-2.7-4.9 2.7 1-5.4-4-3.8 5.5-.7z" fill="#1c2230"/></svg>',
+ sort:'<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="8" y="24" width="30" height="42" rx="6" fill="var(--bad)" opacity=".25" transform="rotate(-14 23 45)"/><rect x="46" y="24" width="30" height="42" rx="6" fill="var(--ok)" opacity=".3" transform="rotate(14 61 45)"/><rect x="25" y="16" width="34" height="48" rx="7" fill="#ffe600" stroke="#1c2230" stroke-width="3"/><path d="M33 30h18M33 38h18M33 46h11" stroke="#1c2230" stroke-width="3" stroke-linecap="round"/><path d="M12 76h16m-16 0 5-4m-5 4 5 4M72 76H56m16 0-5-4m5 4-5 4" stroke="var(--mute)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ cases:'<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="12" y="10" width="44" height="58" rx="7" fill="var(--card)" stroke="var(--line2)" stroke-width="3"/><path d="M21 24h26M21 34h26M21 54h14" stroke="var(--mute)" stroke-width="3.5" stroke-linecap="round"/><path d="M21 44h26" stroke="var(--bad)" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="48" r="16" fill="#ffe600" fill-opacity=".35" stroke="#1c2230" stroke-width="5"/><circle cx="50" cy="48" r="16" fill="none" stroke="#ffe600" stroke-width="2"/><path d="m62 60 12 13" stroke="#1c2230" stroke-width="8" stroke-linecap="round"/><path d="m62 60 12 13" stroke="#ffe600" stroke-width="3" stroke-linecap="round"/></svg>',
+};
+function gcard(id,color,name,desc,stat,on=true,act='gview'){
+ return `<section class="card gcard" style="--gc:${color}">${GI[id]}<div><h3>${name}</h3><p>${desc}</p></div><div class="gst">${stat}</div><button class="btn pri" data-act="${act}" data-v="${id}" ${on?'':'disabled'} aria-label="שחק: ${name}">שחק</button></section>`;
+}
+function vHub(){
+ const xp=S.xp||0,k=rankIdx(xp),nx=RANKS[k+1],pc=nx?Math.round((xp-RANKS[k].x)/(nx.x-RANKS[k].x)*100):100;
+ const n=(S.rounds||0)+1,hasQ=POOL.acc.length||POOL.tax.length;
+ return `<div class="hstack"><section class="card rkb"><small class="muted">דרגה ${k+1} מתוך ${RANKS.length}, משותפת לכל המשחקים</small><h2>🏅 ${esc(RANKS[k].n)}</h2>
+ <div class="pbar"><i style="width:${pc}%"></i></div><p class="muted small" style="margin:0">${nx?`${fmtN(xp)} נקודות · עוד ${fmtN(nx.x-xp)} לדרגה "${esc(nx.n)}"`:`${fmtN(xp)} נקודות · הגעת לדרגה הגבוהה ביותר!`}</p>
+ <div class="hrow"><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="ranks"><span>🏅 דרגות</span><small>הסולם המלא</small></button></div></section>
+ ${gcard('path','var(--acc)','המסלול','שאלות מכל החומר, משחק אחרי משחק.',hasQ?`המשחק הנוכחי: ${n} · ${esc(roundPlan(n).label)}`:'עדיין אין חומר',hasQ)}
+ ${DECKS.length?gcard('sort','#ffb000','מיון מהיר','90 שניות ו-3 לבבות. מחליקים כל מצב לצד הנכון.',sortStat(),true,'sstart'):''}
+ ${CASES.length?gcard('cases','var(--tax)','הבלש','מוצאים את השורה השגויה בפתרון של המתמחה, ומתקנים.',(()=>{const b=CASES.filter(c=>caseSt(c.id)===CFAIL).length;return `${CASES.filter(c=>caseSt(c.id)>=1).length} מתוך ${CASES.length} תיקים נפתרו${b?` · ${b} שגויים`:''}`})()):''}
+ </div>`;
+}
 function vRanks(){
  const xp=S.xp||0,k=rankIdx(xp),nx=RANKS[k+1];
  const pc=nx?Math.round((xp-RANKS[k].x)/(nx.x-RANKS[k].x)*100):100;
  const rows=RANKS.map((r,i)=>`<div class="rki${i<k?' got':''}${i===k?' cur':''}${i>k?' lock':''}"><span class="rkn">${i+1}</span><div><b>${esc(r.n)}</b><small>${i===k?'הדרגה שלך':i<k?'הושגה':fmtN(r.x)+' נקודות'}</small></div><i>${i<=k?I.check:'🔒'}</i></div>`).reverse().join('');
- return `<div class="hstack"><div class="ch" style="margin:0"><h2>דרגות</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>
+ return `<div class="hstack"><div class="ch" style="margin:0"><h2>דרגות</h2>${backBtn()}</div>
  <section class="card rkb"><small class="muted">הדרגה שלך · ${k+1} מתוך ${RANKS.length}</small><h2>🏅 ${esc(RANKS[k].n)}</h2>
  ${nx?`<div class="pbar"><i style="width:${pc}%"></i></div><p class="muted small">${I.bolt} ${fmtN(xp)} נקודות · עוד ${fmtN(nx.x-xp)} לדרגה "${esc(nx.n)}"</p>`:`<p class="muted small">הגעת לדרגה הגבוהה ביותר!</p>`}</section>
  <section class="card rkl">${rows}</section></div>`;
@@ -711,7 +773,7 @@ const cleanNick=t=>String(t??'').replace(/[\p{C}\p{Zl}\p{Zp}]/gu,'').replace(/\s
 const num0=v=>Math.min(1e9,Math.max(0,Math.floor(Number(v))||0));
 function boardRow(id,x){
  const l=String(x.last||''),alive=!l||l>=addD(today(),-1);
- return{id,nick:[...cleanNick(x.nick)].slice(0,16).join('')||'ללא כינוי',total:num0(x.totalXp),streak:alive?num0(x.streak):0};
+ return{id,nick:[...cleanNick(x.nick)].slice(0,16).join('')||'ללא כינוי',total:num0(x.totalXp),streak:alive?num0(x.streak):0,sort:num0(x.sort)};
 }
 function boardRows(){
  const a=(BD.rows||[]).map(([id,x])=>boardRow(id,x)).sort((a,b)=>b.total-a.total||b.streak-a.streak||(a.id<b.id?-1:1));
@@ -719,7 +781,7 @@ function boardRows(){
  return a;
 }
 const myRaw=()=>{const r=BD.me&&(BD.rows||[]).find(([id])=>id===BD.me);return r?r[1]:null};
-const boardBody=nick=>({nick,totalXp:S.xp||0,streak:streakNow(),last:S.last||''});
+const boardBody=nick=>({nick,totalXp:S.xp||0,streak:streakNow(),last:S.last||'',sort:sortBest()});
 let bchain=Promise.resolve();
 // סוף משחק: מעדכן רק שורה שכבר קיימת. אם הנתונים עוד לא נטענו, העדכון ממתין להם
 function boardPush(){
@@ -749,6 +811,7 @@ const boardSig=()=>[BD.st,BD.no,BD.sure,cloudP,!!myRaw(),myRaw()&&myRaw().nick].
 function boardDraw(force){
  const l=$('#bdlist');if(l)l.innerHTML=boardList();
  const t=$('#bdtop');if(t)t.textContent=boardPlaceTxt();
+ const sl=$('#sblist');if(sl)sl.innerHTML=sortList();
  const p=$('#bdplace');if(p)p.textContent=boardPlace();
  if(l&&(force||bsig!==boardSig()))render();
 }
@@ -757,10 +820,10 @@ function vBoard(){
  bsig=boardSig();
  const me=myRaw(),off=BD.st==='off'&&!BD.rows;
  const form=`<form id="bdf" class="bdf"><label for="bd-nick">${me?'כינוי חדש':'בחר כינוי'}<input class="in" id="bd-nick" autocomplete="off" maxlength="40" placeholder="2–16 תווים" value="${esc(BD.draft??(me?me.nick:''))}"></label>
-  ${me?'':'<p class="muted small">מה כולם יראו: הכינוי, סך הנקודות, הדרגה והרצף. נשמר גם תאריך המשחק האחרון, כדי לדעת אם הרצף עדיין בתוקף. הטעויות והמשימות שלך לא נחשפות. ההצטרפות היא רק מבחירה, ואחריה אפשר לשנות כינוי אבל לא לצאת מהדירוג.</p>'}
+  ${me?'':'<p class="muted small">מה כולם יראו: הכינוי, סך הנקודות, הדרגה, הרצף והשיא במיון מהיר. נשמר גם תאריך המשחק האחרון, כדי לדעת אם הרצף עדיין בתוקף. הטעויות שלך לא נחשפות. ההצטרפות היא רק מבחירה, ואחריה אפשר לשנות כינוי אבל לא לצאת מהדירוג.</p>'}
   <div class="row"><button class="btn pri" ${BD.sure&&cloudP&&!BD.busy?'':'disabled'}>${me?'שמור כינוי':'הצטרף לדירוג'}</button>${me?'<button type="button" class="btn" data-act="bdcancel">ביטול</button>':''}</div></form>`;
  const note=BD.no?`<p>${NOWRITE}</p>`:'';
- return `<div class="hstack"><div class="ch" style="margin:0"><h2>דירוג</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div>
+ return `<div class="hstack"><div class="ch" style="margin:0"><h2>דירוג</h2>${backBtn()}</div>
  <section class="card rkb bdf"><div><small class="muted" id="bdtop">${boardPlaceTxt()}</small><h2 style="margin-bottom:0">${fmtN(S.xp||0)} נקודות</h2><span class="bdk">🏅 ${esc(RANKS[rankIdx(S.xp||0)].n)}</span></div>${me||off?'':note||form}</section>
  <section class="card rkl" id="bdlist" aria-label="טבלת הדירוג">${boardList()}</section>
  <section class="card bdf">${me?note||(BD.edit?form:'<button class="btn wide" data-act="bdedit">שינוי כינוי</button>'):''}<button class="btn wide" data-act="share">${SHI} שתף תוצאה</button></section></div>`;
@@ -780,11 +843,15 @@ function boardConnect(d,id){
   if(s.metadata.fromCache&&s.empty)return;
   clearTimeout(t);BD.st='ok';BD.rows=s.docs.map(x=>[x.id,x.data()||{}]);
   if(!s.metadata.fromCache)BD.sure=true;
+  // שיא שנקבע לפני שהשיאים הוצגו לכולם: מעדכנים פעם אחת
+  if(BD.sure&&!BD.synced&&cloudP){BD.synced=true;const r=myRaw();if(r&&sortBest()>num0(r.sort))BD.due=true}
   if(BD.due)boardPush();
   boardDraw();
  },()=>{clearTimeout(t);BD.st='off';BD.sure=false;boardDraw()});
 }
 function vGames(){
+ if(GV==='hub')return vHub();
+ if(GV==='cases')return vCases();
  if(GV==='board')return vBoard();
  if(GV==='progress')return vProgress();
  if(GV==='ranks')return vRanks();
@@ -795,7 +862,7 @@ function vGames(){
  if(GV==='focus')return `<div class="hstack"><div class="ch" style="margin:0"><h2>תרגל לפי</h2><button class="btn sm" data-act="gview" data-v="path">חזרה למסלול</button></div><section class="card gtop"><h2>המשחק הבא: משחק ${R+1} · ${esc(np.label)}</h2>
   <div class="foc"><label for="focus-sel">תרגל לפי</label><select class="sel" id="focus-sel"><option value="auto" ${FOC==='auto'?'selected':''}>אוטומטי (לפי המבחן הקרוב)</option><optgroup label="קורס">${C.filter(c=>POOLC[c.id]).map(c=>`<option value="c:${esc(c.id)}" ${FOC==='c:'+c.id?'selected':''}>${SUBJ[subOf(c)]} (${esc(shortName(c))})</option>`).join('')}</optgroup>${['acc','tax'].map(sb=>{const ts=Object.entries(TOPICS).filter(([k,x])=>subOf(x.c)===sb);return ts.length?`<optgroup label="נושאים ב${SUBJ[sb]}">${ts.map(([k,x])=>`<option value="t:${esc(k)}" ${FOC==='t:'+k?'selected':''}>${esc(x.t)}</option>`).join('')}</optgroup>`:''}).join('')}</select></div>
   <div class="fstat ${fs.cls}">${I.target}<div>${fs.html}</div></div></section>`+'</div>';
- let h=`<div class="course"><div class="gbtns"><button class="btn" data-act="gview" data-v="progress"><span>${I.target}התקדמות</span><small>${(()=>{const a=POOL.acc.concat(POOL.tax);return Math.round(mastered(a)/a.length*100)})()}% שליטה</small></button><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="focus"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>תרגל לפי</span><small>${esc(focLbl)}</small></button></div>`;
+ let h=`<div class="course"><div class="gbtns"><button class="btn back" data-act="gview" data-v="hub" aria-label="חזרה לבחירת משחק">${BACKI}</button><button class="btn" data-act="gview" data-v="progress"><span>${I.target}התקדמות</span><small>${(()=>{const a=POOL.acc.concat(POOL.tax);return Math.round(mastered(a)/a.length*100)})()}% שליטה</small></button><button class="btn" data-act="gview" data-v="board"><span>${I.trophy}דירוג</span><small id="bdplace">${boardPlace()}</small></button><button class="btn" data-act="gview" data-v="focus"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>תרגל לפי</span><small>${esc(focLbl)}</small></button></div>`;
  const from=1,to=Math.max(100,R+8),GAP=R>=from?46:0,ROWH=118,W=280,cx=n=>W/2+OFFS[n%8];
  const pts=[];let st='';
  for(let n=from;n<=to;n++){
@@ -814,24 +881,9 @@ function vGames(){
 
 /* ---------- calendar ---------- */
 let cm=(()=>{const d=new Date();return{y:d.getFullYear(),m:d.getMonth()}})();
-let CM='month';
-const weekStart=s=>addD(s,-pd(s).getDay());
-let wk=weekStart(today());
 const sesRow=x=>`<div class="ses${x.ty==='תרגיל'?' tr':''}" style="--cc:${courseColor(x.c)}"><b>${esc(x.st)}–${esc(x.en)}</b><span>${esc(x.c)}${x.ty==='תרגיל'?' · תרגיל':''}</span><small>${esc(x.rm)}${x.lec?' · '+esc(x.lec):''}</small></div>`;
 function vCal(){
  const byDate={};examsSorted().forEach(e=>(byDate[e.date]=byDate[e.date]||[]).push(e));
- const tasksBy={};tasksSorted().forEach(t=>{if(!t.done)tasksBy[t.date]=1});
- const tog=`<div class="seg segw" role="group" aria-label="תצוגה"><button data-act="cmode" data-v="month" ${CM==='month'?'aria-pressed="true"':''}>חודש</button><button data-act="cmode" data-v="plan" ${CM==='plan'?'aria-pressed="true"':''}>לו״ז לימודים</button></div>`;
- if(CM==='week')CM='month';
- if(CM==='plan')return tog+vPlan();
- let main;
- if(CM==='week'){
-  const days=[0,1,2,3,4,5].map(i=>addD(wk,i));
-  main=`<div class="ch"><h2>שבוע ${short(days[0])}–${short(days[5])}</h2><button class="btn sm" data-act="wprev" aria-label="השבוע הקודם">→</button><button class="btn sm" data-act="wtoday">השבוע</button><button class="btn sm" data-act="wnext" aria-label="השבוע הבא">←</button></div>
-  <div class="week">${days.map(d=>{const ss=(SES[d]||[]),hs=HOL[d]||[],ex=byDate[d]||[],dl=DL[d]||[];
-   return `<div class="wday${d===today()?' td':''}"><h4>${WD[pd(d).getDay()]} <small>${short(d).split(' ')[1]}</small></h4>${hs.map(h=>`<div class="hol${h.off?' off':''}">${esc(h.title)}</div>`).join('')}${ex.map(e=>`<button class="etag ${subjCls(e.course)}" style="font-size:13px;padding:4px 8px" data-act="pday" data-id="${d}">מבחן: ${esc(e.course)} ${esc(e.time||'')}</button>`).join('')}${dl.map(x=>`<div class="hol">${esc(x.title)} · ${esc(x.course)}</div>`).join('')}${ss.map(sesRow).join('')}${!ss.length&&!hs.length&&!ex.length&&!dl.length?'<p class="muted small" style="margin:0">אין שיעורים</p>':''}</div>`}).join('')}</div>
-  <p class="muted small">כל קורס בצבע משלו, תרגולים בגוון בהיר יותר. מתעדכן אוטומטית מתחנת המידע (עודכן ${esc(SCH.updated||'')}).</p>`;
- }else{
   const first=new Date(cm.y,cm.m,1),start=new Date(cm.y,cm.m,1-first.getDay());
   const dim=new Date(cm.y,cm.m+1,0).getDate(),cnt=Math.ceil((first.getDay()+dim)/7)*7;
   let cells=WS.map(w=>`<div class="wd">${w}</div>`).join('');
@@ -840,91 +892,30 @@ function vCal(){
    const off=(HOL[s]||[]).some(h=>h.off);
    const cls=['day',d.getMonth()!==cm.m?'out':'',s===today()?'td':'',s<today()?'past':'',off?'offd':''].join(' ');
    const nC=(SES[s]||[]).filter(x=>x.ty!=='תרגיל').length;
-   cells+=`<button class="${cls}" data-act="day" data-d="${s}" aria-label="${nice(s)}${byDate[s]?' – מבחן: '+byDate[s].map(e=>esc(e.course)).join(', '):''}"><span class="n">${d.getDate()}</span>${(byDate[s]||[]).map(e=>`<span class="etag ${subjCls(e.course)}">${esc(e.course)}</span>`).join('')}${off?'<span class="tag">אין לימודים</span>':''}${(DL[s]||[]).length?'<span class="tag">הגשה</span>':''}<span class="dots">${nC?'<i title="שיעורים"></i>'.repeat(Math.min(nC,3)):''}${tasksBy[s]?'<i class="dt" title="משימות לימוד"></i>':''}</span></button>`;
+   cells+=`<button class="${cls}" data-act="day" data-d="${s}" aria-label="${nice(s)}${byDate[s]?' – מבחן: '+byDate[s].map(e=>esc(e.course)).join(', '):''}"><span class="n">${d.getDate()}</span>${(byDate[s]||[]).map(e=>`<span class="etag ${subjCls(e.course)}">${esc(e.course)}</span>`).join('')}${off?'<span class="tag">אין לימודים</span>':''}${(DL[s]||[]).length?'<span class="tag">הגשה</span>':''}<span class="dots">${nC?'<i title="שיעורים"></i>'.repeat(Math.min(nC,3)):''}</span></button>`;
   }
-  main=`<div class="ch"><h2>${MON[cm.m]} ${cm.y}</h2><button class="btn sm" data-act="mprev" aria-label="החודש הקודם">→</button><button class="btn sm" data-act="mtoday">היום</button><button class="btn sm" data-act="mnext" aria-label="החודש הבא">←</button></div>
-  <div class="cal">${cells}</div><div class="legend"><span><i style="background:var(--acc)"></i>מבחן בחשבונאות</span><span><i style="background:var(--tax)"></i>מבחן במיסים</span><span><i style="background:var(--oth)"></i>מבחן בקורס אחר</span><span><i style="background:var(--ink);opacity:.35"></i>שיעור</span><span><i style="background:var(--y)"></i>משימת לימוד</span></div><p class="muted small">מתעדכן אוטומטית מתחנת המידע (עודכן ${esc(SCH.updated||'')}). לחיצה על יום מציגה את כל מה שיש בו.</p>`;
- }
+  const main=`<div class="ch"><h2>${MON[cm.m]} ${cm.y}</h2><button class="btn sm" data-act="mprev" aria-label="החודש הקודם">→</button><button class="btn sm" data-act="mtoday">היום</button><button class="btn sm" data-act="mnext" aria-label="החודש הבא">←</button></div>
+  <div class="cal">${cells}</div><div class="legend"><span><i style="background:var(--acc)"></i>מבחן בחשבונאות</span><span><i style="background:var(--tax)"></i>מבחן במיסים</span><span><i style="background:var(--oth)"></i>מבחן בקורס אחר</span><span><i style="background:var(--ink);opacity:.35"></i>שיעור</span></div><p class="muted small">מתעדכן אוטומטית מתחנת המידע (עודכן ${esc(SCH.updated||'')}). לחיצה על יום מציגה את כל מה שיש בו.</p>`;
  const up=upcoming(),past=examsSorted().filter(e=>e.date<today()).reverse();
- return tog+`<div class="cols"><div>${main}</div>
+ return `<div class="cols"><div>${main}</div>
  <div><h3 style="font-size:21px;margin-bottom:12px">מבחנים קרובים</h3>${up.length?`<div class="el">${up.map((e,i)=>examCard(e,i===0)).join('')}</div>`:`<div class="empty">${mascot()}<p>אין מבחנים קרובים בתחנת המידע.</p></div>`}
  ${past.length?`<details style="margin-top:18px"><summary class="muted" style="cursor:pointer;min-height:44px">מבחנים שעברו (${past.length})</summary><div class="el" style="margin-top:10px">${past.map(e=>examCard(e,false,true)).join('')}</div></details>`:''}</div></div>`;
 }
 function dayDialog(d){
- const ex=examsSorted().filter(e=>e.date===d),ss=SES[d]||[],hs=HOL[d]||[],dl=DL[d]||[],tk=tasksSorted().filter(t=>t.date===d);
+ const ex=examsSorted().filter(e=>e.date===d),ss=SES[d]||[],hs=HOL[d]||[],dl=DL[d]||[];
  $('#dlg').innerHTML=`<div class="form"><h3>${nice(d)}</h3>
  ${hs.map(h=>`<div class="hol${h.off?' off':''}">${esc(h.title)}</div>`).join('')}
  ${ex.length?`<div><b>מבחנים</b>${ex.map(e=>`<div class="etag ${subjCls(e.course)}" style="margin-top:6px;padding:8px 10px;font-size:15px;white-space:normal">${esc(e.course)} · ${esc(e.time||'')} · ${esc(e.kind||'')} · ${esc(e.place||'')}</div>`).join('')}</div>`:''}
  ${dl.length?`<div><b>הגשות</b>${dl.map(x=>`<div>${esc(x.title)} · ${esc(x.course)} · עד ${esc(x.time)}</div>`).join('')}</div>`:''}
  ${ss.length?`<div><b>שיעורים</b>${ss.map(sesRow).join('')}</div>`:''}
- ${tk.length?`<div><b>משימות לימוד</b>${tk.map(t=>`<div>${t.done?'✓ ':''}${esc(t.title)}</div>`).join('')}</div>`:''}
- ${!ex.length&&!ss.length&&!hs.length&&!dl.length&&!tk.length?'<p class="muted" style="margin:0">אין שום דבר ביום הזה.</p>':''}
+ ${!ex.length&&!ss.length&&!hs.length&&!dl.length?'<p class="muted" style="margin:0">אין שום דבר ביום הזה.</p>':''}
  <div class="fa"><button class="btn" data-act="close">סגירה</button></div></div>`;
  {const g=$('#dlg');if(!g.open)g.showModal()}
 }
 function examCard(e,first,past){
  const n=diff(today(),e.date);
- const tl=tasksSorted().filter(t=>t.examId===e.id),td=tl.filter(t=>t.done).length;
- return `<div class="ex ${subjCls(e.course)}${first?' first':''}"><div class="dn">${past?'✓':n}<small>${past?'עבר':n===0?'היום':n===1?'יום':'ימים'}</small></div><div class="info"><b>${esc(e.course)}</b><span>${nice(e.date)}${e.time?' · '+esc(e.time):''}</span><span>${[e.kind,e.place].filter(Boolean).map(esc).join(' · ')}${tl.length?` · לו״ז: ${td}/${tl.length}`:''}</span>${e.note?`<span>${esc(e.note)}</span>`:''}</div>${past?'':`<button class="btn sm" data-act="planfor" data-id="${esc(e.id)}">לו״ז</button>`}</div>`;
+ return `<div class="ex ${subjCls(e.course)}${first?' first':''}"><div class="dn">${past?'✓':n}<small>${past?'עבר':n===0?'היום':n===1?'יום':'ימים'}</small></div><div class="info"><b>${esc(e.course)}</b><span>${nice(e.date)}${e.time?' · '+esc(e.time):''}</span><span>${[e.kind,e.place].filter(Boolean).map(esc).join(' · ')}</span>${e.note?`<span>${esc(e.note)}</span>`:''}</div></div>`;
 }
-/* ---------- plan ---------- */
-let G={exam:'',topics:'',wd:[0,1,2,3,4,5],per:1,start:'',showDone:false,forExam:''};
-function topicsFor(eid){
- const e=EX()[eid];if(!e)return'';
- const c=courseFor(e.course);
- return c?c.units.flatMap(u=>u.lessons.map(l=>l.title)).join('\n'):'';
-}
-function vPlan(){
- const up=upcoming();
- const X=EX();if(!G.exam||!X[G.exam]||X[G.exam].date<today())G.exam=up[0]?.id||'';
- if(G.forExam!==G.exam){G.topics=topicsFor(G.exam);G.forExam=G.exam}
- if(!G.start)G.start=today();
- const all=tasksSorted();
- const t0=today();
- const vis=all.filter(t=>G.showDone||!t.done);
- const late=vis.filter(t=>t.date<t0&&!t.done),rest=vis.filter(t=>t.date>=t0||t.done&&t.date>=t0);
- const groups={};rest.forEach(t=>(groups[t.date]=groups[t.date]||[]).push(t));
- if(G.showDone)vis.filter(t=>t.date<t0&&t.done).forEach(t=>(groups[t.date]=groups[t.date]||[]).push(t));
- const label=d=>d===t0?'היום':d===addD(t0,1)?'מחר':`יום ${WD[pd(d).getDay()]}`;
- const ups=up.filter(e=>all.some(t=>t.examId===e.id));
- const gen=up.length?`<form class="card gen" id="gf"><h3 style="font-size:21px;margin:0">בניית לו״ז אוטומטי</h3>
-  <label>למבחן<select class="in" id="g-exam">${up.map(e=>`<option value="${esc(e.id)}" ${e.id===G.exam?'selected':''}>${esc(e.course)} · ${short(e.date)}</option>`).join('')}</select></label>
-  <label>נושאים ללימוד, נושא בכל שורה<textarea class="in" id="g-topics" placeholder="לדוגמה:\nהמשוואה החשבונאית\nפקודות יומן\nדוחות כספיים">${esc(G.topics)}</textarea></label>
-  <div><div style="font-weight:500;font-size:15px;margin-bottom:6px">ימי לימוד</div><div class="wds">${WS.map((w,i)=>`<label><input type="checkbox" id="g-wd${i}" data-wd="${i}" ${G.wd.includes(i)?'checked':''}><span>${w}</span></label>`).join('')}</div></div>
-  <div class="row"><label>מתחילים ב<input class="in" type="date" id="g-start" value="${esc(G.start)}"></label><label>נושאים ביום<select class="in" id="g-per">${[1,2,3].map(n=>`<option value="${n}" ${n===G.per?'selected':''}>${n}</option>`).join('')}</select></label></div>
-  <p class="muted small" style="margin:0">הנושאים מתחלקים על ימי הלימוד עד יום לפני המבחן, וימים פנויים מתמלאים בחזרות. היומיים האחרונים מוקדשים לחזרה כללית ולמבחן לדוגמה. משימות שלא סומנו כבוצעו למבחן הזה יוחלפו.</p>
-  <button class="btn pri" type="submit">צור לו״ז</button></form>`
- :`<div class="card gen"><h3 style="font-size:21px;margin:0">בניית לו״ז אוטומטי</h3><p class="muted" style="margin:0">אין מבחנים קרובים בתחנת המידע.</p></div>`;
- const list=`<div class="ch"><h2>הלו״ז שלי</h2><label style="display:flex;align-items:center;gap:8px;font-size:15px"><input class="rc" type="checkbox" id="g-show" ${G.showDone?'checked':''} style="width:22px;height:22px">הצג משימות שבוצעו</label></div>
- ${ups.length?`<div class="card prog">${ups.map(e=>{const tl=all.filter(t=>t.examId===e.id),d=tl.filter(t=>t.done).length,p=Math.round(d/tl.length*100);return `<div class="pr ${subjCls(e.course)}" style="margin-top:4px"><b>${esc(e.course)}</b><div class="bar"><i style="width:${p}%"></i></div><span class="muted">${d}/${tl.length} · עוד ${diff(t0,e.date)} ימים</span></div>`}).join('')}</div>`:''}
- ${late.length?`<div class="grp late"><h3>באיחור <small>${late.length} משימות</small></h3>${late.map(t=>taskRow({...t,title:t.title+' ('+short(t.date)+')'})).join('')}</div>`:''}
- ${Object.keys(groups).sort().map(d=>`<div class="grp${d===t0?' today':''}"><h3>${label(d)} <small>${short(d)}</small></h3>${groups[d].map(t=>taskRow(t)).join('')}</div>`).join('')}
- ${!vis.length?`<div class="empty">${mascot()}<p>${all.length?'כל המשימות בוצעו. כל הכבוד!':'עדיין אין משימות. בנה לו״ז אוטומטי או הוסף משימה.'}</p></div>`:''}
- <form id="af" class="row" style="margin-top:18px"><label style="flex:3 1 200px">משימה חדשה<input class="in" id="a-title" placeholder="לדוגמה: לפתור מבחן 2023 מועד א׳" required></label><label>תאריך<input class="in" type="date" id="a-date" value="${today()}" required></label><button class="btn" type="submit" style="align-self:end">הוסף</button></form>`;
- return `<div class="cols"><div>${list}</div><div>${gen}</div></div>`;
-}
-function generate(){
- const e=EX()[G.exam];if(!e)return;
- const lines=G.topics.split('\n').map(s=>s.trim()).filter(Boolean);
- if(!lines.length){toast('כתוב לפחות נושא אחד');return}
- const c=courseFor(e.course);
- const lid=t=>{if(!c)return'';for(const u of c.units)for(const l of u.lessons)if(l.title===t)return l.id;return''};
- const end=addD(e.date,-1),days=[];
- for(let d=G.start;d<=end;d=addD(d,1))if(G.wd.includes(pd(d).getDay()))days.push(d);
- if(!days.length){toast('אין ימי לימוד בין תאריך ההתחלה למבחן');return}
- const rev=days.length>=5?2:days.length>=2?1:0;
- const study=days.slice(0,days.length-rev),revD=days.slice(days.length-rev);
- const slots=[];(study.length?study:days).forEach(d=>{for(let k=0;k<G.per;k++)slots.push(d)});
- const out=[],used=new Set();
- lines.forEach((t,i)=>{const s=Math.floor(i*slots.length/lines.length);used.add(s);out.push({date:slots[s],title:t,lessonId:lid(t)})});
- let r=0;slots.forEach((d,s)=>{if(!used.has(s)){const t=lines[r++%lines.length];out.push({date:d,title:'חזרה ותרגול: '+t,lessonId:lid(t)})}});
- if(rev===2){out.push({date:revD[0],title:'חזרה כללית על כל החומר',lessonId:''});out.push({date:revD[1],title:'מבחן לדוגמה בתנאי זמן + מעבר על טעויות',lessonId:''})}
- else if(rev===1)out.push({date:revD[0],title:'חזרה כללית ומבחן לדוגמה',lessonId:''});
- for(const [id,t] of Object.entries(S.tasks))if(t.examId===G.exam&&!t.done){delete S.tasks[id];putTask(id,null)}
- out.forEach((t,i)=>{const id=uid()+i;const x={...t,examId:G.exam,done:false,ord:i};S.tasks[id]=x;putTask(id,x)});
- render();toast(`נוצרו ${out.length} משימות עד ${short(e.date)}`);
-}
-
 /* ---------- lesson engine ---------- */
 let L=null;
 const Q=it=>LES[it[0]].qs[it[1]];
@@ -1001,7 +992,7 @@ function countUp(){
  document.querySelectorAll('#les [data-count]').forEach(el=>{
   const to=Number(el.dataset.count),pre=el.dataset.pre||'',suf=el.dataset.suf||'',tx=el.querySelector('em');
   if(reduce()){tx.textContent=pre+to+suf;return}
-  const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1000);tx.textContent=pre+Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+  const t0=performance.now();const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1000));tx.textContent=pre+Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);
  });
 }
 function drawL(){
@@ -1015,7 +1006,7 @@ function drawL(){
  if(L.state==='end'||L.state==='fail'){
   const win=L.state==='end';
   const head=win?(L.miss===0?'מושלם! בלי אף טעות':(L.mode==='lesson'?'סיימת את השיעור!':'סיימת את '+esc(L.title)+'!')):'נגמרו הלבבות';
-  const tiles=win?`<div class="tiles"><div class="tile" style="--tc:#e0a800;--tk:#1c2230" data-count="${L.gain}" data-pre="+"><span>נקודות</span><b>${I.bolt}<em>+0</em></b></div><div class="tile" style="--tc:var(--ok)" data-count="${L.acc}" data-suf="%"><span>דיוק</span><b>${I.target}<em>0%</em></b></div><div class="tile" style="--tc:var(--fire)" data-count="${streakNow()}"><span>רצף</span><b>${I.flame}<em>0</em></b></div></div>`:'';
+  const tiles=win?`<div class="tiles"><div class="tile" style="--tc:#e0a800;--tk:#1c2230" data-count="${L.gain}" data-pre="+"><span>נקודות</span><b>${I.bolt}<em dir="ltr">+0</em></b></div><div class="tile" style="--tc:var(--ok)" data-count="${L.acc}" data-suf="%"><span>דיוק</span><b>${I.target}<em dir="ltr">0%</em></b></div><div class="tile" style="--tc:var(--fire)" data-count="${streakNow()}"><span>רצף</span><b>${I.flame}<em dir="ltr">0</em></b></div></div>`:'';
   el.innerHTML=(win?confetti():'')+top+`<div class="lb"><div class="lbi end${win?' win':''}">${mascot(win?'happy':'sad')}<h2>${head}</h2><p class="muted">${win?(L.mode==='lesson'?esc(L.title):'כל הכבוד, ממשיכים לשלב הבא'):'לא נורא. עבור על הטעויות ונסה שוב.'}</p>${L.rankUp?`<div class="rkup">🏅 עלית דרגה! עכשיו אתה <b>${esc(L.rankUp)}</b></div>`:''}${tiles}${mistakes()}</div></div><div class="lf"><div class="lfi">${win?'':`<button class="btn" data-act="retry">נסה שוב</button>`}${win?`<button class="btn shr" data-act="share">${SHI} שתף תוצאה</button>`:''}<button class="btn pri" data-act="quit">${win?'המשך':'חזרה למסלול'}</button></div></div>`;
   el.querySelector('.lf .btn.pri').focus();
   if(win)countUp();
@@ -1081,22 +1072,217 @@ function next(){
  if(L.pos>=L.queue.length){finish();return}
  prep();drawL();
 }
+// סיום משחק, משותף לכל המשחקים: נקודות, דרגה, רצף, שמירה ודירוג. נקרא פעם אחת בסוף כל משחק ומחזיר את הדרגה החדשה אם עלו
+function endGame(gain,streak,update){
+ const r0=rankIdx(S.xp||0);
+ S.xp=(S.xp||0)+gain;PD.xp+=gain;PD.extra=1;
+ if(streak)bump();
+ if(update)update();
+ saveProg();boardPush();
+ const r1=rankIdx(S.xp);return r1>r0?RANKS[r1].n:'';
+}
 function finish(){
  const uniq=new Set(L.queue.map(x=>x.join(':'))).size;
  L.acc=Math.round(L.first/uniq*100);
  L.gain=L.miss===0?30:10+L.hearts*3;
- PD.xp+=L.gain;
- const rk0=rankIdx(S.xp||0);S.xp+=L.gain;L.rankUp=rankIdx(S.xp)>rk0?RANKS[rankIdx(S.xp)].n:'';bump();
- if(L.mode==='round'){S.rounds=(S.rounds||0)+1;PD.rounds++}
- if(L.lid){
-  S.done[L.lid]=PD.done[L.lid]=Math.max(S.done[L.lid]||0,L.acc);
-  const t=tasksSorted().find(t=>t.lessonId===L.lid&&!t.done&&t.date<=today());
-  if(t){S.tasks[t.id]={...S.tasks[t.id],done:true};putTask(t.id,S.tasks[t.id])}
- }
- saveProg();boardPush();
+ L.rankUp=endGame(L.gain,true,()=>{
+  if(L.mode==='round'){S.rounds=(S.rounds||0)+1;PD.rounds++}
+  if(L.lid){
+   S.done[L.lid]=PD.done[L.lid]=Math.max(S.done[L.lid]||0,L.acc);
+   const t=tasksSorted().find(t=>t.lessonId===L.lid&&!t.done&&t.date<=today());
+   if(t){S.tasks[t.id]={...S.tasks[t.id],done:true};putTask(t.id,S.tasks[t.id])}
+  }
+ });
  L.state='end';drawL();render();
 }
-function quit(){if(L&&L.state!=='end'&&L.pos>0)saveProg();L=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render()}
+function quit(){if(X&&X.g==='sort'&&X.st==='wrong'&&X.bad>=SORTHP){sortEnd();return}if(X){xClock(false);X=null;dr=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render();return}if(L&&L.state!=='end'&&L.pos>0)saveProg();L=null;$('#les').hidden=true;$('#les').innerHTML='';document.body.style.overflow='';render()}
+
+/* ---------- מיון מהיר ---------- */
+// X הוא המשחק הפתוח מבין המשחקים החדשים. הוא מוצג באותו מסך מלא של המסלול (#les)
+let X=null,xTimer=0,xLast=0;
+const SORTMS=90000,SORTHP=3,ARR=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
+// כל הכרטיסים מכל הנושאים יחד. SQ – הכרטיסים שעוד לא הוצגו, כדי שגם במשחק הבא לא יחזרו עד שהכול נגמר
+const SCARDS=DECKS.flatMap(d=>d.cards.map(c=>({...c,d})));
+let SQ=[];
+const deckSub=c=>subOf(C.find(x=>x.id===c));
+const sortBest=()=>Math.max(0,...Object.values(S.sort||{}).map(Number));
+function sortStat(){const b=sortBest();return b?`שיא אישי: ${b} נכונים`:'עדיין אין שיא'}
+// השיאים של כל מי שבדירוג ושיחק במיון מהיר
+function sortList(){
+ if(!BD.rows)return `<p class="muted" style="padding:12px 0;margin:0">${BD.st==='load'?'טוען את השיאים...':'השיאים של שאר השחקנים לא זמינים כרגע.'}</p>`;
+ const a=boardRows().filter(r=>r.sort>0).sort((x,y)=>y.sort-x.sort||y.total-x.total||(x.id<y.id?-1:1));
+ a.forEach((r,i)=>{const p=a[i-1];r.pl=p&&p.sort===r.sort?p.pl:i+1});
+ return a.length?a.map(r=>`<div class="rki bdr${r.id===BD.me?' cur':''}${r.pl<=3?' t'+r.pl:''}"><span class="rkn">${r.pl}</span><div><b><bdi>${esc(r.nick)}</bdi>${r.id===BD.me?' (אני)':''}</b></div><span class="bdx">${fmtN(r.sort)}<small>נכונים</small></span></div>`).join(''):'<p class="muted" style="padding:12px 0;margin:0">עדיין אף אחד לא קבע שיא. תהיה הראשון!</p>';
+}
+function sortNote(){
+ const b=sortBest(),mine=b?`השיא שלך: ${b} נכונים. `:'';
+ if(myRaw())return BD.no?mine+NOWRITE+'.':mine+'השיא שלך מוצג כאן לכל השחקנים.';
+ return mine+(BD.no?NOWRITE+'.':BD.st==='off'?'':'כדי להופיע כאן צריך להצטרף לדירוג, במסך "דירוג".');
+}
+const xHead=(t,sub)=>`<div class="ch" style="margin:0"><h2>${t}</h2><button class="btn sm" data-act="gview" data-v="hub">חזרה למשחקים</button></div><p class="muted" style="margin:-8px 0 0">${sub}</p>`;
+function sortDeal(last){const q=shuffle(SCARDS.map((_,i)=>i));if(q.length>1&&q[0]===last)q.push(q.shift());return q}
+function sortStart(){if(!SCARDS.length)return;if(!SQ.length)SQ=sortDeal(-1);X={g:'sort',id:'mix',q:SQ.slice(),left:SORTMS,ok:0,bad:0,run:0,best:0,miss:[],log:[],st:'ready'};drawX()}
+function xClock(on){
+ clearInterval(xTimer);xTimer=0;
+ if(on){xLast=performance.now();xTimer=setInterval(xTick,100)}
+}
+function xTick(){
+ if(!X||X.g!=='sort'||X.st!=='play'){xClock(false);return}
+ const n=performance.now();X.left-=n-xLast;xLast=n;
+ if(X.left<=0){X.left=0;xClock(false);sortEnd();return}
+ const t=$('#stime'),b=$('#sbar'),s=Math.ceil(X.left/1000);
+ if(t&&t.textContent!==String(s)){t.textContent=s;t.classList.toggle('low',s<=10)}
+ if(b)b.style.width=X.left/SORTMS*100+'%';
+}
+function sortPlay(){if(!X||X.g!=='sort')return;X.st='play';X.lock=false;drawX();xClock(true)}
+// יציאה לאפליקציה אחרת עוצרת את השעון, וחוזרים בלחיצה
+function sortPause(){if(X&&X.g==='sort'&&X.st==='play'){xTick();if(X.st==='play'){xClock(false);X.st='pause';drawX()}}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sortPause()});
+window.addEventListener('pagehide',sortPause);
+const sortHearts=now=>`<div class="shp" role="img" aria-label="נשארו ${SORTHP-X.bad} לבבות מתוך ${SORTHP}">${Array.from({length:SORTHP},(_,k)=>{const off=k>=SORTHP-X.bad;return `<i class="${off?'off':''}${now&&k===SORTHP-X.bad?' now':''}">${I.heart}</i>`}).join('')}</div>`;
+// אחרי הסבר של טעות: ממשיכים, או מסיימים אם זו הייתה הטעות השלישית
+function sortCont(){if(!X||X.st!=='wrong')return;if(X.bad>=SORTHP){sortEnd();return}sortNext();sortPlay()}
+function sortNext(){const last=X.q.shift();if(!X.q.length)X.q=sortDeal(last);SQ=X.q.slice()}
+function sortAnswer(side){
+ if(!X||X.g!=='sort'||X.st!=='play'||X.lock)return;
+ const i=X.q[0],c=SCARDS[i];
+ if(side===c.a){
+  X.log.push([i,1]);X.ok++;X.run++;X.best=Math.max(X.best,X.run);X.lock=true;
+  const el=$('#scard');if(el){el.classList.remove('drag');el.style.transform='';el.classList.add('out'+side)}
+  const me=X;setTimeout(()=>{if(X!==me||X.st!=='play'){return}X.lock=false;sortNext();drawX()},reduce()?0:200);
+ }else{
+  xTick();if(X.st!=='play')return;
+  xClock(false);X.log.push([i,0]);X.bad++;X.run=0;if(!X.miss.includes(i))X.miss.push(i);X.st='wrong';drawX();
+ }
+}
+function sortEnd(){
+ if(!X||X.st==='end')return;
+ if(X.bad>=SORTHP)sortNext();
+ X.st='end';X.lock=false;X.gain=Math.max(0,Math.min(20,X.ok-X.bad));X.prev=sortBest();X.rec=X.ok>X.prev;
+ if(X.ok+X.bad)X.rankUp=endGame(X.gain,X.ok>=5,()=>{S.sort=maxMerge(S.sort,{[X.id]:X.ok})});
+ drawX();
+}
+function drawX(){
+ const el=$('#les');el.hidden=false;document.body.style.overflow='hidden';
+ const lb=el.querySelector('.lb'),y=lb?lb.scrollTop:0,k=el.dataset.k,nk=X.g+X.id+X.st;
+ if(X.g==='sort')drawSort(el);else drawCase(el);
+ el.dataset.k=nk;if(k===nk){const n=el.querySelector('.lb');if(n)n.scrollTop=y}
+ const f=el.querySelector('[data-focus]');if(f)f.focus({preventScroll:true});
+}
+const LI=k=>`<svg style="width:16px;height:16px;vertical-align:-3px;color:var(--${k?'okd':'bad'})" ${(k?I.check:I.x).slice(5)}`;
+const xMist=list=>list.length?`<details class="mist"><summary><i>!</i>${list.length===1?'טעות אחת':`${list.length} טעויות`}<span class="tg"></span></summary>${list.join('')}</details>`:'';
+function xEnd(head,sub,tiles,extra,btns,win){
+ return `<div class="lb"><div class="lbi end${win?' win':''}">${mascot(win?'happy':'sad')}<h2>${head}</h2><p class="muted">${sub}</p>${X.rankUp?`<div class="rkup">🏅 עלית דרגה! עכשיו אתה <b>${esc(X.rankUp)}</b></div>`:''}${tiles}${extra}</div></div><div class="lf"><div class="lfi">${btns}</div></div>`;
+}
+const tile=(c,k,name,ic,n,pre='',suf='')=>`<div class="tile" style="--tc:${c};${k}" data-count="${n}" data-pre="${pre}" data-suf="${suf}"><span>${name}</span><b>${ic}<em dir="ltr">${pre}0${suf}</em></b></div>`;
+function drawSort(el){
+ const c=SCARDS[X.q[0]],d=c.d,s=Math.ceil(X.left/1000);
+ el.className='s-'+deckSub(d.course);
+ const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה">${I.x}</button><div class="bar tb" aria-hidden="true"><i id="sbar" style="width:${X.left/SORTMS*100}%"></i></div><span class="stime${s<=10?' low':''}" id="stime" role="timer" aria-live="off">${s}</span></div>`;
+ if(X.st==='ready'||X.st==='pause'){
+  const r=X.st==='ready';
+  el.innerHTML=top+`<div class="lb"><div class="lbi sready${r?' slead':''}">${GI.sort}<h2>${r?'מיון מהיר':'המשחק בהפסקה'}</h2><p>${r?'90 שניות של מצבים מכל הנושאים. השאלה והכפתורים מתחלפים בכל כרטיס. יש 3 לבבות, וכל טעות מורידה לב. אחרי 3 טעויות המשחק נגמר, כמו כשנגמר הזמן.':'השעון עצור. ממשיכים מאותה נקודה.'}</p>${r?`<section class="card rkl" style="width:100%;text-align:start"><h3 style="margin:8px 0 2px">השיאים של כולם</h3><div id="sblist">${sortList()}</div></section><p class="muted small">${sortNote()}</p>`:''}<p class="muted small">מחליקים את הכרטיס ימינה או שמאלה, או לוחצים על הכפתורים. במחשב אפשר גם בחצי המקלדת.</p></div></div><div class="lf"><div class="lfi"><button class="btn pri wide" data-act="splay" data-focus>${r?'התחל':'המשך'}</button></div></div>`;
+  return;
+ }
+ if(X.st==='end'){
+  const n=X.ok+X.bad,acc=n?Math.round(X.ok/n*100):0;
+  const tiles=`<div class="tiles">${tile('var(--ok)','','נכונים',I.check,X.ok)}${tile('var(--sc)','--tk:var(--onsc)','דיוק',I.target,acc,'','%')}${tile('var(--fire)','','רצף הכי ארוך',I.star,X.best)}</div><p><b>${I.bolt.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} ${X.gain?'+'+X.gain+' נקודות':'בלי נקודות הפעם'}</b> · ${X.rec?'שיא אישי חדש!':`שיא אישי: ${Math.max(X.prev,X.ok)}`}</p>${X.ok<5?'<p class="muted small">כדי לשמור על הרצף היומי צריך לפחות 5 תשובות נכונות.</p>':''}`;
+  const item=([i,ok])=>{const k=SCARDS[i],g=ok?k.a:1-k.a;return `<div class="mi"><p class="mx" style="margin:0">${esc(k.d.ask)}</p><p class="mq">${esc(k.s)}</p>${ok?'':`<div class="ma no">${LI(0)} <b>עניתי:</b> ${esc(k.d.cats[g])}</div>`}<div class="ma ok">${LI(1)} <b>${ok?'עניתי נכון:':'התשובה הנכונה:'}</b> ${esc(k.d.cats[k.a])}</div><p class="mx">${esc(k.ex)}</p></div>`};
+  const mist=xMist(X.log.filter(x=>!x[1]).map(item))+(X.log.length?`<details class="mist all"><summary><i>${X.log.length}</i>כל השאלות שענית עליהן<span class="tg"></span></summary>${X.log.map(item).join('')}</details>`:'');
+  el.innerHTML=(X.rec&&X.ok>4?confetti():'')+top+xEnd(X.rec?'שיא חדש!':X.bad>=SORTHP?'נגמרו הלבבות!':'נגמר הזמן!',X.rec&&X.bad>=SORTHP?'המשחק נגמר אחרי 3 טעויות':'מיון מהיר',tiles,mist,`<button class="btn" data-act="sstart">שוב</button><button class="btn pri" data-act="quit" data-focus>סיום</button>`,X.ok>=5);
+  countUp();return;
+ }
+ const w=X.st==='wrong';
+ const foot=w?`<div class="lf fb no"><div class="lfi"><div class="msg"><h3><i>${I.x}</i>התשובה: ${esc(d.cats[c.a])}</h3><p>${esc(c.ex)}</p>${X.bad>=SORTHP?'<p><b>נגמרו הלבבות.</b></p>':''}</div><button class="btn badb" data-act="scont" data-focus>${X.bad>=SORTHP?'לסיכום':'המשך'}</button></div></div>`
+ :`<div class="lf"><div class="lfi"><div class="sbtns"><button class="btn sc" data-act="sside" data-v="0">${ARR[0]}${esc(d.cats[0])}</button><button class="btn sc" data-act="sside" data-v="1">${esc(d.cats[1])}${ARR[1]}</button></div></div></div>`;
+ el.innerHTML=top+`<div class="lb"><div class="lbi"><div class="sinfo"><span>${I.check.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-4px;color:var(--ok)"')} ${X.ok} נכונים</span><span>רצף: ${X.run}</span></div><div class="qk"><span class="tagc">${SUBJ[deckSub(d.course)]}</span></div><p class="qq sask">${esc(d.ask)}</p><div class="sdeck" id="sdeck"><div class="scard${w?' bad shake':''}" id="scard"><span class="stag t0">${esc(d.cats[0])}</span><span class="stag t1">${esc(d.cats[1])}</span><span>${esc(c.s)}</span></div></div>${sortHearts(w)}</div></div>`+foot;
+ // כשההסבר ארוך, גוללים כך שהלב שנפל ייראה
+ if(w){const lb=el.querySelector('.lb');lb.scrollTop=lb.scrollHeight}
+}
+/* ---------- הבלש ---------- */
+// S.cases: 0.5 – תיק שגוי (סגור לתמיד), 1 – נפתר, 2 – נפתר בלי טעות. במיזוג בין מכשירים הגבוה קובע
+const CFAIL=.5;
+const caseSt=id=>Number((S.cases||{})[id])||0;
+const caseOf=id=>CASES.find(c=>c.id===id);
+const caseTag=k=>k===CFAIL?`<span class="cst cx">${I.x}תיק שגוי</span>`:`<span class="cst c${k}">${k===2?I.star:k===1?I.check:''}${['חדש','תיק פתור','תיק פתור בלי טעות'][k]}</span>`;
+let CF={c:'all',s:'all'};
+// הסדר ברשימה: מהקל לקשה, וחשבונאות ומיסים לסירוגין
+const CLIST=[1,2,3].flatMap(l=>{const [a,b]=['acc','tax'].map(k=>CASES.filter(c=>c.lvl===l&&deckSub(c.course)===k)),o=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(a[i]);if(b[i])o.push(b[i])}return o});
+const inCourse=c=>CF.c==='all'||deckSub(c.course)===CF.c;
+function vCases(){
+ const list=CLIST.filter(c=>inCourse(c)&&(CF.s==='all'||caseSt(c.id)===Number(CF.s)));
+ const seg=(k,o,l)=>`<div class="seg" role="group" aria-label="${l}">${o.map(([v,t])=>`<button data-act="cfilt" data-k="${k}" data-v="${v}" aria-pressed="${CF[k]===v}">${t}</button>`).join('')}</div>`;
+ return `<div class="hstack">${xHead('הבלש','בכל תיק יש 2 ניסיונות למצוא את השורה השגויה, וניסיון אחד לבחור את התיקון. תיק שלא הצלחת נסגר כתיק שגוי, ואי אפשר לפתור אותו שוב.')}
+ <div class="filt">${seg('c',[['all','הכול'],['acc','חשבונאות'],['tax','מיסים']],'סינון לפי קורס')}${seg('s',[['all','הכול'],['0','חדש'],['1','פתור'],['2','בלי טעות'],['0.5','שגוי']],'סינון לפי מצב')}</div>
+ <div class="glist">${list.length?list.map(c=>{const k=caseSt(c.id);return `<section class="card gitem s-${deckSub(c.course)}"><div><span class="tagc">${esc(c.topic)}</span><h3>${esc(c.title)}</h3><p><span class="lvl" role="img" aria-label="רמת קושי ${c.lvl} מתוך 3">${'●'.repeat(c.lvl)}${'○'.repeat(3-c.lvl)}</span> · ${caseTag(k)}</p></div><button class="btn${k?'':' pri'}" data-act="${k===CFAIL?'cview':'copen'}" data-v="${esc(c.id)}" aria-label="${k===CFAIL?'לפתרון':k?'שחק שוב':'פתח תיק'}: ${esc(c.title)}">${k===CFAIL?'לפתרון':k?'שוב':'פתח'}</button></section>`}).join(''):`<div class="empty">${mascot()}<p>אין תיקים שמתאימים לסינון הזה.</p></div>`}</div></div>`;
+}
+// ניסיונות שנוצלו נשמרים במכשיר, כדי שיציאה וכניסה מחדש לא יאפסו אותם
+const CKEY='acc-study-case';
+let CTRY={};try{CTRY=JSON.parse(localStorage.getItem(CKEY)||'{}')||{}}catch(e){}
+function saveTry(done){if(done)delete CTRY[X.id];else CTRY[X.id]={st:X.st,no:X.no,err:X.err};try{localStorage.setItem(CKEY,JSON.stringify(CTRY))}catch(e){}}
+function caseOpen(id){
+ if(!caseOf(id)||caseSt(id)===CFAIL)return;const t=CTRY[id]||{};
+ X={g:'case',id,st:t.st==='b'?'b':'a',sel:-1,no:Array.isArray(t.no)?t.no:[],err:Number(t.err)||0,rev:false,rankUp:'',ord:shuffle([0,1,2])};drawX();$('#les .lb').scrollTop=0;
+}
+// צפייה בפתרון של תיק שגוי, בלי לפתור אותו שוב
+function caseView(id){if(!caseOf(id)||caseSt(id)!==CFAIL)return;X={g:'case',id,st:'end',view:true,rev:true,res:CFAIL,gain:0,rankUp:'',no:[],ord:[0,1,2]};drawX();$('#les .lb').scrollTop=0}
+// st: a – חיפוש השורה (2 ניסיונות), b – בחירת תיקון (ניסיון אחד), end – סיום
+function caseCheck(){
+ if(!X||X.g!=='case'||X.sel<0)return;
+ const c=caseOf(X.id),A=X.st==='a',B=X.st==='b';if(!A&&!B)return;
+ if(X.sel===(A?c.bad:0)){
+  if(A){X.st='b';X.sel=-1;X.no=[]}else{caseEnd();return}
+ }else{
+  X.err++;X.no.push(X.sel);
+  if(B||X.no.length>=2){X.rev=true;X.miss=B?'fix':'line';caseEnd();return}
+  X.sel=-1;
+ }
+ saveTry();drawX();
+}
+function caseEnd(){
+ if(!X||X.st==='end')return;
+ const was=caseSt(X.id);X.st='end';X.res=X.rev?CFAIL:X.err?1:2;X.was=was;saveTry(true);
+ X.gain=X.rev?0:was?3:X.err?8:15;
+ // תיק שכבר נפתר בעבר נשאר פתור גם אם נכשלים בו במשחק חוזר
+ X.rankUp=endGame(X.gain,!X.rev,()=>{S.cases=maxMerge(S.cases,{[X.id]:X.res})});
+ drawX();$('#les .lb').scrollTop=0;
+}
+function drawCase(el){
+ const c=caseOf(X.id),end=X.st==='end',B=X.st==='b',ic=k=>`<span class="ic">${k?I.check:I.x}</span>`;
+ el.className='s-'+deckSub(c.course);
+ const step=X.st==='a'?0:end?100:50;
+ const top=`<div class="lt"><button class="x" data-act="quit" aria-label="יציאה">${I.x}</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${step}"><i style="width:${Math.max(4,step)}%"></i></div><span class="qleft">${end?'סוף התיק':B?'בוחרים תיקון':'מחפשים שורה'}</span></div>`;
+ const story=`<div class="story"><b>תיק: ${esc(c.title)}</b>${esc(c.story)}</div>`;
+ const known=X.st!=='a';
+ if(end){
+  const body=`<div class="story" style="text-align:start"><b>השורה השגויה</b>${esc(c.lines[c.bad])}</div><div class="mi" style="border:0;text-align:start;padding:0"><div class="ma ok" style="font-size:16px"><b>התיקון:</b> ${esc(c.fix[0])}</div><p class="mx" style="font-size:15px">${esc(c.ex)}</p></div>`;
+  const nx=CLIST.find(k=>k.id!==c.id&&!caseSt(k.id)&&inCourse(k)),lost=X.rev&&!X.was;
+  const pts=X.view?'הפתרון של תיק שנסגר.':X.rev?(X.miss==='fix'?`בחרת: "${esc(c.fix[X.no[X.no.length-1]])}" `:'השורה השגויה לא נמצאה. ')+(lost?'התיק נסגר ואי אפשר לפתור אותו שוב.':'התיק כבר נפתר בעבר, ולכן הוא נשאר פתור.'):`${I.bolt.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} <b>+${X.gain} נקודות</b>${X.was?' · תיק שכבר נפתר':''}`;
+  el.innerHTML=(X.res===2?confetti():'')+top+xEnd(X.view||lost?'תיק שגוי':X.rev?'לא הפעם':X.res===2?'תיק פתור בלי טעות!':'תיק פתור!',pts,'',body,`${nx?`<button class="btn" data-act="copen" data-v="${esc(nx.id)}">לתיק הבא</button>`:''}<button class="btn pri" data-act="quit" data-focus>לתיקים</button>`,!X.rev);
+  return;
+ }
+ const lines=`<div class="opts cl">${c.lines.map((t,i)=>{let k='opt',x='';if(known){if(i===c.bad){k+=' found';x=ic(0)}else k+=' off'}else if(X.no.includes(i)){k+=' off';x=ic(1)}else if(X.sel===i)k+=' sel';return `<button class="${k}" data-act="cpick" data-v="${i}" ${known||X.no.includes(i)?'disabled':''} ${known?'':`aria-pressed="${X.sel===i}"`}><kbd>${i+1}</kbd><span>${esc(t)}</span>${x}</button>`}).join('')}</div>`;
+ const fixes=B?`<div class="opts cl">${X.ord.map((i,n)=>{let k='opt',x='';if(X.no.includes(i)){k+=' no';x=ic(0)}else if(X.sel===i)k+=' sel';return `<button class="${k}" data-act="cpick" data-v="${i}" ${X.no.includes(i)?'disabled':''} aria-pressed="${X.sel===i}"><kbd>${['א','ב','ג'][n]}</kbd><span>${esc(c.fix[i])}</span>${x}</button>`}).join('')}</div>`:'';
+ const hint=!B&&X.no.length?`<p class="hintt" role="status">💡 השורה הזו נכונה. ${esc(c.h1)}</p>`:'';
+ const foot=`<div class="lf"><div class="lfi"><div class="msg muted small tryc">${B?'ניסיון אחד בלבד':X.no.length?'נשאר ניסיון אחד':'יש 2 ניסיונות'}</div><button class="btn pri" data-act="ccheck" ${X.sel<0?'disabled':''}>${B?'זה התיקון':'זו השורה השגויה'}</button></div></div>`;
+ el.innerHTML=top+`<div class="lb"><div class="lbi">${B?`${story}<div class="story wl"><b>השורה השגויה</b>${esc(c.lines[c.bad])}</div><p class="qq" style="margin-bottom:12px">מה התיקון הנכון?</p>${hint}${fixes}`:`${story}<p class="qq" style="margin-bottom:12px">הפתרון של המתמחה. איזו שורה שגויה?</p>${hint}${lines}`}</div></div>`+foot;
+}
+/* החלקה: רק תנועה אופקית ברורה מזיזה את הכרטיס, ותנועה אנכית נשארת גלילה */
+let dr=null;
+document.addEventListener('pointerdown',ev=>{const c=ev.target.closest&&ev.target.closest('#scard');if(!c||!X||X.st!=='play'||X.lock||ev.button)return;dr={id:ev.pointerId,x:ev.clientX,y:ev.clientY,c,on:false}});
+document.addEventListener('pointermove',ev=>{
+ if(!dr||ev.pointerId!==dr.id)return;const dx=ev.clientX-dr.x,dy=ev.clientY-dr.y;
+ if(!dr.on){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>Math.abs(dx)){dr=null;return}dr.on=true;dr.c.classList.add('drag');try{dr.c.setPointerCapture(dr.id)}catch(e){}}
+ dr.dx=dx;dr.c.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;
+ const o=Math.min(1,Math.abs(dx)/80);dr.c.querySelector('.t0').style.opacity=dx>0?o:0;dr.c.querySelector('.t1').style.opacity=dx<0?o:0;
+});
+function dragEnd(ev){
+ if(!dr||ev.pointerId!==dr.id)return;const d=dr;dr=null;if(!d.on)return;
+ d.c.classList.remove('drag');
+ if(ev.type==='pointerup'&&Math.abs(d.dx)>=80&&d.c.isConnected)sortAnswer(d.dx>0?0:1);
+ else{d.c.style.transform='';d.c.querySelectorAll('.stag').forEach(t=>t.style.opacity=0)}
+}
+document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',dragEnd);
 
 /* ---------- events ---------- */
 document.addEventListener('click',ev=>{
@@ -1104,19 +1290,27 @@ document.addEventListener('click',ev=>{
  if(g){if(location.hash==='#'+g.dataset.go)route();else location.hash='#'+g.dataset.go;return}
  const b=ev.target.closest('[data-act]');if(!b)return;
  const act=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
- if(act==='tick'){const t=S.tasks[id];if(t){S.tasks[id]={...t,done:b.checked};putTask(id,S.tasks[id]);render()}return}
  ev.preventDefault();
  switch(act){
   case'les':startLesson(id);break;
   case'round':startRound();break;
   case'unit':startUnit(v);break;
   case'course':startCourse(v);break;
-  case'gview':GV=v;render();window.scrollTo(0,0);break;
+  case'gview':goGV(v);break;
   case'tocur':document.querySelector('.node.cur')?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});break;
+  case'sstart':sortStart();break;
+  case'splay':sortPlay();break;
+  case'sside':sortAnswer(Number(v));break;
+  case'scont':sortCont();break;
+  case'copen':caseOpen(v);break;
+  case'cview':caseView(v);break;
+  case'cfilt':CF[b.dataset.k]=v;render();break;
+  case'cpick':X.sel=Number(v);drawX();break;
+  case'ccheck':caseCheck();break;
   case'share':shareResult();break;
   case'bdedit':BD.edit=true;BD.draft=null;render();$('#bd-nick')?.focus();break;
   case'bdcancel':BD.edit=false;BD.draft=null;document.activeElement?.blur();render();break;
-  case'ranks':if(view==='games'){GV='ranks';render();window.scrollTo(0,0)}else location.hash='ranks';break;
+  case'ranks':if(view==='games')goGV('ranks');else location.hash='ranks';break;
   case'weak':startWeak(v);break;
   case'quit':quit();break;
   case'retry':if(L.mode==='lesson')startLesson(L.lid);else if(L.mode==='weak')startWeak(L.sub);else if(L.mode==='unit')startUnit(L.key);else if(L.mode==='course')startCourse(L.key);else startRound();break;
@@ -1135,13 +1329,7 @@ document.addEventListener('click',ev=>{
   case'hint':useHint();break;
   case'next':next();break;
   case'day':dayDialog(b.dataset.d);break;
-  case'cmode':CM=v;render();break;
-  case'wprev':wk=addD(wk,-7);render();break;
-  case'wnext':wk=addD(wk,7);render();break;
-  case'wtoday':wk=weekStart(today());render();break;
   case'close':$('#dlg').close();break;
-  case'planfor':G.exam=id;CM='plan';if(view==='calendar')render();else location.hash='#calendar';break;
-  case'deltask':delete S.tasks[id];putTask(id,null);render();break;
   case'mprev':cm.m--;if(cm.m<0){cm.m=11;cm.y--}render();break;
   case'mnext':cm.m++;if(cm.m>11){cm.m=0;cm.y++}render();break;
   case'mtoday':{const d=new Date();cm={y:d.getFullYear(),m:d.getMonth()};render();break}
@@ -1152,23 +1340,20 @@ document.addEventListener('input',ev=>{
  const t=ev.target;
  if(t.id==='numi'&&L){L.ans=t.value;const c=$('#checkb');if(c)c.disabled=!ready()}
  else if(t.id==='bd-nick')BD.draft=t.value;
- else if(t.id==='g-topics')G.topics=t.value;
- else if(t.id==='g-start')G.start=t.value;
 });
 document.addEventListener('change',ev=>{
  const t=ev.target;
  if(t.id==='focus-sel'){setFoc(t.value);t.blur();render();toast(FOC==='auto'?'המשחקים יתמקדו לפי המבחן הקרוב':'המשחקים הבאים יהיו מהמאגר שבחרת')}
- else if(t.id==='g-exam'){G.exam=t.value;render()}
- else if(t.id==='g-per')G.per=Number(t.value);
- else if(t.dataset.wd!=null){const i=Number(t.dataset.wd);G.wd=t.checked?[...new Set([...G.wd,i])]:G.wd.filter(x=>x!==i)}
- else if(t.id==='g-show'){G.showDone=t.checked;render()}
 });
 document.addEventListener('submit',ev=>{
- if(ev.target.id==='gf'){ev.preventDefault();G.topics=$('#g-topics').value;G.start=$('#g-start').value||today();document.activeElement?.blur();generate()}
- else if(ev.target.id==='bdf'){ev.preventDefault();const n=cleanNick($('#bd-nick').value),k=[...n].length;if(k<2||k>16){toast('הכינוי צריך להיות באורך 2–16 תווים');return}document.activeElement?.blur();boardSet(n)}
- else if(ev.target.id==='af'){ev.preventDefault();const title=$('#a-title').value.trim(),date=$('#a-date').value;if(!title||!date)return;const id=uid();S.tasks[id]={date,title,examId:'',lessonId:'',done:false,ord:0};putTask(id,S.tasks[id]);document.activeElement?.blur();render();toast('המשימה נוספה')}
+ if(ev.target.id==='bdf'){ev.preventDefault();const n=cleanNick($('#bd-nick').value),k=[...n].length;if(k<2||k>16){toast('הכינוי צריך להיות באורך 2–16 תווים');return}document.activeElement?.blur();boardSet(n)}
 });
 document.addEventListener('keydown',ev=>{
+ if(X&&!$('#les').hidden){
+  if(ev.key==='Escape'&&!$('#dlg').open)quit();
+  else if(X.g==='sort'&&X.st==='play'&&!ev.repeat&&(ev.key==='ArrowRight'||ev.key==='ArrowLeft')){ev.preventDefault();sortAnswer(ev.key==='ArrowRight'?0:1)}
+  return;
+ }
  if(!L||$('#les').hidden)return;
  if(ev.key==='Escape'){quit();return}
  if(ev.target.tagName==='SUMMARY'||$('#dlg').open||(ev.key==='Enter'&&ev.target.closest('[data-act=share]')))return;
@@ -1176,7 +1361,10 @@ document.addEventListener('keydown',ev=>{
  if(ev.key==='Enter'){ev.preventDefault();if(L.state==='q')check();else if(L.state==='fb')next();else quit();return}
  if(q&&q.t==='mc'&&/^[1-9]$/.test(ev.key)){const n=Number(ev.key)-1;if(L.ord[n]!=null){L.ans=L.ord[n];drawL()}}
 });
-function route(){let h=location.hash.slice(1);const toRanks=h==='ranks';if(toRanks){h='games';history.replaceState(null,'','#games')}if(h==='plan'){CM='plan';h='calendar';history.replaceState(null,'','#calendar')}view=['home','games','calendar'].includes(h)?h:'home';GV=toRanks?'ranks':'path';render();window.scrollTo(0,0);if(view==='games'){const n=document.querySelector('.node.cur');if(n&&n.getBoundingClientRect().bottom>innerHeight-110)n.scrollIntoView({block:'center'})}}
+// לדירוג ולדרגות אפשר להגיע ממסך הבחירה או מהמסלול, וכפתור החזרה מחזיר למקום שממנו באו
+function goGV(v){if(v==='board'||v==='ranks'){if(GV==='hub'||GV==='path')GVB=GV}GV=v;render();window.scrollTo(0,0);if(v==='path')toCur()}
+function toCur(){const n=document.querySelector('.node.cur');if(n&&n.getBoundingClientRect().bottom>innerHeight-110)n.scrollIntoView({block:'center'})}
+function route(){let h=location.hash.slice(1);const toRanks=h==='ranks',toPath=h==='path';if(toRanks||toPath){h='games';history.replaceState(null,'','#games')}if(h==='plan'){h='calendar';history.replaceState(null,'','#calendar')}view=['home','games','calendar'].includes(h)?h:'home';GV=toRanks?'ranks':toPath?'path':'hub';GVB='hub';render();window.scrollTo(0,0);if(toPath)toCur()}
 window.addEventListener('hashchange',route);
 
 /* ---------- cloud sync ---------- */
@@ -1198,8 +1386,9 @@ async function connect(){
   if(s.exists&&!(RO&&(S.xp||S.rounds))){if(sure&&!s.metadata.hasPendingWrites)lastR=s.data();applyProg(s.data())}
   if(sure)cloudP=true;
   const upd=first&&applyRetro()&&S.xp>0;if(upd)BD.due=true;
-  if(first&&!RO){const has=upd||PD.xp||PD.rounds||Object.keys(PD.qs).length;if(has||(!s.exists&&!S.synced&&(S.xp||S.rounds)))saveProg()}
+  if(first&&!RO){const has=upd||PD.xp||PD.extra||PD.rounds||Object.keys(PD.qs).length;if(has||(!s.exists&&!S.synced&&(S.xp||S.rounds)))saveProg()}
   saveLocal();render();
+  if(BD.sure&&!BD.synced){BD.synced=true;const r=myRaw();if(r&&sortBest()>num0(r.sort))BD.due=true}
   if(BD.due)boardPush();
  },err);
  db.collection(P.tasks).onSnapshot(s=>{
@@ -1219,11 +1408,13 @@ async function connect(){
 
 function start(data){
  if(data&&data.L&&data.L.queue&&data.L.queue.every(x=>LES[x[0]]&&LES[x[0]].qs[x[1]]))L=data.L;
+ if(data&&data.X&&data.X.g==='sort'&&data.X.log&&data.X.q.every(i=>SCARDS[i]))X=data.X;
+ if(data&&data.X&&data.X.g==='case'&&caseOf(data.X.id))X=data.X;
  route();
- if(L)drawL();
+ if(L)drawL();else if(X)drawX();
  connect();
 }
-window.claude?.hot?.snapshot?.(()=>({L}));
+window.claude?.hot?.snapshot?.(()=>{sortPause();return{L,X}});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
